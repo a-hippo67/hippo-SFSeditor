@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+data/backups/
+data/settings.json
+data/sample_saving/
+data/smoke.png
+data/exe_smoke.png
+data/.preview_temp.png
+.venv/
+build/
+dist/
+*.spec
+hippo-SFSeditor.exe
+resource/

@@ -1,0 +1,99 @@
+"""Read-only mod discovery plus editor-side custom shape definitions.
+
+The game's .pack files are Unity AssetBundles, not editable JSON. This module
+never claims to modify them. It scans installed mod folders for inventory and
+loads small JSON files from data/mods/ that describe how custom part names
+should be rendered and which variables the editor should surface.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+@dataclass
+class ModReport:
+    part_packs: list[str] = field(default_factory=list)
+    texture_packs: list[str] = field(default_factory=list)
+    solar_systems: list[str] = field(default_factory=list)
+    code_mods: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def summary(self) -> str:
+        lines = [
+            f"零件包：{len(self.part_packs)}",
+            f"贴图包：{len(self.texture_packs)}",
+            f"自定义太阳系：{len(self.solar_systems)}",
+            f"代码 Mod：{len(self.code_mods)}",
+        ]
+        for label, values in (
+            ("零件包", self.part_packs),
+            ("贴图包", self.texture_packs),
+            ("太阳系", self.solar_systems),
+            ("代码 Mod", self.code_mods),
+        ):
+            if values:
+                lines.append(f"{label}: " + "、".join(values[:20]))
+        for warning in self.warnings:
+            lines.append(f"提示：{warning}")
+        return "\n".join(lines)
+
+
+def _mods_root(game_directory: str | Path | None) -> Path | None:
+    if not game_directory:
+        return None
+    root = Path(game_directory)
+    candidates = [
+        root / "Mods",
+        root / "Spaceflight Simulator Game" / "Mods",
+        root / "Spaceflight Simulator_Data" / "Mods",
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
+def scan_game_mods(game_directory: str | Path | None) -> ModReport:
+    report = ModReport()
+    mods = _mods_root(game_directory)
+    if mods is None:
+        report.warnings.append("未找到 Mods 目录；绑定游戏主目录后可扫描。")
+        return report
+    assets = mods / "Custom Assets"
+    if not assets.is_dir():
+        assets = mods / "Custom_Assets"
+    parts_dir = assets / "Parts" if assets.is_dir() else None
+    textures_dir = assets / "Texture Packs" if assets.is_dir() else None
+    solar_dir = mods / "Custom Solar Systems"
+    if parts_dir and parts_dir.is_dir():
+        report.part_packs = sorted(p.name for p in parts_dir.rglob("*.pack"))
+    if textures_dir and textures_dir.is_dir():
+        report.texture_packs = sorted(p.name for p in textures_dir.iterdir() if p.is_dir())
+    if solar_dir.is_dir():
+        report.solar_systems = sorted(p.name for p in solar_dir.iterdir() if p.is_dir())
+    report.code_mods = sorted(p.name for p in mods.rglob("*.dll"))
+    report.warnings.append(".pack 是 Unity AssetBundle；本工具只登记，不改写其中的零件定义。")
+    return report
+
+
+def load_custom_shapes(data_dir: Path) -> dict[str, dict]:
+    """Merge data/mods/*.json: {"parts": {"PartName": {kind, width_field, ...}}}."""
+    shapes: dict[str, dict] = {}
+    folder = data_dir / "mods"
+    if not folder.is_dir():
+        return shapes
+    for path in sorted(folder.glob("*.json")):
+        try:
+            payload: Any = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        parts = payload.get("parts") if isinstance(payload, dict) else None
+        if not isinstance(parts, dict):
+            continue
+        for name, definition in parts.items():
+            if isinstance(name, str) and isinstance(definition, dict):
+                shapes[name] = dict(definition)
+    return shapes
