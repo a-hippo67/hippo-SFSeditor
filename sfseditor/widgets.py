@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import sys
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QEvent, QLineF, QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QLineF, QPoint, QPointF, QRect, QRectF, Qt, Signal
 from PySide6.QtGui import (
     QAction,
     QBrush,
@@ -29,6 +31,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
     QGraphicsItem,
@@ -39,6 +42,8 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QListWidget,
+    QListWidgetItem,
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
@@ -147,11 +152,31 @@ def visual_path(visual: PartVisual, scale: float) -> QPainterPath:
     return path
 
 
+_SPRITE_CACHE: dict[str, QPixmap] = {}
+
+
+def sprite_pixmap(name: str) -> QPixmap | None:
+    if not name:
+        return None
+    if name in _SPRITE_CACHE:
+        pixmap = _SPRITE_CACHE[name]
+        return pixmap if not pixmap.isNull() else None
+    roots = [Path(os.environ.get("SFSEDITOR_APP_DIR", Path(__file__).resolve().parents[1]))]
+    if getattr(sys, "frozen", False):
+        roots.insert(0, Path(getattr(sys, "_MEIPASS", ".")))
+    path = next((root / "assets" / "sprites" / f"{name}.png" for root in roots if (root / "assets" / "sprites" / f"{name}.png").exists()), None)
+    pixmap = QPixmap(str(path)) if path else QPixmap()
+    _SPRITE_CACHE[name] = pixmap
+    return pixmap if not pixmap.isNull() else None
+
+
 class PartCanvas(QGraphicsView):
     selectionChanged = Signal(list)
     partMoved = Signal(int, float, float)
     partsMoved = Signal(list, float, float)
     viewChanged = Signal()
+    insertRequested = Signal(str, float, float)
+    deleteRequested = Signal(list)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -182,8 +207,41 @@ class PartCanvas(QGraphicsView):
         self._custom_shapes: dict[str, dict] = {}
         self._joints: list[tuple[int, int]] = []
         self._stage_indexes: dict[int, str] = {}
+        self._stacked_fairings: set[int] = set()
         self._empty_text = "导入蓝图或世界火箭快照后显示预览"
+        self._place_name: str | None = None
+        self._pan_click_pos: QPointF | None = None
+        self._setup_trash()
         self.setMouseTracking(True)
+
+    def _setup_trash(self) -> None:
+        from PySide6.QtWidgets import QLabel
+
+        self.trash_zone = QLabel("🗑 拖到此处删除", self.viewport())
+        self.trash_zone.setObjectName("trashZone")
+        self.trash_zone.setStyleSheet(
+            "QLabel#trashZone { border:2px dashed #f87171; border-radius:8px; color:#fca5a5;"
+            " background:rgba(80,20,25,170); padding:6px; font-size:12px; }"
+        )
+        self.trash_zone.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.trash_zone.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.trash_zone.hide()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        hint = self.trash_zone.sizeHint()
+        self.trash_zone.setGeometry(QRect(self.viewport().width() - hint.width() - 14, self.viewport().height() - hint.height() - 14, hint.width(), hint.height()))
+
+    def begin_placement(self, name: str) -> None:
+        self._place_name = name
+        self.setCursor(Qt.CursorShape.CrossCursor)
+
+    def cancel_placement(self) -> None:
+        self._place_name = None
+        self.unsetCursor()
+
+    def is_placing(self) -> bool:
+        return self._place_name is not None
 
     def set_snap(self, enabled: bool) -> None:
         self._snap = enabled
@@ -210,6 +268,17 @@ class PartCanvas(QGraphicsView):
         self._parts = parts
         self._selected = set(selected or [])
         self._linked = set(linked or [])
+        # Fairings stacked on top of another same-diameter fairing hide the
+        # bottom locating lip in game.
+        fairings = {}
+        for index, part in enumerate(parts):
+            if str(part.get("n", "")) in {"Fairing", "Fairing Cone"}:
+                pos = part.get("p", {}) if isinstance(part.get("p"), dict) else {}
+                fairings[index] = (float(pos.get("x", 0) or 0), float(pos.get("y", 0) or 0))
+        self._stacked_fairings = set()
+        for index, (x, y) in fairings.items():
+            if any(other != index and abs(ox - x) < 0.6 and 0 < oy - y < 4 for other, (ox, oy) in fairings.items()):
+                self._stacked_fairings.add(index)
         self._rebuild()
 
     def clear_canvas(self, text: str | None = None) -> None:
@@ -268,6 +337,12 @@ class PartCanvas(QGraphicsView):
         y = float(pos.get("y", 0) or 0)
         angle = float(orientation.get("z", 0) or 0)
         visual = visual_for(part, self._custom_shapes)
+        if index in self._stacked_fairings and visual.sprite == "fairing_notch":
+            visual = PartVisual(
+                visual.kind, visual.width, visual.height, visual.fill, visual.stroke,
+                visual.accent, visual.fuel, visual.flame, visual.fragment, visual.custom,
+                "fairing_plain", visual.membrane,
+            )
         pixel_scale = self._grid_step
         path = visual_path(visual, pixel_scale)
         item = PartItem(index, name, path, visual, index in self._linked)
@@ -281,7 +356,21 @@ class PartCanvas(QGraphicsView):
         return item
 
     def mousePressEvent(self, event) -> None:
-        if event.button() == Qt.MouseButton.MiddleButton or (event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
+        if self._place_name and event.button() == Qt.MouseButton.LeftButton:
+            scene_pos = self.mapToScene(event.position().toPoint())
+            x = scene_pos.x() / self._grid_step
+            y = -scene_pos.y() / self._grid_step
+            if self._snap:
+                x, y = round(x * 4) / 4, round(y * 4) / 4
+            name, self._place_name = self._place_name, None
+            self.unsetCursor()
+            self.insertRequested.emit(name, x, y)
+            event.accept()
+            return
+        middle_pan = event.button() == Qt.MouseButton.MiddleButton or (
+            event.button() == Qt.MouseButton.LeftButton and event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+        )
+        if middle_pan:
             self._panning = True
             self._pan_start = event.position()
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
@@ -298,16 +387,35 @@ class PartCanvas(QGraphicsView):
             event.accept()
             return
         item = self.itemAt(event.position().toPoint())
-        if self._selection_locked and event.button() == Qt.MouseButton.LeftButton:
-            if not isinstance(item, PartItem) or item.index not in self._selected:
+        if event.button() == Qt.MouseButton.LeftButton:
+            ctrl = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
+            if not isinstance(item, PartItem):
+                # Empty canvas: pan, and clear selection on click without movement.
+                self._panning = True
+                self._pan_click_pos = event.position()
+                self._pan_start = event.position()
+                self.setCursor(Qt.CursorShape.ClosedHandCursor)
                 event.accept()
                 return
-        if isinstance(item, PartItem) and not self._read_only:
-            self._drag_item = item
-            self._drag_start = self.mapToScene(event.position().toPoint())
-            self._drag_origin = item.pos()
-            indices = sorted(self._selected) if item.index in self._selected else [item.index]
-            self._drag_origins = {index: self._items[index].pos() for index in indices}
+            if self._selection_locked and item.index not in self._selected:
+                event.accept()
+                return
+            if item.index not in self._selected:
+                if not ctrl:
+                    self.scene.clearSelection()
+                item.setSelected(True)
+            elif ctrl:
+                item.setSelected(False)
+            if not self._read_only and item.isSelected():
+                self._drag_item = item
+                self._drag_start = self.mapToScene(event.position().toPoint())
+                self._drag_origin = item.pos()
+                indices = sorted(self._selected)
+                self._drag_origins = {index: self._items[index].pos() for index in indices}
+                self.trash_zone.show()
+            self.selectionChanged.emit(self.selected_indices())
+            event.accept()
+            return
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event) -> None:
@@ -321,6 +429,18 @@ class PartCanvas(QGraphicsView):
             self._pan_start = event.position()
             self.horizontalScrollBar().setValue(self.horizontalScrollBar().value() - int(delta.x()))
             self.verticalScrollBar().setValue(self.verticalScrollBar().value() - int(delta.y()))
+            event.accept()
+            return
+        if self._drag_item is not None and self._drag_origins:
+            scene_pos = self.mapToScene(event.position().toPoint())
+            delta = scene_pos - self._drag_start
+            if self._snap:
+                delta = QPointF(
+                    round(delta.x() / self._grid_step * 4) / 4 * self._grid_step,
+                    round(delta.y() / self._grid_step * 4) / 4 * self._grid_step,
+                )
+            for index, origin in self._drag_origins.items():
+                self._items[index].setPos(origin + delta)
             event.accept()
             return
         super().mouseMoveEvent(event)
@@ -344,6 +464,10 @@ class PartCanvas(QGraphicsView):
         if self._panning:
             self._panning = False
             self.unsetCursor()
+            if self._pan_click_pos is not None and (event.position() - self._pan_click_pos).manhattanLength() < 3:
+                self.scene.clearSelection()
+                self.selectionChanged.emit([])
+            self._pan_click_pos = None
             event.accept()
             return
         if self._drag_item is not None and event.button() == Qt.MouseButton.LeftButton:
@@ -354,14 +478,24 @@ class PartCanvas(QGraphicsView):
                 dx = round(delta.x() / self._grid_step * 4) / 4
                 dy = round(delta.y() / self._grid_step * 4) / 4
                 delta = QPointF(dx * self._grid_step, dy * self._grid_step)
-            if delta != QPointF():
+            if self._snap and delta != QPointF():
                 for index, origin in self._drag_origins.items():
                     self._items[index].setPos(origin + delta)
+            indices = sorted(self._drag_origins)
+            if self.trash_zone.isVisible() and self.trash_zone.geometry().contains(event.position().toPoint()):
+                self.trash_zone.hide()
+                for index, origin in self._drag_origins.items():
+                    self._items[index].setPos(origin)
+                self._drag_origins = {}
+                self.deleteRequested.emit(indices)
+                event.accept()
+                return
+            if delta != QPointF():
                 dx = delta.x() / self._grid_step
                 dy = -delta.y() / self._grid_step
-                indices = sorted(self._drag_origins)
                 self.partsMoved.emit(indices, dx, dy)
             self._drag_origins = {}
+            self.trash_zone.hide()
         super().mouseReleaseEvent(event)
         self.selectionChanged.emit(self.selected_indices())
         self.viewChanged.emit()
@@ -461,6 +595,20 @@ class PartItem(QGraphicsItem):
         if visual.kind == "separator":
             painter.setPen(QPen(QColor(visual.accent), 1.8, Qt.PenStyle.DashLine))
             painter.drawLine(bounds.left(), bounds.center().y(), bounds.right(), bounds.center().y())
+            if visual.membrane > 0:
+                # SFS separator deploys a translucent film above the ring;
+                # opacity follows a sine distribution over its height.
+                strips = 24
+                height = bounds.height() * 2.5
+                left = bounds.left()
+                width = bounds.width()
+                for i in range(strips):
+                    t = (i + 0.5) / strips
+                    color = QColor("#93c5fd")
+                    color.setAlpha(int(90 * visual.membrane * math.sin(math.pi * t)))
+                    painter.setPen(Qt.PenStyle.NoPen)
+                    painter.setBrush(QBrush(color))
+                    painter.drawRect(QRectF(left, bounds.top() - height * (1 - t), width, height / strips + 0.6))
 
         if visual.kind == "parachute":
             painter.setPen(QPen(QColor("#7f1d1d"), 1.0))
@@ -476,6 +624,10 @@ class PartItem(QGraphicsItem):
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(QBrush(QColor(self.stage_color)))
             painter.drawEllipse(QRectF(bounds.left() - 1, bounds.top() - 1, 5, 5))
+
+        pixmap = sprite_pixmap(visual.sprite)
+        if pixmap is not None:
+            painter.drawPixmap(bounds, pixmap, QRectF(pixmap.rect()))
 
         pen = QPen(QColor("#f8fafc") if self.isSelected() else QColor("#0b1220"), 1.5)
         if self.linked:
@@ -571,6 +723,46 @@ class PropertyEditor(QTreeWidget):
         path = item.data(0, Qt.ItemDataRole.UserRole)
         item.setText(1, text)
         self.valueChanged.emit(path, text == "true")
+
+
+class LinkPanel(QWidget):
+    """Lists every parallel link as one row: 0&3;1&4;2&5."""
+
+    joinRequested = Signal(int)
+    removeRequested = Signal(int)
+    dissolveRequested = Signal(int)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        self.list = QListWidget()
+        self.list.setToolTip("每一行是一个关联合集；& 连接对应模块，; 分隔不同模块")
+        layout.addWidget(self.list)
+        row = QHBoxLayout()
+        self.join_button = QPushButton("选中项加入链")
+        self.remove_button = QPushButton("移出选中项")
+        self.dissolve_button = QPushButton("解散集合")
+        row.addWidget(self.join_button)
+        row.addWidget(self.remove_button)
+        row.addWidget(self.dissolve_button)
+        layout.addLayout(row)
+        self.join_button.clicked.connect(lambda: self._emit(self.joinRequested))
+        self.remove_button.clicked.connect(lambda: self._emit(self.removeRequested))
+        self.dissolve_button.clicked.connect(lambda: self._emit(self.dissolveRequested))
+
+    def _emit(self, signal: Signal) -> None:
+        item = self.list.currentItem()
+        if item is not None:
+            signal.emit(int(item.data(Qt.ItemDataRole.UserRole)))
+
+    def set_sets(self, lines: list[str]) -> None:
+        self.list.clear()
+        for index, line in enumerate(lines):
+            item = QListWidgetItem(f"关联合集{index + 1}: {line}")
+            item.setData(Qt.ItemDataRole.UserRole, index)
+            item.setToolTip(line)
+            self.list.addItem(item)
 
 
 class JsonFieldTree(QTreeWidget):
@@ -687,6 +879,35 @@ class CopyRegionDialog(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+
+
+class PasteDialog(QDialog):
+    def __init__(self, parent=None, linked: bool = False):
+        super().__init__(parent)
+        self.setWindowTitle("粘贴选项")
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+        self.mode = QComboBox()
+        self.mode.addItems(["不关联", "关联（改一个，其他同步）"])
+        self.mode.setCurrentIndex(1 if linked else 0)
+        form.addRow("粘贴方式", self.mode)
+        self.dx = QDoubleSpinBox()
+        self.dx.setDecimals(3)
+        self.dx.setRange(-100000, 100000)
+        self.dx.setValue(1.0)
+        form.addRow("X 偏移", self.dx)
+        self.dy = QDoubleSpinBox()
+        self.dy.setDecimals(3)
+        self.dy.setRange(-100000, 100000)
+        form.addRow("Y 偏移", self.dy)
+        layout.addLayout(form)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def is_linked(self) -> bool:
+        return self.mode.currentIndex() == 1
 
 
 class SettingsDialog(QDialog):

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -20,6 +21,8 @@ def main() -> None:
         "--onefile",
         "--windowed",
         "--name", "hippo-SFSeditor",
+        "--icon", str(ROOT / "assets" / "icon.ico"),
+        "--add-data", f"{ROOT / 'assets'}{os.pathsep}assets",
         "--distpath", str(ROOT),
         "--workpath", str(scratch / "build"),
         "--specpath", str(scratch / "spec"),

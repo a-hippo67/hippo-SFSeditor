@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from .core import Document, SfsFormatError, active_parts, get_path, parse_json_text, part_template, set_path
+from .links import clean_link_sets, create_chain, linked_indices, reindex as reindex_links, unlink_indices
 
 
 @dataclass
@@ -109,22 +110,26 @@ def _identity_mapping(count: int) -> dict[int, int]:
 
 
 def clean_link_groups(document: Document) -> list[list[int]]:
-    count = _part_count(document)
-    groups = []
-    for raw in document.metadata.get("link_groups", []):
-        group = sorted({int(i) for i in raw if str(i).isdigit() and 0 <= int(i) < count})
-        if len(group) >= 2 and group not in groups:
-            groups.append(group)
-    document.metadata["link_groups"] = groups
-    return groups
+    """Legacy flat view; kept for command compatibility."""
+    from .links import clean_link_groups as _clean
+
+    return _clean(document)
 
 
-def linked_indices(document: Document, indices: list[int]) -> list[int]:
-    result = set(indices)
-    for group in clean_link_groups(document):
-        if result.intersection(group):
-            result.update(group)
-    return sorted(i for i in result if 0 <= i < _part_count(document))
+def add_part_at(document: Document, name: str, x: float, y: float) -> int:
+    """Insert a part at a canvas position and return its index."""
+    if document.kind not in {"blueprint", "rockets"}:
+        raise SfsFormatError("只有蓝图和火箭快照可以添加零件。")
+    container = _parts_container(document)
+    part = part_template(name)
+    part["p"] = {"x": float(x), "y": float(y)}
+    container.append(part)
+    document.touch()
+    index = len(container) - 1
+    if not document.metadata.get("selection_locked", False):
+        document.metadata["selected_parts"] = [index]
+        document.metadata["active_part"] = index
+    return index
 
 
 def copy_region(document: Document, count: int, dx: float, dy: float, link: bool = False) -> tuple[list[int], int]:
@@ -159,12 +164,13 @@ def copy_region(document: Document, count: int, dx: float, dy: float, link: bool
                 copied["b"] = mapping[int(joint["b"])]
                 joints.append(copied)
     if link:
-        # One selection = one dynamic tree. All source parts and all copies must
-        # stay in a single group, otherwise editing one copy leaves others stale.
-        source_set = set(selected)
-        groups = [group for group in clean_link_groups(document) if not source_set.intersection(group)]
-        groups.append(sorted(source_set.union(new_indices)))
-        document.metadata["link_groups"] = groups
+        # Each source part forms one chain with its copies; all chains share a set.
+        source_order = list(selected)
+        chains = [[source] + [new_indices[i * len(source_order) + j] for i in range(count)] for j, source in enumerate(source_order)]
+        sets = clean_link_sets(document)
+        sets.append(chains)
+        document.metadata["link_sets"] = sets
+        document.metadata.pop("link_groups", None)
     if not document.metadata.get("selection_locked", False):
         document.metadata["selected_parts"] = new_indices
     document.touch()
@@ -218,9 +224,10 @@ def execute_command(document: Document, command_line: str) -> CommandResult:
         for index in reversed(removed):
             container.pop(index)
         remap_part_references(document, mapping, drop_invalid=True)
+        reindex_links(document, mapping)
         document.touch()
         document.metadata["selected_parts"] = []
-        clean_link_groups(document)
+        clean_link_sets(document)
         return CommandResult(f"已删除 {len(selected)} 个零件", True)
     if command == "duplicate":
         container = _parts_container(document)
@@ -233,7 +240,7 @@ def execute_command(document: Document, command_line: str) -> CommandResult:
         document.touch()
         if not document.metadata.get("selection_locked", False):
             document.metadata["selected_parts"] = list(range(len(container) - len(copies), len(container)))
-        clean_link_groups(document)
+        clean_link_sets(document)
         return CommandResult(f"已复制 {len(copies)} 个零件", True)
     if command in {"copyn", "copyregion"}:
         if len(args) < 3:
@@ -245,19 +252,11 @@ def execute_command(document: Document, command_line: str) -> CommandResult:
         suffix = f"，复制 {joint_count} 个内部连接" if joint_count else ""
         return CommandResult(f"已复制 {len(new_indices)} 个零件{suffix}" + ("，并建立动态关联" if link else ""), True)
     if command == "link":
-        groups = clean_link_groups(document)
-        selected_set = set(selected)
-        merged = sorted(selected_set.union(*(set(group) for group in groups if selected_set.intersection(group))))
-        groups = [group for group in groups if not selected_set.intersection(group)]
-        if len(merged) >= 2:
-            groups.append(merged)
-        document.metadata["link_groups"] = groups
+        merged = create_chain(document, selected)
         return CommandResult(f"动态关联 {len(merged)} 个零件", False)
     if command == "unlink":
-        groups = clean_link_groups(document)
-        selected_set = set(selected)
-        document.metadata["link_groups"] = [group for group in groups if not selected_set.intersection(group)]
-        return CommandResult(f"已解除 {len(selected_set)} 个零件的动态关联", False)
+        removed = unlink_indices(document, selected)
+        return CommandResult(f"已解除 {removed} 个关联", False)
     if command in {"move", "mv"}:
         if len(args) != 2:
             raise SfsFormatError("用法：move <dx> <dy>")
@@ -301,7 +300,6 @@ def execute_command(document: Document, command_line: str) -> CommandResult:
         container = _parts_container(document)
         previous_count = len(container)
         container[:] = replacement
-        remap_part_references(document, _identity_mapping(min(previous_count, len(replacement))), drop_invalid=True)
         document.touch()
         clean_link_groups(document)
         return CommandResult(f"替换 {count} 处", True)
@@ -335,10 +333,10 @@ def execute_command(document: Document, command_line: str) -> CommandResult:
         mapping = {old: new for new, old in enumerate(order)}
         container[:] = [container[index] for index in order]
         remap_part_references(document, mapping)
+        reindex_links(document, mapping)
         document.touch()
         document.metadata["selected_parts"] = []
-        document.metadata["link_groups"] = []
-        return CommandResult(f"已按 {axis} 排序；stages 与 joints 索引已同步重映射", True)
+        return CommandResult(f"已按 {axis} 排序；stages、joints 与关联索引已同步重映射", True)
     if command == "normalize":
         count = 0
         for part in parts:

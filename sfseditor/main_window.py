@@ -6,10 +6,15 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QItemSelectionModel, QSettings, QTimer, Qt
-from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QTextCursor
+from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence, QTextCursor
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
+    QDockWidget,
+    QFrame,
+    QMdiArea,
+    QMdiSubWindow,
+    QMenu,
     QDialog,
     QFileDialog,
     QHBoxLayout,
@@ -28,6 +33,7 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
+    QStackedWidget,
 )
 
 from . import __version__ as APP_VERSION
@@ -45,19 +51,33 @@ from .core import (
     set_path,
     validate_document,
 )
-from .modding import load_custom_shapes, scan_game_mods
+from .links import (
+    add_to_chains as link_add_to_chains,
+    clipboard_size,
+    copy_parts,
+    dissolve_set as link_dissolve,
+    display_sets,
+    paste_parts,
+    unlink_indices,
+)
+from .modding import load_custom_shapes, scan_game_mods, scan_reference_sources
+from .palette import PART_CATEGORIES
 from .part_visual import stage_color
 from .semantics import FIELD_SPECS, field_label, walk_fields
 from .storage import (
     DATA_DIR,
     LibraryScanner,
     ScanNode,
+    SETTINGS_PATH,
     Settings,
     export_sfs,
     import_sfs,
     save_document,
 )
-from .widgets import CommandBar, CopyRegionDialog, JsonCodeEdit, JsonFieldTree, PartCanvas, PropertyEditor, SettingsDialog
+from .widgets import (
+    CommandBar, CopyRegionDialog, JsonCodeEdit, JsonFieldTree, LinkPanel,
+    PasteDialog, PartCanvas, PropertyEditor, SettingsDialog,
+)
 
 
 class MainWindow(QMainWindow):
@@ -70,6 +90,12 @@ class MainWindow(QMainWindow):
         self._last_directory = str(DATA_DIR)
         self.custom_shapes = load_custom_shapes(DATA_DIR)
         self.setWindowTitle(f"hippo-SFSeditor v{APP_VERSION}")
+        icon_path = Path(__file__).resolve().parents[1] / "assets" / "icon.ico"
+        if icon_path.exists():
+            self.setWindowIcon(QIcon(str(icon_path)))
+        self.layout_mode = "single"
+        self.work_mode = "blueprint"
+        self.float_panel = None
         self.resize(1480, 900)
         self._build_ui()
         self.canvas.set_custom_shapes(self.custom_shapes)
@@ -82,17 +108,42 @@ class MainWindow(QMainWindow):
 
     def _build_ui(self) -> None:
         self.tabs = QTabWidget()
-        self.setCentralWidget(self.tabs)
         self._build_edit_tab()
         self._build_compile_tab()
         self._build_help_tab()
+        self.pages = [self.tabs.widget(i) for i in range(self.tabs.count())]
+        self.page_titles = [self.tabs.tabText(i) for i in range(self.tabs.count())]
+        self._splitter = QSplitter()
+        self._mdi = QMdiArea()
+        self.workspace = QTabWidget()
+        self.workspace.setTabBarAutoHide(True)
+        from PySide6.QtWidgets import QStackedWidget
+
+        self.workspace_stack = QStackedWidget()
+        for widget in (self.tabs, self._splitter, self._mdi):
+            self.workspace_stack.addWidget(widget)
+        self.setCentralWidget(self.workspace_stack)
+        self._build_mode_selector()
         self.library = QTreeWidget()
         self.library.setHeaderLabel("SFS 资料库")
         self.library.setMinimumWidth(240)
         self.library.setMaximumWidth(340)
         self.library.itemDoubleClicked.connect(self._library_double_clicked)
-        library_dock = self._create_dock("资料库", self.library, Qt.DockWidgetArea.LeftDockWidgetArea)
-        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, library_dock)
+        self.library_dock = self._create_dock("资料库", self.library, Qt.DockWidgetArea.LeftDockWidgetArea)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.library_dock)
+        self.mode_panel = QWidget()
+        mode_layout = QVBoxLayout(self.mode_panel)
+        self.mode_editor = JsonFieldTree()
+        self.mode_editor.valueChanged.connect(self._mode_field_changed)
+        mode_layout.addWidget(self.mode_editor)
+        self.mode_save = QPushButton("保存到文件")
+        self.mode_save.clicked.connect(self._mode_save)
+        mode_layout.addWidget(self.mode_save)
+        self.mode_path: Path | None = None
+        self.mode_data: Any = None
+        self.mode_dock = self._create_dock("模式面板", self.mode_panel, Qt.DockWidgetArea.RightDockWidgetArea)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.mode_dock)
+        self.mode_dock.hide()
         self.version_label = QLabel("版本：—")
         self.dirty_label = QLabel("未修改")
         self.statusBar().addPermanentWidget(self.version_label)
@@ -105,6 +156,167 @@ class MainWindow(QMainWindow):
         dock.setObjectName(title)
         dock.setWidget(widget)
         return dock
+
+    def _build_mode_selector(self) -> None:
+        bar = QWidget(self.menuBar())
+        row = QHBoxLayout(bar)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(QLabel("模式"))
+        self.work_mode_combo = QComboBox()
+        self.work_mode_combo.addItems(["蓝图编辑", "世界 / 快照", "模组编辑", "应用配置"])
+        self.work_mode_combo.currentTextChanged.connect(self._work_mode_changed)
+        row.addWidget(self.work_mode_combo)
+        row.addWidget(QLabel("布局"))
+        self.layout_combo = QComboBox()
+        self.layout_combo.addItems(["横向排布", "纵向排布", "分屏", "单屏", "多窗口", "实时浮窗"])
+        self.layout_combo.currentTextChanged.connect(self._layout_changed)
+        row.addWidget(self.layout_combo)
+        self.page_combo = QComboBox()
+        self.page_combo.addItems(self.page_titles)
+        self.page_combo.currentIndexChanged.connect(self._show_page)
+        row.addWidget(self.page_combo)
+        self.menuBar().setCornerWidget(bar, Qt.Corner.TopRightCorner)
+        self._float_panel = None
+
+    def _detach_pages(self) -> None:
+        for widget in self.pages:
+            index = self.tabs.indexOf(widget)
+            if index >= 0:
+                self.tabs.removeTab(index)
+            if widget.parent() is self._splitter:
+                widget.setParent(None)
+            sub = getattr(self, "_mdi_subwindows", {}).get(id(widget))
+            if sub is not None:
+                sub.setWidget(None)
+                self._mdi.removeSubWindow(sub)
+                sub.deleteLater()
+        self._mdi_subwindows = {}
+
+    def _attach_to_tabs(self) -> None:
+        self._detach_pages()
+        for widget, title in zip(self.pages, self.page_titles):
+            self.tabs.addTab(widget, title)
+
+    def _layout_changed(self, mode: str) -> None:
+        if mode == "横向排布":
+            self._attach_to_tabs()
+            self.edit_splitter.setOrientation(Qt.Orientation.Horizontal)
+            self.tabs.setTabPosition(QTabWidget.TabPosition.North)
+            index = 0
+        elif mode == "纵向排布":
+            self._attach_to_tabs()
+            self.edit_splitter.setOrientation(Qt.Orientation.Vertical)
+            self.tabs.setTabPosition(QTabWidget.TabPosition.West)
+            index = 0
+        elif mode == "分屏":
+            self._detach_pages()
+            self._splitter.setOrientation(Qt.Orientation.Horizontal)
+            for widget in self.pages:
+                self._splitter.addWidget(widget)
+            self._splitter.setSizes([560, 480, 440])
+            index = 1
+        elif mode == "多窗口":
+            self._detach_pages()
+            self._mdi_subwindows = {}
+            for widget, title in zip(self.pages, self.page_titles):
+                sub = QMdiSubWindow()
+                sub.setWindowTitle(title)
+                sub.setWidget(widget)
+                self._mdi.addSubWindow(sub)
+                self._mdi_subwindows[id(widget)] = sub
+                sub.show()
+            self._mdi.tileSubWindows()
+            index = 1
+        else:
+            self._attach_to_tabs()
+            self.tabs.setTabPosition(QTabWidget.TabPosition.North)
+            index = 0
+        self.workspace_stack.setCurrentIndex(index)
+        self.page_combo.setVisible(mode in {"单屏", "实时浮窗"})
+        self._sync_float_panel(mode == "实时浮窗")
+        self.statusBar().showMessage(f"布局：{mode}；拖动分隔条可调整比例。", 3000)
+
+    def _show_page(self, index: int) -> None:
+        if not 0 <= index < len(self.pages):
+            return
+        widget = self.pages[index]
+        if self.tabs.indexOf(widget) >= 0:
+            self.tabs.setCurrentWidget(widget)
+        sub = getattr(self, "_mdi_subwindows", {}).get(id(widget))
+        if sub is not None:
+            sub.show()
+            sub.raise_()
+        self.workspace_stack.setCurrentIndex(0 if self.tabs.indexOf(widget) >= 0 else (2 if sub is not None else 1))
+
+    def _sync_float_panel(self, enabled: bool) -> None:
+        if not enabled:
+            if self._float_panel is not None:
+                self._float_panel.hide()
+            return
+        if self._float_panel is None:
+            panel = QFrame()
+            panel.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint)
+            panel.setWindowTitle("零件属性浮窗")
+            panel.setStyleSheet("QFrame { background:#111827; border:2px solid #f59e0b; }")
+            layout = QVBoxLayout(panel)
+            layout.addWidget(QLabel("零件属性（选中时显示）"))
+            self.float_properties = PropertyEditor()
+            self.float_properties.valueChanged.connect(self._property_changed)
+            layout.addWidget(self.float_properties)
+            panel.resize(360, 420)
+            self._float_panel = panel
+        selected = self.document.metadata.get("selected_parts", []) if self.document else []
+        parts = active_parts(self.document) if self.document else []
+        active = int(self.document.metadata.get("active_part", 0)) if self.document else 0
+        self.float_properties.set_part(parts[active] if selected and 0 <= active < len(parts) else None)
+        self._float_panel.setVisible(bool(selected))
+
+    def _work_mode_changed(self, mode: str) -> None:
+        self.work_mode = {
+            "蓝图编辑": "blueprint", "世界 / 快照": "world",
+            "模组编辑": "mod", "应用配置": "config",
+        }.get(mode, "blueprint")
+        self.library_dock.setVisible(self.work_mode in {"blueprint", "world"})
+        show_panel = self.work_mode in {"mod", "config"}
+        self.mode_dock.setVisible(show_panel)
+        if self.work_mode == "mod":
+            self.mode_path = DATA_DIR / "mods" / "custom_parts.json"
+            self.mode_path.parent.mkdir(parents=True, exist_ok=True)
+            if not self.mode_path.exists():
+                self.mode_path.write_text("{}", encoding="utf-8")
+            self._scan_mods(silent=True)
+        elif self.work_mode == "config":
+            self.mode_path = SETTINGS_PATH
+        if show_panel:
+            self._reload_mode_data()
+        self.statusBar().showMessage(f"工作模式：{mode}", 3000)
+
+    def _reload_mode_data(self) -> None:
+        if not self.mode_path:
+            return
+        try:
+            self.mode_data = parse_json_text(self.mode_path.read_text(encoding="utf-8-sig"), str(self.mode_path))
+        except (OSError, SfsFormatError) as exc:
+            QMessageBox.warning(self, "模式数据", f"读取失败：{exc}")
+            self.mode_data = {}
+        self.mode_editor.set_data(self.mode_data)
+
+    def _mode_field_changed(self, path: str, value: Any) -> None:
+        if self.mode_data is not None:
+            try:
+                set_path(self.mode_data, path, value)
+            except (KeyError, IndexError, TypeError):
+                pass
+
+    def _mode_save(self) -> None:
+        if not self.mode_path or self.mode_data is None:
+            return
+        try:
+            self.mode_path.write_text(serialize_json(self.mode_data, self.settings.json_indent), encoding="utf-8")
+        except OSError as exc:
+            QMessageBox.critical(self, "保存失败", str(exc))
+            return
+        self.statusBar().showMessage(f"已保存 {self.mode_path}", 3000)
 
     def _build_edit_tab(self) -> None:
         page = QWidget()
@@ -144,6 +356,7 @@ class MainWindow(QMainWindow):
         batch_layout.addWidget(self.link_status)
         outer.addWidget(self.batch_row)
         splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.edit_splitter = splitter
 
         left = QWidget()
         left_layout = QVBoxLayout(left)
@@ -159,6 +372,12 @@ class MainWindow(QMainWindow):
         self.properties = PropertyEditor()
         self.properties.valueChanged.connect(self._property_changed)
         left_layout.addWidget(self.properties, 2)
+        left_layout.addWidget(QLabel("动态关联"))
+        self.link_panel = LinkPanel()
+        self.link_panel.joinRequested.connect(self._link_join)
+        self.link_panel.removeRequested.connect(self._link_remove)
+        self.link_panel.dissolveRequested.connect(self._link_dissolve)
+        left_layout.addWidget(self.link_panel, 1)
         self.generic_fields = JsonFieldTree()
         self.generic_fields.valueChanged.connect(self._generic_property_changed)
         self.generic_fields.hide()
@@ -167,13 +386,17 @@ class MainWindow(QMainWindow):
         center = QWidget()
         center_layout = QVBoxLayout(center)
         bar = QHBoxLayout()
-        bar.addWidget(QLabel("图形编辑"))
+        self.add_button = QPushButton("＋ 新建元素")
+        self.add_button.clicked.connect(self._open_palette)
+        bar.addWidget(self.add_button)
         bar.addStretch(1)
         fit_button = QPushButton("适应视图")
         fit_button.clicked.connect(lambda: self.canvas.fitInView(self.canvas.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio))
         bar.addWidget(fit_button)
         center_layout.addLayout(bar)
         self.canvas = PartCanvas()
+        self.canvas.insertRequested.connect(self._insert_part)
+        self.canvas.deleteRequested.connect(self._delete_indices)
         self.canvas.selectionChanged.connect(self._canvas_selection_changed)
         self.canvas.partMoved.connect(self._canvas_part_moved)
         self.canvas.partsMoved.connect(self._canvas_parts_moved)
@@ -283,6 +506,10 @@ class MainWindow(QMainWindow):
         self._add_action(file_menu, "退出", self.close, "Ctrl+Q")
 
         edit_menu = self.menuBar().addMenu("编辑(&E)")
+        self._add_action(edit_menu, "复制", lambda: self._copy_selection(False), "Ctrl+C")
+        self._add_action(edit_menu, "剪切", lambda: self._copy_selection(True), "Ctrl+X")
+        self._add_action(edit_menu, "粘贴（可选关联）", lambda: self._paste_selection(False), "Ctrl+V")
+        self._add_action(edit_menu, "关联粘贴", lambda: self._paste_selection(True), "Ctrl+Shift+V")
         self._add_action(edit_menu, "删除选中零件", self._delete_selected, "Delete")
         self._add_action(edit_menu, "复制选中零件", self._duplicate_selected, "Ctrl+D")
         self._add_action(edit_menu, "区域批量复制…", self._copy_region_dialog, "Ctrl+Shift+C")
@@ -294,16 +521,16 @@ class MainWindow(QMainWindow):
 
         view_menu = self.menuBar().addMenu("视图(&V)")
         self._add_action(view_menu, "适应图形", lambda: self.canvas.fitInView(self.canvas.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio), "F")
-        self._add_action(view_menu, "编译 / 预览", lambda: self.tabs.setCurrentIndex(1), "Ctrl+1")
-        self._add_action(view_menu, "编辑", lambda: self.tabs.setCurrentIndex(0), "Ctrl+2")
-        self._add_action(view_menu, "帮助", lambda: self.tabs.setCurrentIndex(2), "F1")
+        self._add_action(view_menu, "编译 / 预览", lambda: self._show_page(1), "Ctrl+1")
+        self._add_action(view_menu, "编辑", lambda: self._show_page(0), "Ctrl+2")
+        self._add_action(view_menu, "帮助", lambda: self._show_page(2), "F1")
 
         tools_menu = self.menuBar().addMenu("工具(&T)")
         self._add_action(tools_menu, "扫描 Mods 目录…", self._scan_mods)
         self._add_action(tools_menu, "重载自定义外观…", self._reload_custom_shapes)
 
         help_menu = self.menuBar().addMenu("帮助(&H)")
-        self._add_action(help_menu, "使用方法与快捷键", lambda: self.tabs.setCurrentIndex(2), "F1")
+        self._add_action(help_menu, "使用方法与快捷键", lambda: self._show_page(2), "F1")
 
         toolbar = self.addToolBar("主工具栏")
         toolbar.setObjectName("main")
@@ -479,13 +706,14 @@ class MainWindow(QMainWindow):
     def _update_enabled(self) -> None:
         enabled = self.document is not None
         for action in self.findChildren(QAction):
-            if action.text() in {"保存", "另存为…", "导出 JSON…", "导出 .sfs 包…", "删除选中零件", "复制选中零件", "区域批量复制…", "锁定/解除选择", "建立动态关联", "解除动态关联", "应用 JSON", "编译"}:
+            if action.text() in {"保存", "另存为…", "导出 JSON…", "导出 .sfs 包…", "复制", "剪切", "粘贴（可选关联）", "关联粘贴", "删除选中零件", "复制选中零件", "区域批量复制…", "锁定/解除选择", "建立动态关联", "解除动态关联", "应用 JSON", "编译"}:
                 action.setEnabled(enabled)
 
     def _update_batch_state(self) -> None:
         if not self.document:
             self.selection_label.setText("选中 0")
             self.link_status.setText("关联 0")
+            self.link_panel.set_sets([])
             self.batch_row.setEnabled(False)
             return
         is_part_document = self.document.kind in {"blueprint", "rockets"}
@@ -495,6 +723,7 @@ class MainWindow(QMainWindow):
         linked = {index for group in groups for index in group}
         self.selection_label.setText(f"选中 {len(selected)}" + (" · 已锁定" if self.selection_locked else ""))
         self.link_status.setText(f"关联 {len(groups)} 组 / {len(linked)} 件")
+        self.link_panel.set_sets(display_sets(self.document) if self.document else [])
         self.lock_button.blockSignals(True)
         self.lock_button.setChecked(self.selection_locked)
         self.lock_button.setText("解除锁定" if self.selection_locked else "锁定选择")
@@ -567,6 +796,7 @@ class MainWindow(QMainWindow):
             self.properties.set_part(active_parts(self.document)[selected[0]])
         self._loading = False
         self._update_batch_state()
+        self._sync_float_panel(self.layout_combo.currentText() == "实时浮窗")
 
     def _canvas_part_moved(self, index: int, x: float, y: float) -> None:
         if not self.document:
@@ -751,8 +981,92 @@ class MainWindow(QMainWindow):
         if self.document:
             self._run_command("duplicate")
 
+    def _open_palette(self) -> None:
+        menu = QMenu(self)
+        for category, names in PART_CATEGORIES.items():
+            submenu = menu.addMenu(category)
+            for name in dict.fromkeys(names):
+                submenu.addAction(name).triggered.connect(lambda checked=False, n=name: self._begin_placement(n))
+        menu.exec(self.add_button.mapToGlobal(self.add_button.rect().bottomLeft()))
+
+    def _begin_placement(self, name: str) -> None:
+        if not self.document or self.document.kind not in {"blueprint", "rockets"}:
+            QMessageBox.information(self, "新建元素", "先打开蓝图或世界火箭快照。")
+            return
+        self.canvas.begin_placement(name)
+        self.statusBar().showMessage(f"放置 {name}：在画布上左键点击确定位置，Esc 取消。", 5000)
+
+    def _insert_part(self, name: str, x: float, y: float) -> None:
+        from .commands import add_part_at
+
+        if not self.document:
+            return
+        add_part_at(self.document, name, x, y)
+        self._refresh_from_model()
+        self.statusBar().showMessage(f"已添加 {name} 于 ({x}, {y})。", 3000)
+
+    def _delete_indices(self, indices: list[int]) -> None:
+        if not self.document:
+            return
+        self.document.metadata["selected_parts"] = list(indices)
+        answer = QMessageBox.question(
+            self, "删除零件", f"把 {len(indices)} 个零件拖进垃圾桶，确定删除？",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            self._run_command("delete")
+
+    def _copy_selection(self, cut: bool = False) -> None:
+        if not self.document:
+            return
+        count = copy_parts(self.document, cut=cut)
+        if cut:
+            self._refresh_from_model()
+        self.statusBar().showMessage(f"{'剪切' if cut else '复制'} {count} 个零件。", 3000)
+
+    def _paste_selection(self, linked: bool = False) -> None:
+        if not self.document:
+            return
+        if linked:
+            link, dx, dy = True, 1.0, 0.0
+        else:
+            dialog = PasteDialog(self)
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return
+            link, dx, dy = dialog.is_linked(), dialog.dx.value(), dialog.dy.value()
+        try:
+            count = paste_parts(self.document, link, dx, dy)
+        except Exception as exc:
+            QMessageBox.information(self, "粘贴", str(exc))
+            return
+        self._refresh_from_model()
+        self.statusBar().showMessage(f"已粘贴 {count} 个零件" + ("并建立关联。" if link else "。"), 3000)
+
+    def _link_join(self, set_index: int) -> None:
+        selected = self.document.metadata.get("selected_parts", []) if self.document else []
+        if not selected:
+            QMessageBox.information(self, "加入链", "先选中要加入的零件。")
+            return
+        link_add_to_chains(self.document, set_index, selected)
+        self._model_changed()
+
+    def _link_remove(self, set_index: int) -> None:
+        selected = self.document.metadata.get("selected_parts", []) if self.document else []
+        if selected:
+            unlink_indices(self.document, selected)
+            self._model_changed()
+
+    def _link_dissolve(self, set_index: int) -> None:
+        answer = QMessageBox.question(
+            self, "解散集合", "确定解散该关联合集？零件本身不会被删除。",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            link_dissolve(self.document, set_index)
+            self._model_changed()
+
     def _focus_command(self) -> None:
-        self.tabs.setCurrentIndex(0)
+        self._show_page(0)
         self.command_bar.edit.setFocus()
 
     def _rocket_changed(self, index: int) -> None:
@@ -846,7 +1160,9 @@ class MainWindow(QMainWindow):
         <h2>快速开始</h2>
         <ol>
           <li>在左侧资料库双击蓝图、世界快照或行星数据。</li>
-          <li>左键拖零件；右键拖出矩形，只选中完全包含在矩形内的零件。</li>
+          <li>左键点零件选中/取消，点已选中零件拖动整组；左键拖空白处平移画布；右键拖矩形框选。</li>
+          <li>左上角“＋ 新建元素”按游戏分类选零件，随后在画布上左键确定位置；拖到右下角垃圾桶删除。</li>
+          <li>右上角切换工作模式（蓝图 / 世界快照 / 模组 / 应用配置）与布局（横向 / 纵向 / 分屏 / 单屏 / 多窗口 / 实时浮窗）。</li>
           <li>点击“锁定选择”固定批量目标，然后连续执行移动、改属性或区域复制。</li>
           <li>“区域复制”可把选区复制 n 遍，每遍叠加 X/Y 位移；勾选动态关联后改一个会同步其他副本。</li>
           <li>输入命令做批量操作，例如 <code>select Fuel Tank</code> 后 <code>fuel 0.5</code>。</li>
@@ -860,7 +1176,9 @@ class MainWindow(QMainWindow):
           <tr><td>Ctrl+Shift+S</td><td>另存为</td></tr>
           <tr><td>Ctrl+E / Ctrl+Shift+E</td><td>导出 JSON / .sfs 包</td></tr>
           <tr><td>Ctrl+L</td><td>聚焦命令栏</td></tr>
-          <tr><td>Ctrl+D / Delete</td><td>复制 / 删除选中零件</td></tr>
+          <tr><td>Ctrl+C / Ctrl+X / Ctrl+V</td><td>复制 / 剪切 / 粘贴（弹出关联选项）</td></tr>
+          <tr><td>Ctrl+Shift+V</td><td>关联粘贴：粘贴后改一个，其他对应项同步</td></tr>
+          <tr><td>Ctrl+D / Delete</td><td>原地复制 / 删除选中零件</td></tr>
           <tr><td>Ctrl+Shift+C</td><td>区域批量复制</td></tr>
           <tr><td>Ctrl+Shift+L</td><td>锁定 / 解除选择</td></tr>
           <tr><td>Ctrl+Shift+K / Ctrl+Shift+U</td><td>建立 / 解除动态关联</td></tr>
@@ -877,13 +1195,14 @@ class MainWindow(QMainWindow):
           <li><b>框选：</b>右键拖出矩形，只有包围盒完全在矩形内的零件才会入选；按住 Ctrl 可追加。</li>
           <li><b>锁定选择：</b>锁定后点击图形或零件列表不会改变批量目标，避免误选。当前活动零件仍可查看属性。</li>
           <li><b>区域复制：</b>例如 <code>copyn 20 10 0 link</code> 表示把选区向右复制 20 遍，每次 X 位移 10，并建立动态关联。</li>
-          <li><b>动态关联：</b>普通属性修改会同步到同组副本；位置修改会叠加相同位移，保留各副本相对位置。关联件使用青色虚线边框。</li>
+          <li><b>动态关联：</b>关联合集内可有多条链，每条链连接若干对应零件。属性栏每行显示如 <code>关联合集1: 475&476;477&478</code>；改其中一个，只同步同一行的对应项。位置按位移同步，保留各副本相对位置；角度、缩放、其他字段按相同值同步。</li>
+          <li><b>集合操作：</b>选中零件后可在属性栏把选中项加入链、移出选中项，或确认后解散整个集合。</li>
           <li><b>连接处理：</b>世界火箭复制时会复制选区内部的 joints 并重映射索引；跨选区的连接不会自动生成。</li>
           <li><b>会话边界：</b>动态关联只保存在当前编辑会话，不写入游戏 JSON。保存后重新打开需要重新建立关联。</li>
         </ul>
         <h2>渲染与 Mod 定义</h2>
         <ul>
-          <li>图形按真实字段绘制：燃料箱读 <code>N.width_original / height / fuel_percent</code>，结构件读 <code>N.size</code>，引擎读 <code>B.engine_on</code> 画火焰；<code>T.color_tex</code> 决定颜色。</li>
+          <li>零件使用从 blue-example3 零件总览图抠出的透明 PNG：柱形/梯形油箱按 <code>N.width_a / width_b</code> 选择，整流罩有/无底部卡槽分别绘制，拼接器按 <code>N.force_percent</code> 画正弦透明度半透膜；其余零件仍按真实字段程序绘制。</li>
           <li>世界火箭预览会画 <code>joints</code> 虚线和分级颜色点；<b>蓝图文件本身没有 joints</b>，由游戏按几何位置重算。</li>
           <li><b>Mods 扫描：</b>工具菜单可登记游戏 <code>Mods/</code> 下的 .pack、贴图包、自定义太阳系与 .dll；<code>.pack</code> 是 Unity AssetBundle，本工具不改写它。</li>
           <li><b>编辑器侧自定义外观：</b>在 <code>data/mods/*.json</code> 写 <code>{custom_json}</code>，然后点“重载自定义外观”。kind 可选 tank/capsule/cone/fairing/engine/strut/separator/parachute/heatshield/probe/docking/leg/wheel/rcs/generic。</li>
@@ -1049,9 +1368,12 @@ class MainWindow(QMainWindow):
         else:
             self.statusBar().showMessage("目录已绑定，存档与行星数据已扫描。", 4000)
 
-    def _scan_mods(self) -> None:
+    def _scan_mods(self, silent: bool = False) -> None:
         report = scan_game_mods(self.settings.game_directory)
-        QMessageBox.information(self, "Mods 扫描", report.summary())
+        sources = scan_reference_sources(Path(__file__).resolve().parents[1])
+        report.reference_sources = sources.reference_sources
+        if not silent:
+            QMessageBox.information(self, "Mods 扫描", report.summary())
 
     def _reload_custom_shapes(self) -> None:
         self.custom_shapes = load_custom_shapes(DATA_DIR)

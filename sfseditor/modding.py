@@ -19,6 +19,7 @@ class ModReport:
     texture_packs: list[str] = field(default_factory=list)
     solar_systems: list[str] = field(default_factory=list)
     code_mods: list[str] = field(default_factory=list)
+    reference_sources: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
     def summary(self) -> str:
@@ -36,6 +37,9 @@ class ModReport:
         ):
             if values:
                 lines.append(f"{label}: " + "、".join(values[:20]))
+        if self.reference_sources:
+            lines.append("已收录参考资料：")
+            lines.extend("  " + item for item in self.reference_sources[:12])
         for warning in self.warnings:
             lines.append(f"提示：{warning}")
         return "\n".join(lines)
@@ -76,6 +80,31 @@ def scan_game_mods(game_directory: str | Path | None) -> ModReport:
         report.solar_systems = sorted(p.name for p in solar_dir.iterdir() if p.is_dir())
     report.code_mods = sorted(p.name for p in mods.rglob("*.dll"))
     report.warnings.append(".pack 是 Unity AssetBundle；本工具只登记，不改写其中的零件定义。")
+    return report
+
+
+def scan_reference_sources(app_dir: str | Path | None) -> ModReport:
+    """Inventory the bundled research资料 in resource/mods_sources.
+
+    Nothing there is executed or written; it only informs the editor's docs.
+    """
+    report = ModReport()
+    root = (Path(app_dir) / "resource" / "mods_sources") if app_dir else None
+    if root is None or not root.is_dir():
+        return report
+    known = {
+        "Part-Text-Mod-SFS-main": "零件 JSON 字段编辑 / 非 90° 镜像修正（C# 源码）",
+        "SFS-SystemMaker-main": "自定义太阳系 heightmap / 基础文件生成（Python）",
+        "SFS system editor": "完整 Vanilla 行星数据预设",
+        "Orbit Editor V1.0": "轨道 sma/ecc/arg/phase 实时编辑（依赖 UITools）",
+    }
+    for folder in root.iterdir():
+        if folder.is_dir():
+            report.reference_sources.append(f"{folder.name}：{known.get(folder.name, '参考资料')}")
+    if (root / "UITools.dll").exists():
+        report.reference_sources.append("UITools.dll：Orbit Editor 的 UI 框架依赖")
+    if (root / "orbit editor.txt").exists():
+        report.reference_sources.append("orbit editor.txt：轨道编辑器说明原文")
     return report
 
 
