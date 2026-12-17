@@ -1,4 +1,0 @@
-app_dir=D:\高晨旭\I=hippo=gcx\the documment\new\高晨旭8\others\invention\SFSeditor
-settings=D:\高晨旭\I=hippo=gcx\the documment\new\高晨旭8\others\invention\SFSeditor\data\settings.json
-window=ok
-screenshot=data\sfs_exe_window.png

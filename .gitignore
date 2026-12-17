@@ -8,6 +8,7 @@ data/exe_smoke.png
 data/blue3_window.png
 data/sfs_exe_window.png
 data/verify.txt
+data/exe_verify.txt
 data/.preview_temp.png
 .venv/
 build/
