@@ -57,6 +57,7 @@ from PySide6.QtWidgets import (
 from .core import SfsFormatError, active_parts, parse_json_text
 from .part_visual import PartVisual, visual_for
 from .semantics import FIELD_SPECS, field_label, walk_fields
+from .sprite_index import entries
 from .storage import Settings
 
 
@@ -164,7 +165,22 @@ def sprite_pixmap(name: str) -> QPixmap | None:
     roots = [Path(os.environ.get("SFSEDITOR_APP_DIR", Path(__file__).resolve().parents[1]))]
     if getattr(sys, "frozen", False):
         roots.insert(0, Path(getattr(sys, "_MEIPASS", ".")))
-    path = next((root / "assets" / "sprites" / f"{name}.png" for root in roots if (root / "assets" / "sprites" / f"{name}.png").exists()), None)
+    # 优先 catalog2 真实贴图（与图鉴、离屏渲染共用同一批 PNG）
+    candidates = (
+        root / "assets" / "sprites" / "catalog2" / name
+        for root in roots
+    )
+    path = next((candidate for candidate in candidates if candidate.exists()), None)
+    if path is None:
+        path = next(
+            (
+                candidate
+                for root in roots
+                for candidate in (root / "assets" / "sprites" / f"{name}.png", root / "assets" / "sprites" / "lib" / f"{name}.png")
+                if candidate.exists()
+            ),
+            None,
+        )
     pixmap = QPixmap(str(path)) if path else QPixmap()
     _SPRITE_CACHE[name] = pixmap
     return pixmap if not pixmap.isNull() else None
@@ -208,9 +224,14 @@ class PartCanvas(QGraphicsView):
         self._joints: list[tuple[int, int]] = []
         self._stage_indexes: dict[int, str] = {}
         self._stacked_fairings: set[int] = set()
+        self._adaptive: dict[int, dict] = {}
+        self._adaptive_enabled = True
         self._empty_text = "导入蓝图或世界火箭快照后显示预览"
         self._place_name: str | None = None
         self._pan_click_pos: QPointF | None = None
+        self._press_selection: set[int] = set()
+        self._press_ctrl = False
+        self._drag_moved = False
         self._setup_trash()
         self.setMouseTracking(True)
 
@@ -246,6 +267,14 @@ class PartCanvas(QGraphicsView):
     def set_snap(self, enabled: bool) -> None:
         self._snap = enabled
 
+    def set_adaptive_enabled(self, enabled: bool) -> None:
+        """禁用适应变形预览（对应游戏 AdaptModule.disableAdaptation）。"""
+        from . import adaptive
+        self._adaptive_enabled = bool(enabled)
+        adaptive.set_enabled(self._adaptive_enabled)
+        if self._parts:
+            self.set_parts(self._parts, sorted(self._selected), sorted(self._linked))
+
     def set_read_only(self, read_only: bool) -> None:
         self._read_only = read_only
 
@@ -264,10 +293,15 @@ class PartCanvas(QGraphicsView):
         self._joints = list(joints or [])
         self._stage_indexes = dict(stages or {})
 
-    def set_parts(self, parts: list[dict], selected: list[int] | None = None, linked: list[int] | None = None) -> None:
+    def set_parts(self, parts: list[dict], selected: list[int] | None = None,
+                  linked: list[int] | None = None, refit: bool = False) -> None:
         self._parts = parts
         self._selected = set(selected or [])
         self._linked = set(linked or [])
+        # Adaptive deformation: recomputed live from the current layout so
+        # moving a tank onto a coaxial neighbour widens the contact end.
+        from .adaptive import compute
+        self._adaptive = compute(parts) if self._adaptive_enabled else {}
         # Fairings stacked on top of another same-diameter fairing hide the
         # bottom locating lip in game.
         fairings = {}
@@ -279,7 +313,7 @@ class PartCanvas(QGraphicsView):
         for index, (x, y) in fairings.items():
             if any(other != index and abs(ox - x) < 0.6 and 0 < oy - y < 4 for other, (ox, oy) in fairings.items()):
                 self._stacked_fairings.add(index)
-        self._rebuild()
+        self._rebuild(refit=refit)
 
     def clear_canvas(self, text: str | None = None) -> None:
         self._parts = []
@@ -293,7 +327,15 @@ class PartCanvas(QGraphicsView):
     def _scene_selection_changed(self) -> None:
         self._selected = {item.index for item in self.scene.selectedItems() if isinstance(item, PartItem)}
 
-    def _rebuild(self) -> None:
+    def _rebuild(self, refit: bool = False) -> None:
+        """重建场景。默认保留当前视图变换——拖动/属性改动后不能把视图重置到适应宽度。
+
+        只有第一次装载（_first_layout）或用户显式按 F 时才 fitInView。
+        """
+        # 记住视图变换，重建后恢复（拖动刷新不能重置缩放/平移）。
+        transform = self.transform()
+        h_val = self.horizontalScrollBar().value()
+        v_val = self.verticalScrollBar().value()
         self.scene.clear()
         self._items = []
         self._draw_grid()
@@ -316,18 +358,34 @@ class PartCanvas(QGraphicsView):
             bounds = QRectF(-100, -100, 200, 200)
         margin = max(bounds.width(), bounds.height()) * 0.18 + 60
         self.scene.setSceneRect(bects_adjusted(bounds, margin))
-        if self.scene.views():
-            self.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+        if refit or not getattr(self, "_first_layout_done", False):
+            if self.scene.views():
+                self.fitInView(self.scene.sceneRect(), Qt.AspectRatioMode.KeepAspectRatio)
+            self._first_layout_done = True
+        else:
+            self.setTransform(transform)
+            self.horizontalScrollBar().setValue(h_val)
+            self.verticalScrollBar().setValue(v_val)
 
     def _draw_grid(self) -> None:
-        rect = QRectF(-4000, -4000, 8000, 8000)
+        """Always show 0.5-unit lines; 1-unit and 5-unit lines are darker."""
         pen_minor = QPen(QColor("#182231"), 0)
-        pen_major = QPen(QColor("#243247"), 0)
+        pen_unit = QPen(QColor("#243247"), 0)
+        pen_major = QPen(QColor("#334463"), 0)
         step = self._grid_step
-        for x in range(-4000, 4001, int(step)):
-            self.scene.addLine(x, -4000, x, 4000, pen_major if x % (step * 5) == 0 else pen_minor)
-        for y in range(-4000, 4001, int(step)):
-            self.scene.addLine(-4000, y, 4000, y, pen_major if y % (step * 5) == 0 else pen_minor)
+        half = step / 2
+        for x in range(-4000, 4001, int(half)):
+            if abs(x % step) < 1e-6:
+                pen = pen_major if abs(x % (step * 5)) < 1e-6 else pen_unit
+            else:
+                pen = pen_minor
+            self.scene.addLine(x, -4000, x, 4000, pen)
+        for y in range(-4000, 4001, int(half)):
+            if abs(y % step) < 1e-6:
+                pen = pen_major if abs(y % (step * 5)) < 1e-6 else pen_unit
+            else:
+                pen = pen_minor
+            self.scene.addLine(-4000, y, 4000, y, pen)
 
     def _make_part_item(self, index: int, part: dict) -> QGraphicsItem:
         name = str(part.get("n", "Part"))
@@ -337,19 +395,72 @@ class PartCanvas(QGraphicsView):
         y = float(pos.get("y", 0) or 0)
         angle = float(orientation.get("z", 0) or 0)
         visual = visual_for(part, self._custom_shapes)
-        if index in self._stacked_fairings and visual.sprite == "fairing_notch":
+        # 尺寸按蓝图 N 字段（参数化零件）或贴图真实尺寸；避免把变体画成同一大小。
+        from .catalog_sprite import lookup as _lookup_sprite, size_for as _size_for
+        ref = _lookup_sprite(part)
+        unit_w, unit_h = _size_for(part)
+        if ref is not None:
+            visual = PartVisual(
+                visual.kind, unit_w, unit_h, visual.fill, visual.stroke,
+                visual.accent, visual.fuel, visual.flame, visual.fragment,
+                visual.custom, ref.file, visual.membrane, visual.notched,
+            )
+        deform = self._adaptive.get(index)
+        if deform:
+            from .part_visual import PartVisual as _PV
+            width, height, sprite = visual.width, visual.height, visual.sprite
+            membrane = visual.membrane
+            notched = visual.notched
+            if deform["kind"] == "tank":
+                target = deform.get("width_b", deform.get("width_a"))
+                if target is not None:
+                    width = float(target)
+                    # 有真实贴图时只改占位宽度，不换成 manifest 老贴图以免错位。
+                    if not visual.sprite.endswith(".png"):
+                        from .sprite_index import entries as _entries
+                        hit = next((item["name"] for item in _entries()
+                                    if item.get("kind") == "cylinder"
+                                    and abs(item.get("w", 0) - width) < 0.3), "")
+                        sprite = hit or sprite
+            elif deform["kind"] == "fairing":
+                width = float(deform.get("top_radius", width))
+            elif deform["kind"] == "separator":
+                membrane = float(deform.get("membrane", membrane))
+            visual = _PV(visual.kind, width, height, visual.fill, visual.stroke,
+                         visual.accent, visual.fuel, visual.flame, visual.fragment,
+                         visual.custom, sprite, membrane, notched)
+        if index in self._stacked_fairings and visual.notched:
+            plain = next((item["name"] for item in entries() if item.get("kind", "").startswith("fairing")
+                          and not item.get("notched") and abs(item.get("w", 0) - visual.width) < 0.3), "")
             visual = PartVisual(
                 visual.kind, visual.width, visual.height, visual.fill, visual.stroke,
                 visual.accent, visual.fuel, visual.flame, visual.fragment, visual.custom,
-                "fairing_plain", visual.membrane,
+                plain or "fairing_plain", visual.membrane, False,
             )
         pixel_scale = self._grid_step
         path = visual_path(visual, pixel_scale)
         item = PartItem(index, name, path, visual, index in self._linked)
-        item.setPos(x * pixel_scale, -y * pixel_scale)
+        # 参数化渲染提示：油箱梯形两端半径、连接器膜长度（0=薄环）。
+        from .part_size import tank_taper, separator_membrane
+        from .catalog_sprite import anchor_y as _anchor_y
+        if name == "Fuel Tank":
+            item.taper = tank_taper(part)
+        if name == "Separator":
+            item.membrane_len = separator_membrane(part)
+        # y 锚点校准：截图连通域中心与蓝图 p.y 的偏差，逐零件修正。
+        draw_y = y + _anchor_y(part)
+        item.setPos(x * pixel_scale, -draw_y * pixel_scale)
         item.setRotation(-angle)
+        # 与游戏 OrientationModule 一致：o.x / o.y 是 localScale 的镜像位。
+        flip_x = -1.0 if float(orientation.get("x", 1) or 1) < 0 else 1.0
+        flip_y = -1.0 if float(orientation.get("y", 1) or 1) < 0 else 1.0
+        if flip_x < 0 or flip_y < 0:
+            from PySide6.QtGui import QTransform
+            item.setTransform(QTransform().scale(flip_x, flip_y), True)
         item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable, not self._selection_locked)
-        item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable, not self._read_only)
+        # 拖动完全由 PartCanvas 的鼠标事件接管：Qt 原生 movable 会和手动
+        # setPos 双重移动（拖不动/屏闪），这里必须关闭。
+        item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable, False)
         item.setFlag(QGraphicsItem.GraphicsItemFlag.ItemSendsGeometryChanges, True)
         item.setZValue(2 if index in self._selected else 1)
         item.setSelected(index in self._selected)
@@ -400,20 +511,17 @@ class PartCanvas(QGraphicsView):
             if self._selection_locked and item.index not in self._selected:
                 event.accept()
                 return
-            if item.index not in self._selected:
-                if not ctrl:
-                    self.scene.clearSelection()
-                item.setSelected(True)
-            elif ctrl:
-                item.setSelected(False)
-            if not self._read_only and item.isSelected():
+            # 选择只在「点击（未移动）」时改变；拖动保留按下时的选择集。
+            self._press_selection = set(self._selected)
+            self._press_ctrl = ctrl
+            self._drag_moved = False
+            if not self._read_only:
                 self._drag_item = item
                 self._drag_start = self.mapToScene(event.position().toPoint())
                 self._drag_origin = item.pos()
-                indices = sorted(self._selected)
+                indices = sorted(self._press_selection)
                 self._drag_origins = {index: self._items[index].pos() for index in indices}
                 self.trash_zone.show()
-            self.selectionChanged.emit(self.selected_indices())
             event.accept()
             return
         super().mousePressEvent(event)
@@ -439,6 +547,8 @@ class PartCanvas(QGraphicsView):
                     round(delta.x() / self._grid_step * 4) / 4 * self._grid_step,
                     round(delta.y() / self._grid_step * 4) / 4 * self._grid_step,
                 )
+            if delta.manhattanLength() > 0.5:
+                self._drag_moved = True
             for index, origin in self._drag_origins.items():
                 self._items[index].setPos(origin + delta)
             event.accept()
@@ -494,11 +604,30 @@ class PartCanvas(QGraphicsView):
                 dx = delta.x() / self._grid_step
                 dy = -delta.y() / self._grid_step
                 self.partsMoved.emit(indices, dx, dy)
+                # 拖动：保留按下时的选择集，绝不改选择。
+                self._apply_selection(self._press_selection)
+            else:
+                # 点击（未移动）：才取消/更改选择。
+                clicked = item.index
+                if not self._press_ctrl:
+                    new_selection = {clicked}
+                elif clicked in self._press_selection:
+                    new_selection = self._press_selection - {clicked}
+                else:
+                    new_selection = self._press_selection | {clicked}
+                self._apply_selection(new_selection)
             self._drag_origins = {}
             self.trash_zone.hide()
         super().mouseReleaseEvent(event)
         self.selectionChanged.emit(self.selected_indices())
         self.viewChanged.emit()
+
+    def _apply_selection(self, indices: set[int]) -> None:
+        """把选择集同步到场景（绕过 scene.selectionChanged 的递归回填）。"""
+        self._selected = set(indices)
+        for index, scene_item in enumerate(self._items):
+            if index < len(self._items):
+                scene_item.setSelected(index in self._selected)
 
     def wheelEvent(self, event) -> None:
         factor = 1.15 if event.angleDelta().y() > 0 else 1 / 1.15
@@ -551,6 +680,23 @@ class PartItem(QGraphicsItem):
     def paint(self, painter: QPainter, option, widget=None) -> None:
         visual = self.visual
         bounds = self.path.boundingRect()
+
+        # 有真实透明贴图时，只画贴图：位图自带轮廓、渐变与纹理，
+        # 再叠加程序化矢量装饰会留下「旧 SVG 渲染」残影并使位置错乱。
+        real_pixmap = sprite_pixmap(visual.sprite) if visual.sprite else None
+        if real_pixmap is not None:
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            taper = getattr(self, "taper", None)
+            if taper and abs(taper[0] - taper[1]) > 0.01 and bounds.width() > 0:
+                self._draw_tapered(painter, bounds, real_pixmap, taper)
+            else:
+                painter.drawPixmap(bounds, real_pixmap, QRectF(real_pixmap.rect()))
+            if visual.kind == "separator":
+                self._draw_membrane(painter, bounds)
+            self._paint_overlays(painter, bounds, textured=True)
+            return
+
         fill = QColor(visual.fill)
         if self.isSelected():
             fill = fill.lighter(140)
@@ -620,14 +766,74 @@ class PartItem(QGraphicsItem):
             painter.setBrush(QBrush(QColor(visual.accent)))
             painter.drawEllipse(bounds.center(), 2.5, 2.5)
 
+        self._paint_overlays(painter, bounds)
+
+    def _draw_tapered(self, painter: QPainter, bounds: QRectF, pixmap: QPixmap,
+                      taper: tuple[float, float]) -> None:
+        """把油箱贴图按 width_a/width_b 逐行缩放成梯形（顶端=width_a，底端=width_b）。
+
+        逐行 drawPixmap 而不是拉伸到 path：贴图自带高光/纹理，逐行缩放能保留纹理，
+        同时精确表现贴合变形。
+        """
+        top_r, bottom_r = taper
+        base = max(0.01, self.visual.width)  # 贴图代表 width_original
+        rows = max(8, int(bounds.height()))
+        for row in range(rows):
+            t = row / max(1, rows - 1)
+            radius = top_r + (bottom_r - top_r) * t
+            factor = radius / base
+            src_y = row * pixmap.height() / rows
+            src_h = pixmap.height() / rows + 0.5
+            target_w = bounds.width() * factor
+            target_x = bounds.center().x() - target_w / 2
+            target_y = bounds.top() + row * bounds.height() / rows
+            target_h = bounds.height() / rows + 0.6
+            painter.drawPixmap(
+                QRectF(target_x, target_y, target_w, target_h),
+                pixmap,
+                QRectF(0, src_y, pixmap.width(), src_h),
+            )
+
+    def _draw_membrane(self, painter: QPainter, bounds: QRectF) -> None:
+        """按蓝图的 height 画连接器半透膜；height=0 的薄环不画膜。"""
+        length = getattr(self, "membrane_len", 0.0)
+        if length <= 0:
+            return
+        scale = max(4.0, bounds.width() / max(0.5, self.visual.width))
+        height_px = length * scale
+        strips = max(6, min(48, int(height_px / 3)))
+        left, width = bounds.left(), bounds.width()
+        top = bounds.top() - height_px
+        for i in range(strips):
+            t = (i + 0.5) / strips
+            color = QColor("#93c5fd")
+            color.setAlpha(int(95 * math.sin(math.pi * t)))
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QBrush(color))
+            painter.drawRect(QRectF(left, top + height_px * t / strips,
+                                    width, height_px / strips + 0.6))
+
+    def _paint_overlays(self, painter: QPainter, bounds: QRectF,
+                        textured: bool = False) -> None:
+        """分级标记与选中/关联描边；位于最上层。
+
+        有真实贴图时不再画矢量 path 轮廓——那是"沙漏黑线"的来源。
+        选中/关联状态改用轻量角标，既保留反馈又不污染贴图。
+        """
         if self.stage_color:
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(QBrush(QColor(self.stage_color)))
             painter.drawEllipse(QRectF(bounds.left() - 1, bounds.top() - 1, 5, 5))
 
-        pixmap = sprite_pixmap(visual.sprite)
-        if pixmap is not None:
-            painter.drawPixmap(bounds, pixmap, QRectF(pixmap.rect()))
+        if textured:
+            if self.isSelected() or self.linked:
+                color = QColor("#22d3ee") if self.linked else QColor("#f8fafc")
+                pen = QPen(color, 1.6, Qt.PenStyle.DashLine if self.linked else Qt.PenStyle.SolidLine)
+                painter.setPen(pen)
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                margin = 1.5
+                painter.drawRect(bounds.adjusted(-margin, -margin, margin, margin))
+            return
 
         pen = QPen(QColor("#f8fafc") if self.isSelected() else QColor("#0b1220"), 1.5)
         if self.linked:
@@ -637,13 +843,8 @@ class PartItem(QGraphicsItem):
         painter.drawPath(self.path)
 
     def itemChange(self, change, value):
-        if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange and self.scene() and self.scene().views():
-            view = self.scene().views()[0]
-            if isinstance(view, PartCanvas) and view._snap and view._drag_item is self:
-                pos = value.toPointF()
-                pos.setX(round(pos.x() / view._grid_step * 4) / 4 * view._grid_step)
-                pos.setY(round(pos.y() / view._grid_step * 4) / 4 * view._grid_step)
-                return pos
+        # 位置吸附已在 PartCanvas.mouseMoveEvent 里统一处理；这里若再 snap
+        # 会和手动 setPos 叠加，导致拖动抖动/屏闪。
         return super().itemChange(change, value)
 
 

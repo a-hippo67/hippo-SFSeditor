@@ -1,0 +1,4525 @@
+{
+ "version": 3,
+ "taper": [
+  {
+   "name": "taper_small_on_big_00_up",
+   "file": "lib/taper_small_on_big_00_up.png",
+   "box": [
+    140,
+    87,
+    414,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 4.0,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_01_down",
+   "file": "lib/taper_small_on_big_01_down.png",
+   "box": [
+    840,
+    91,
+    962,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.0,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_02_down",
+   "file": "lib/taper_small_on_big_02_down.png",
+   "box": [
+    566,
+    150,
+    688,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.0,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_03_down",
+   "file": "lib/taper_small_on_big_03_down.png",
+   "box": [
+    703,
+    121,
+    825,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.0,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_04_down",
+   "file": "lib/taper_small_on_big_04_down.png",
+   "box": [
+    49,
+    181,
+    140,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 1.5,
+   "w_bottom": 1.0,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_05_down",
+   "file": "lib/taper_small_on_big_05_down.png",
+   "box": [
+    430,
+    180,
+    550,
+    210
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.0,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_06_down",
+   "file": "lib/taper_small_on_big_06_down.png",
+   "box": [
+    369,
+    318,
+    521,
+    408
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.0,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_07_down",
+   "file": "lib/taper_small_on_big_07_down.png",
+   "box": [
+    551,
+    289,
+    703,
+    408
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.0,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_08_down",
+   "file": "lib/taper_small_on_big_08_down.png",
+   "box": [
+    34,
+    362,
+    186,
+    393
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.0,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_09_down",
+   "file": "lib/taper_small_on_big_09_down.png",
+   "box": [
+    201,
+    332,
+    353,
+    393
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.0,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_10_down",
+   "file": "lib/taper_small_on_big_10_down.png",
+   "box": [
+    719,
+    384,
+    840,
+    606
+   ],
+   "cap": 1.0,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.5,
+   "h": 3.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_11_down",
+   "file": "lib/taper_small_on_big_11_down.png",
+   "box": [
+    871,
+    372,
+    1023,
+    606
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.5,
+   "h": 4.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_12_down",
+   "file": "lib/taper_small_on_big_12_down.png",
+   "box": [
+    354,
+    509,
+    475,
+    591
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.5,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_13_down",
+   "file": "lib/taper_small_on_big_13_down.png",
+   "box": [
+    506,
+    477,
+    627,
+    591
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.5,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_14_down",
+   "file": "lib/taper_small_on_big_14_down.png",
+   "box": [
+    49,
+    562,
+    170,
+    591
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.5,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_15_down",
+   "file": "lib/taper_small_on_big_15_down.png",
+   "box": [
+    201,
+    533,
+    323,
+    591
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 1.5,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_16_down",
+   "file": "lib/taper_small_on_big_16_down.png",
+   "box": [
+    49,
+    713,
+    201,
+    744
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 0.5,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_17_down",
+   "file": "lib/taper_small_on_big_17_down.png",
+   "box": [
+    232,
+    715,
+    384,
+    774
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.5,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_18_down",
+   "file": "lib/taper_small_on_big_18_down.png",
+   "box": [
+    415,
+    716,
+    566,
+    804
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.5,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_19_down",
+   "file": "lib/taper_small_on_big_19_down.png",
+   "box": [
+    597,
+    719,
+    748,
+    835
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 1.5,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_20_down",
+   "file": "lib/taper_small_on_big_20_down.png",
+   "box": [
+    779,
+    778,
+    962,
+    1018
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 1.5,
+   "h": 4.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_21_down",
+   "file": "lib/taper_small_on_big_21_down.png",
+   "box": [
+    64,
+    865,
+    247,
+    896
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 1.5,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_22_down",
+   "file": "lib/taper_small_on_big_22_down.png",
+   "box": [
+    308,
+    929,
+    490,
+    1018
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 1.5,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_23_down",
+   "file": "lib/taper_small_on_big_23_down.png",
+   "box": [
+    521,
+    913,
+    703,
+    1034
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 1.5,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_24_down",
+   "file": "lib/taper_small_on_big_24_down.png",
+   "box": [
+    64,
+    958,
+    247,
+    1018
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 1.5,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_25_down",
+   "file": "lib/taper_small_on_big_25_down.png",
+   "box": [
+    80,
+    1143,
+    231,
+    1171
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 2.0,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_26_down",
+   "file": "lib/taper_small_on_big_26_down.png",
+   "box": [
+    262,
+    1144,
+    414,
+    1201
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 2.0,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_27_down",
+   "file": "lib/taper_small_on_big_27_down.png",
+   "box": [
+    445,
+    1147,
+    596,
+    1232
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 2.0,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_28_down",
+   "file": "lib/taper_small_on_big_28_down.png",
+   "box": [
+    627,
+    1151,
+    779,
+    1262
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 2.0,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_29_down",
+   "file": "lib/taper_small_on_big_29_down.png",
+   "box": [
+    810,
+    1161,
+    962,
+    1384
+   ],
+   "cap": 1.0,
+   "direction": "down",
+   "w_top": 2.5,
+   "w_bottom": 2.0,
+   "h": 3.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_30_down",
+   "file": "lib/taper_small_on_big_30_down.png",
+   "box": [
+    80,
+    1258,
+    262,
+    1491
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.0,
+   "h": 4.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_31_down",
+   "file": "lib/taper_small_on_big_31_down.png",
+   "box": [
+    293,
+    1295,
+    475,
+    1354
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.0,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_32_down",
+   "file": "lib/taper_small_on_big_32_down.png",
+   "box": [
+    506,
+    1327,
+    688,
+    1445
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.0,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_33_down",
+   "file": "lib/taper_small_on_big_33_down.png",
+   "box": [
+    278,
+    1434,
+    460,
+    1521
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.0,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_34_down",
+   "file": "lib/taper_small_on_big_34_down.png",
+   "box": [
+    734,
+    1461,
+    916,
+    1491
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.0,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_35_down",
+   "file": "lib/taper_small_on_big_35_down.png",
+   "box": [
+    566,
+    1557,
+    748,
+    1780
+   ],
+   "cap": 1.0,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.5,
+   "h": 3.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_36_down",
+   "file": "lib/taper_small_on_big_36_down.png",
+   "box": [
+    110,
+    1624,
+    292,
+    1735
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.5,
+   "h": 2.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_37_down",
+   "file": "lib/taper_small_on_big_37_down.png",
+   "box": [
+    339,
+    1621,
+    521,
+    1704
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.5,
+   "h": 1.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_38_down",
+   "file": "lib/taper_small_on_big_38_down.png",
+   "box": [
+    810,
+    1615,
+    992,
+    1643
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.5,
+   "h": 0.5,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_small_on_big_39_down",
+   "file": "lib/taper_small_on_big_39_down.png",
+   "box": [
+    810,
+    1725,
+    992,
+    1780
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 3.0,
+   "w_bottom": 2.5,
+   "h": 1.0,
+   "sheet": "small_on_big"
+  },
+  {
+   "name": "taper_big_on_small_00_up",
+   "file": "lib/taper_big_on_small_00_up.png",
+   "box": [
+    21,
+    84,
+    299,
+    129
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.5,
+   "w_bottom": 3.0,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_01_up",
+   "file": "lib/taper_big_on_small_01_up.png",
+   "box": [
+    323,
+    90,
+    601,
+    221
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.5,
+   "w_bottom": 3.0,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_02_up",
+   "file": "lib/taper_big_on_small_02_up.png",
+   "box": [
+    625,
+    94,
+    903,
+    268
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.5,
+   "w_bottom": 3.0,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_03_up",
+   "file": "lib/taper_big_on_small_03_up.png",
+   "box": [
+    927,
+    107,
+    1205,
+    454
+   ],
+   "cap": 1.0,
+   "direction": "up",
+   "w_top": 2.5,
+   "w_bottom": 3.0,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_04_up",
+   "file": "lib/taper_big_on_small_04_up.png",
+   "box": [
+    1275,
+    227,
+    1507,
+    593
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.5,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_05_up",
+   "file": "lib/taper_big_on_small_05_up.png",
+   "box": [
+    1879,
+    201,
+    2111,
+    338
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.5,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_06_up",
+   "file": "lib/taper_big_on_small_06_up.png",
+   "box": [
+    21,
+    250,
+    299,
+    338
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.5,
+   "w_bottom": 3.0,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_07_up",
+   "file": "lib/taper_big_on_small_07_up.png",
+   "box": [
+    323,
+    322,
+    601,
+    686
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 3.0,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_08_up",
+   "file": "lib/taper_big_on_small_08_up.png",
+   "box": [
+    602,
+    367,
+    880,
+    547
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 3.0,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_09_up",
+   "file": "lib/taper_big_on_small_09_up.png",
+   "box": [
+    1554,
+    363,
+    1786,
+    547
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.5,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_10_up",
+   "file": "lib/taper_big_on_small_10_up.png",
+   "box": [
+    2206,
+    384,
+    2434,
+    430
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.5,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_11_up",
+   "file": "lib/taper_big_on_small_11_up.png",
+   "box": [
+    22,
+    432,
+    299,
+    523
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 3.0,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_12_up",
+   "file": "lib/taper_big_on_small_12_up.png",
+   "box": [
+    1879,
+    432,
+    2110,
+    570
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.5,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_13_up",
+   "file": "lib/taper_big_on_small_13_up.png",
+   "box": [
+    2205,
+    524,
+    2435,
+    616
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.5,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_14_up",
+   "file": "lib/taper_big_on_small_14_up.png",
+   "box": [
+    927,
+    551,
+    1205,
+    686
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 3.0,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_15_up",
+   "file": "lib/taper_big_on_small_15_up.png",
+   "box": [
+    21,
+    616,
+    299,
+    663
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 3.0,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_16_up",
+   "file": "lib/taper_big_on_small_16_up.png",
+   "box": [
+    625,
+    645,
+    903,
+    1011
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 3.0,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_17_up",
+   "file": "lib/taper_big_on_small_17_up.png",
+   "box": [
+    1577,
+    658,
+    1762,
+    1011
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.0,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_18_up",
+   "file": "lib/taper_big_on_small_18_up.png",
+   "box": [
+    1299,
+    693,
+    1484,
+    825
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.0,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_19_up",
+   "file": "lib/taper_big_on_small_19_up.png",
+   "box": [
+    1902,
+    670,
+    2088,
+    849
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.0,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_20_up",
+   "file": "lib/taper_big_on_small_20_up.png",
+   "box": [
+    21,
+    758,
+    299,
+    941
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 3.0,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_21_up",
+   "file": "lib/taper_big_on_small_21_up.png",
+   "box": [
+    2228,
+    711,
+    2413,
+    756
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.0,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_22_up",
+   "file": "lib/taper_big_on_small_22_up.png",
+   "box": [
+    323,
+    780,
+    601,
+    918
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 3.0,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_23_up",
+   "file": "lib/taper_big_on_small_23_up.png",
+   "box": [
+    928,
+    779,
+    1203,
+    825
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 3.0,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_24_up",
+   "file": "lib/taper_big_on_small_24_up.png",
+   "box": [
+    2228,
+    853,
+    2412,
+    941
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.0,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_25_up",
+   "file": "lib/taper_big_on_small_25_up.png",
+   "box": [
+    927,
+    919,
+    1204,
+    1011
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 3.0,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_26_up",
+   "file": "lib/taper_big_on_small_26_up.png",
+   "box": [
+    1299,
+    945,
+    1484,
+    1127
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.0,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_27_up",
+   "file": "lib/taper_big_on_small_27_up.png",
+   "box": [
+    1902,
+    951,
+    2088,
+    1313
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.0,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_28_down",
+   "file": "lib/taper_big_on_small_28_down.png",
+   "box": [
+    44,
+    1065,
+    277,
+    1244
+   ],
+   "cap": 0.5,
+   "direction": "down",
+   "w_top": 2.0,
+   "w_bottom": 0.5,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_29_up",
+   "file": "lib/taper_big_on_small_29_up.png",
+   "box": [
+    300,
+    1075,
+    532,
+    1429
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 2.5,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_30_up",
+   "file": "lib/taper_big_on_small_30_up.png",
+   "box": [
+    2228,
+    1035,
+    2412,
+    1081
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.0,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_31_up",
+   "file": "lib/taper_big_on_small_31_up.png",
+   "box": [
+    1578,
+    1107,
+    1762,
+    1243
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.0,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_32_up",
+   "file": "lib/taper_big_on_small_32_up.png",
+   "box": [
+    625,
+    1130,
+    856,
+    1174
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 2.5,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_33_up",
+   "file": "lib/taper_big_on_small_33_up.png",
+   "box": [
+    950,
+    1138,
+    1182,
+    1267
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 2.5,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_34_up",
+   "file": "lib/taper_big_on_small_34_up.png",
+   "box": [
+    2228,
+    1175,
+    2413,
+    1267
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 2.0,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_35_up",
+   "file": "lib/taper_big_on_small_35_up.png",
+   "box": [
+    1322,
+    1261,
+    1461,
+    1615
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 1.5,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_36_up",
+   "file": "lib/taper_big_on_small_36_up.png",
+   "box": [
+    625,
+    1296,
+    857,
+    1383
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 2.0,
+   "w_bottom": 2.5,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_37_up",
+   "file": "lib/taper_big_on_small_37_up.png",
+   "box": [
+    21,
+    1363,
+    253,
+    1545
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.5,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_38_up",
+   "file": "lib/taper_big_on_small_38_up.png",
+   "box": [
+    950,
+    1367,
+    1182,
+    1731
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.5,
+   "h": 4.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_39_up",
+   "file": "lib/taper_big_on_small_39_up.png",
+   "box": [
+    1601,
+    1361,
+    1739,
+    1406
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 1.5,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_40_up",
+   "file": "lib/taper_big_on_small_40_up.png",
+   "box": [
+    2251,
+    1368,
+    2389,
+    1545
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 1.5,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_41_up",
+   "file": "lib/taper_big_on_small_41_up.png",
+   "box": [
+    1926,
+    1413,
+    2064,
+    1545
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 1.5,
+   "h": 1.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_42_up",
+   "file": "lib/taper_big_on_small_42_up.png",
+   "box": [
+    626,
+    1476,
+    856,
+    1522
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.5,
+   "h": 0.5,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_43_up",
+   "file": "lib/taper_big_on_small_43_up.png",
+   "box": [
+    300,
+    1527,
+    531,
+    1708
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.5,
+   "w_bottom": 2.5,
+   "h": 2.0,
+   "sheet": "big_on_small"
+  },
+  {
+   "name": "taper_big_on_small_44_up",
+   "file": "lib/taper_big_on_small_44_up.png",
+   "box": [
+    1601,
+    1503,
+    1739,
+    1592
+   ],
+   "cap": 0.5,
+   "direction": "up",
+   "w_top": 1.0,
+   "w_bottom": 1.5,
+   "h": 1.0,
+   "sheet": "big_on_small"
+  }
+ ],
+ "fairing": [
+  {
+   "name": "fairing_fairings_00_plain",
+   "file": "lib/fairing_fairings_00_plain.png",
+   "box": [
+    28,
+    40,
+    100,
+    71
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_01_plain",
+   "file": "lib/fairing_fairings_01_plain.png",
+   "box": [
+    134,
+    40,
+    207,
+    132
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_02_plain",
+   "file": "lib/fairing_fairings_02_plain.png",
+   "box": [
+    28,
+    86,
+    100,
+    147
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_03_plain",
+   "file": "lib/fairing_fairings_03_plain.png",
+   "box": [
+    241,
+    71,
+    344,
+    102
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_04_lip",
+   "file": "lib/fairing_fairings_04_lip.png",
+   "box": [
+    241,
+    117,
+    344,
+    178
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_05_plain",
+   "file": "lib/fairing_fairings_05_plain.png",
+   "box": [
+    363,
+    71,
+    466,
+    254
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_06_plain",
+   "file": "lib/fairing_fairings_06_plain.png",
+   "box": [
+    485,
+    71,
+    618,
+    102
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_07_lip",
+   "file": "lib/fairing_fairings_07_lip.png",
+   "box": [
+    485,
+    117,
+    618,
+    178
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_08_plain",
+   "file": "lib/fairing_fairings_08_plain.png",
+   "box": [
+    637,
+    71,
+    771,
+    254
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_09_plain",
+   "file": "lib/fairing_fairings_09_plain.png",
+   "box": [
+    942,
+    71,
+    1167,
+    132
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_10_plain",
+   "file": "lib/fairing_fairings_10_plain.png",
+   "box": [
+    1201,
+    71,
+    1426,
+    163
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_11_plain",
+   "file": "lib/fairing_fairings_11_plain.png",
+   "box": [
+    1475,
+    71,
+    1700,
+    193
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_12_plain",
+   "file": "lib/fairing_fairings_12_plain.png",
+   "box": [
+    119,
+    148,
+    222,
+    254
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_13_plain",
+   "file": "lib/fairing_fairings_13_plain.png",
+   "box": [
+    957,
+    162,
+    1152,
+    285
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_14_plain",
+   "file": "lib/fairing_fairings_14_plain.png",
+   "box": [
+    1201,
+    177,
+    1426,
+    269
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_15_plain",
+   "file": "lib/fairing_fairings_15_plain.png",
+   "box": [
+    43,
+    200,
+    115,
+    254
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_16_plain",
+   "file": "lib/fairing_fairings_16_plain.png",
+   "box": [
+    241,
+    193,
+    344,
+    285
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_17_plain",
+   "file": "lib/fairing_fairings_17_plain.png",
+   "box": [
+    485,
+    193,
+    618,
+    285
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_18_plain",
+   "file": "lib/fairing_fairings_18_plain.png",
+   "box": [
+    1475,
+    223,
+    1700,
+    285
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_19_lip",
+   "file": "lib/fairing_fairings_19_lip.png",
+   "box": [
+    28,
+    269,
+    222,
+    300
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_20_lip",
+   "file": "lib/fairing_fairings_20_lip.png",
+   "box": [
+    241,
+    299,
+    436,
+    483
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_21_plain",
+   "file": "lib/fairing_fairings_21_plain.png",
+   "box": [
+    470,
+    299,
+    695,
+    330
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_22_plain",
+   "file": "lib/fairing_fairings_22_plain.png",
+   "box": [
+    713,
+    299,
+    938,
+    452
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_23_plain",
+   "file": "lib/fairing_fairings_23_plain.png",
+   "box": [
+    28,
+    315,
+    222,
+    376
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_24_plain",
+   "file": "lib/fairing_fairings_24_plain.png",
+   "box": [
+    470,
+    345,
+    695,
+    407
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_25_plain",
+   "file": "lib/fairing_fairings_25_plain.png",
+   "box": [
+    1003,
+    315,
+    1167,
+    376
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_26_plain",
+   "file": "lib/fairing_fairings_26_plain.png",
+   "box": [
+    1247,
+    315,
+    1411,
+    407
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_27_plain",
+   "file": "lib/fairing_fairings_27_plain.png",
+   "box": [
+    1521,
+    315,
+    1685,
+    437
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_28_lip",
+   "file": "lib/fairing_fairings_28_lip.png",
+   "box": [
+    28,
+    391,
+    222,
+    483
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_29_plain",
+   "file": "lib/fairing_fairings_29_plain.png",
+   "box": [
+    988,
+    452,
+    1213,
+    513
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_30_lip",
+   "file": "lib/fairing_fairings_30_lip.png",
+   "box": [
+    1247,
+    452,
+    1472,
+    544
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_31_plain",
+   "file": "lib/fairing_fairings_31_plain.png",
+   "box": [
+    1506,
+    452,
+    1731,
+    574
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_32_plain",
+   "file": "lib/fairing_fairings_32_plain.png",
+   "box": [
+    58,
+    535,
+    131,
+    620
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_33_plain",
+   "file": "lib/fairing_fairings_33_plain.png",
+   "box": [
+    180,
+    535,
+    283,
+    620
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_34_plain",
+   "file": "lib/fairing_fairings_34_plain.png",
+   "box": [
+    317,
+    535,
+    451,
+    620
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_35_plain",
+   "file": "lib/fairing_fairings_35_plain.png",
+   "box": [
+    485,
+    535,
+    649,
+    620
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_36_plain",
+   "file": "lib/fairing_fairings_36_plain.png",
+   "box": [
+    668,
+    535,
+    862,
+    620
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_37_lip",
+   "file": "lib/fairing_fairings_37_lip.png",
+   "box": [
+    1003,
+    543,
+    1197,
+    666
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_38_lip",
+   "file": "lib/fairing_fairings_38_lip.png",
+   "box": [
+    1262,
+    574,
+    1456,
+    666
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_39_plain",
+   "file": "lib/fairing_fairings_39_plain.png",
+   "box": [
+    43,
+    636,
+    146,
+    772
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_40_plain",
+   "file": "lib/fairing_fairings_40_plain.png",
+   "box": [
+    165,
+    636,
+    298,
+    772
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_41_plain",
+   "file": "lib/fairing_fairings_41_plain.png",
+   "box": [
+    317,
+    636,
+    481,
+    772
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_42_plain",
+   "file": "lib/fairing_fairings_42_plain.png",
+   "box": [
+    500,
+    636,
+    695,
+    772
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_43_plain",
+   "file": "lib/fairing_fairings_43_plain.png",
+   "box": [
+    713,
+    636,
+    938,
+    772
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_44_lip",
+   "file": "lib/fairing_fairings_44_lip.png",
+   "box": [
+    1521,
+    604,
+    1716,
+    666
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_45_lip",
+   "file": "lib/fairing_fairings_45_lip.png",
+   "box": [
+    1003,
+    696,
+    1228,
+    818
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_46_plain",
+   "file": "lib/fairing_fairings_46_plain.png",
+   "box": [
+    1262,
+    696,
+    1487,
+    787
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_47_plain",
+   "file": "lib/fairing_fairings_47_plain.png",
+   "box": [
+    1536,
+    696,
+    1761,
+    757
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_48_lip",
+   "file": "lib/fairing_fairings_48_lip.png",
+   "box": [
+    43,
+    817,
+    146,
+    879
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_49_plain",
+   "file": "lib/fairing_fairings_49_plain.png",
+   "box": [
+    165,
+    817,
+    268,
+    909
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_50_lip",
+   "file": "lib/fairing_fairings_50_lip.png",
+   "box": [
+    287,
+    817,
+    420,
+    879
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_51_plain",
+   "file": "lib/fairing_fairings_51_plain.png",
+   "box": [
+    454,
+    817,
+    588,
+    909
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_52_lip",
+   "file": "lib/fairing_fairings_52_lip.png",
+   "box": [
+    622,
+    817,
+    786,
+    879
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_53_plain",
+   "file": "lib/fairing_fairings_53_plain.png",
+   "box": [
+    805,
+    817,
+    969,
+    909
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_54_lip",
+   "file": "lib/fairing_fairings_54_lip.png",
+   "box": [
+    43,
+    939,
+    237,
+    1001
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_55_plain",
+   "file": "lib/fairing_fairings_55_plain.png",
+   "box": [
+    256,
+    939,
+    451,
+    1031
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_56_lip",
+   "file": "lib/fairing_fairings_56_lip.png",
+   "box": [
+    470,
+    939,
+    695,
+    1001
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_57_plain",
+   "file": "lib/fairing_fairings_57_plain.png",
+   "box": [
+    729,
+    955,
+    954,
+    1047
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_58_lip",
+   "file": "lib/fairing_fairings_58_lip.png",
+   "box": [
+    43,
+    1061,
+    268,
+    1184
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_59_lip",
+   "file": "lib/fairing_fairings_59_lip.png",
+   "box": [
+    302,
+    1061,
+    496,
+    1123
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_60_lip",
+   "file": "lib/fairing_fairings_60_lip.png",
+   "box": [
+    515,
+    1061,
+    710,
+    1184
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_61_plain",
+   "file": "lib/fairing_fairings_61_plain.png",
+   "box": [
+    744,
+    1077,
+    908,
+    1138
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_62_plain",
+   "file": "lib/fairing_fairings_62_plain.png",
+   "box": [
+    302,
+    1137,
+    496,
+    1229
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_63_plain",
+   "file": "lib/fairing_fairings_63_plain.png",
+   "box": [
+    744,
+    1168,
+    908,
+    1260
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_64_plain",
+   "file": "lib/fairing_fairings_64_plain.png",
+   "box": [
+    73,
+    1229,
+    237,
+    1351
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_65_plain",
+   "file": "lib/fairing_fairings_65_plain.png",
+   "box": [
+    271,
+    1259,
+    405,
+    1321
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_66_plain",
+   "file": "lib/fairing_fairings_66_plain.png",
+   "box": [
+    439,
+    1244,
+    573,
+    1336
+   ],
+   "lip": false,
+   "sheet": "fairings"
+  },
+  {
+   "name": "fairing_fairings_67_lip",
+   "file": "lib/fairing_fairings_67_lip.png",
+   "box": [
+    607,
+    1244,
+    740,
+    1367
+   ],
+   "lip": true,
+   "sheet": "fairings"
+  }
+ ],
+ "connector": [
+  {
+   "name": "connector_c01_00_r1",
+   "file": "lib/connector_c01_00_r1.png",
+   "box": [
+    47,
+    763,
+    107,
+    778
+   ],
+   "column": 1,
+   "index": 0,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c01_01_r1",
+   "file": "lib/connector_c01_01_r1.png",
+   "box": [
+    47,
+    782,
+    107,
+    916
+   ],
+   "column": 1,
+   "index": 1,
+   "r": 1.0,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c01_02_r1",
+   "file": "lib/connector_c01_02_r1.png",
+   "box": [
+    47,
+    919,
+    107,
+    1038
+   ],
+   "column": 1,
+   "index": 2,
+   "r": 1.0,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c01_03_r1",
+   "file": "lib/connector_c01_03_r1.png",
+   "box": [
+    47,
+    1041,
+    107,
+    1144
+   ],
+   "column": 1,
+   "index": 3,
+   "r": 1.0,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c01_04_r1",
+   "file": "lib/connector_c01_04_r1.png",
+   "box": [
+    47,
+    1148,
+    107,
+    1236
+   ],
+   "column": 1,
+   "index": 4,
+   "r": 1.0,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c01_05_r1",
+   "file": "lib/connector_c01_05_r1.png",
+   "box": [
+    47,
+    1239,
+    107,
+    1312
+   ],
+   "column": 1,
+   "index": 5,
+   "r": 1.0,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c01_06_r1",
+   "file": "lib/connector_c01_06_r1.png",
+   "box": [
+    47,
+    1315,
+    107,
+    1464
+   ],
+   "column": 1,
+   "index": 6,
+   "r": 1.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c04_00_r1.5",
+   "file": "lib/connector_c04_00_r1.5.png",
+   "box": [
+    123,
+    611,
+    214,
+    626
+   ],
+   "column": 4,
+   "index": 0,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c04_01_r1.5",
+   "file": "lib/connector_c04_01_r1.5.png",
+   "box": [
+    123,
+    630,
+    214,
+    778
+   ],
+   "column": 4,
+   "index": 1,
+   "r": 1.5,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c04_02_r1.5",
+   "file": "lib/connector_c04_02_r1.5.png",
+   "box": [
+    123,
+    782,
+    214,
+    916
+   ],
+   "column": 4,
+   "index": 2,
+   "r": 1.5,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c04_03_r1.5",
+   "file": "lib/connector_c04_03_r1.5.png",
+   "box": [
+    123,
+    919,
+    214,
+    1038
+   ],
+   "column": 4,
+   "index": 3,
+   "r": 1.5,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c04_04_r1.5",
+   "file": "lib/connector_c04_04_r1.5.png",
+   "box": [
+    123,
+    1041,
+    214,
+    1144
+   ],
+   "column": 4,
+   "index": 4,
+   "r": 1.5,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c04_05_r1.5",
+   "file": "lib/connector_c04_05_r1.5.png",
+   "box": [
+    123,
+    1148,
+    214,
+    1236
+   ],
+   "column": 4,
+   "index": 5,
+   "r": 1.5,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c04_06_r1.5",
+   "file": "lib/connector_c04_06_r1.5.png",
+   "box": [
+    123,
+    1239,
+    214,
+    1312
+   ],
+   "column": 4,
+   "index": 6,
+   "r": 1.5,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c04_07_r1.5",
+   "file": "lib/connector_c04_07_r1.5.png",
+   "box": [
+    123,
+    1316,
+    214,
+    1464
+   ],
+   "column": 4,
+   "index": 7,
+   "r": 1.5,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c07_00_r2",
+   "file": "lib/connector_c07_00_r2.png",
+   "box": [
+    230,
+    443,
+    351,
+    458
+   ],
+   "column": 7,
+   "index": 0,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c07_01_r2",
+   "file": "lib/connector_c07_01_r2.png",
+   "box": [
+    230,
+    461,
+    351,
+    626
+   ],
+   "column": 7,
+   "index": 1,
+   "r": 2.0,
+   "height": 5.5
+  },
+  {
+   "name": "connector_c07_02_r2",
+   "file": "lib/connector_c07_02_r2.png",
+   "box": [
+    230,
+    629,
+    351,
+    778
+   ],
+   "column": 7,
+   "index": 2,
+   "r": 2.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c07_03_r2",
+   "file": "lib/connector_c07_03_r2.png",
+   "box": [
+    230,
+    781,
+    351,
+    916
+   ],
+   "column": 7,
+   "index": 3,
+   "r": 2.0,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c07_04_r2",
+   "file": "lib/connector_c07_04_r2.png",
+   "box": [
+    230,
+    918,
+    351,
+    1038
+   ],
+   "column": 7,
+   "index": 4,
+   "r": 2.0,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c07_05_r2",
+   "file": "lib/connector_c07_05_r2.png",
+   "box": [
+    230,
+    1040,
+    351,
+    1144
+   ],
+   "column": 7,
+   "index": 5,
+   "r": 2.0,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c07_06_r2",
+   "file": "lib/connector_c07_06_r2.png",
+   "box": [
+    230,
+    1147,
+    351,
+    1236
+   ],
+   "column": 7,
+   "index": 6,
+   "r": 2.0,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c07_07_r2",
+   "file": "lib/connector_c07_07_r2.png",
+   "box": [
+    230,
+    1238,
+    351,
+    1312
+   ],
+   "column": 7,
+   "index": 7,
+   "r": 2.0,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c07_08_r2",
+   "file": "lib/connector_c07_08_r2.png",
+   "box": [
+    230,
+    1315,
+    351,
+    1464
+   ],
+   "column": 7,
+   "index": 8,
+   "r": 2.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c12_00_r2.5",
+   "file": "lib/connector_c12_00_r2.5.png",
+   "box": [
+    367,
+    260,
+    519,
+    276
+   ],
+   "column": 12,
+   "index": 0,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c12_01_r2.5",
+   "file": "lib/connector_c12_01_r2.5.png",
+   "box": [
+    367,
+    279,
+    519,
+    458
+   ],
+   "column": 12,
+   "index": 1,
+   "r": 2.5,
+   "height": 6.0
+  },
+  {
+   "name": "connector_c12_02_r2.5",
+   "file": "lib/connector_c12_02_r2.5.png",
+   "box": [
+    367,
+    462,
+    519,
+    626
+   ],
+   "column": 12,
+   "index": 2,
+   "r": 2.5,
+   "height": 5.5
+  },
+  {
+   "name": "connector_c12_03_r2.5",
+   "file": "lib/connector_c12_03_r2.5.png",
+   "box": [
+    367,
+    630,
+    519,
+    778
+   ],
+   "column": 12,
+   "index": 3,
+   "r": 2.5,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c12_04_r2.5",
+   "file": "lib/connector_c12_04_r2.5.png",
+   "box": [
+    367,
+    782,
+    519,
+    916
+   ],
+   "column": 12,
+   "index": 4,
+   "r": 2.5,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c12_05_r2.5",
+   "file": "lib/connector_c12_05_r2.5.png",
+   "box": [
+    367,
+    919,
+    519,
+    1038
+   ],
+   "column": 12,
+   "index": 5,
+   "r": 2.5,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c12_06_r2.5",
+   "file": "lib/connector_c12_06_r2.5.png",
+   "box": [
+    367,
+    1041,
+    519,
+    1144
+   ],
+   "column": 12,
+   "index": 6,
+   "r": 2.5,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c12_07_r2.5",
+   "file": "lib/connector_c12_07_r2.5.png",
+   "box": [
+    367,
+    1148,
+    519,
+    1236
+   ],
+   "column": 12,
+   "index": 7,
+   "r": 2.5,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c12_08_r2.5",
+   "file": "lib/connector_c12_08_r2.5.png",
+   "box": [
+    367,
+    1239,
+    519,
+    1312
+   ],
+   "column": 12,
+   "index": 8,
+   "r": 2.5,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c12_09_r2.5",
+   "file": "lib/connector_c12_09_r2.5.png",
+   "box": [
+    367,
+    1316,
+    519,
+    1464
+   ],
+   "column": 12,
+   "index": 9,
+   "r": 2.5,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c17_00_r3",
+   "file": "lib/connector_c17_00_r3.png",
+   "box": [
+    534,
+    62,
+    717,
+    78
+   ],
+   "column": 17,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c17_01_r3",
+   "file": "lib/connector_c17_01_r3.png",
+   "box": [
+    534,
+    80,
+    717,
+    276
+   ],
+   "column": 17,
+   "index": 1,
+   "r": 3.0,
+   "height": 6.5
+  },
+  {
+   "name": "connector_c17_02_r3",
+   "file": "lib/connector_c17_02_r3.png",
+   "box": [
+    534,
+    278,
+    717,
+    458
+   ],
+   "column": 17,
+   "index": 2,
+   "r": 3.0,
+   "height": 6.0
+  },
+  {
+   "name": "connector_c17_03_r3",
+   "file": "lib/connector_c17_03_r3.png",
+   "box": [
+    534,
+    461,
+    717,
+    626
+   ],
+   "column": 17,
+   "index": 3,
+   "r": 3.0,
+   "height": 5.5
+  },
+  {
+   "name": "connector_c17_04_r3",
+   "file": "lib/connector_c17_04_r3.png",
+   "box": [
+    534,
+    629,
+    717,
+    778
+   ],
+   "column": 17,
+   "index": 4,
+   "r": 3.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c17_05_r3",
+   "file": "lib/connector_c17_05_r3.png",
+   "box": [
+    534,
+    781,
+    717,
+    916
+   ],
+   "column": 17,
+   "index": 5,
+   "r": 3.0,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c17_06_r3",
+   "file": "lib/connector_c17_06_r3.png",
+   "box": [
+    534,
+    918,
+    717,
+    1038
+   ],
+   "column": 17,
+   "index": 6,
+   "r": 3.0,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c17_07_r3",
+   "file": "lib/connector_c17_07_r3.png",
+   "box": [
+    534,
+    1040,
+    717,
+    1144
+   ],
+   "column": 17,
+   "index": 7,
+   "r": 3.0,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c17_08_r3",
+   "file": "lib/connector_c17_08_r3.png",
+   "box": [
+    534,
+    1147,
+    717,
+    1236
+   ],
+   "column": 17,
+   "index": 8,
+   "r": 3.0,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c17_09_r3",
+   "file": "lib/connector_c17_09_r3.png",
+   "box": [
+    534,
+    1238,
+    717,
+    1312
+   ],
+   "column": 17,
+   "index": 9,
+   "r": 3.0,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c17_10_r3",
+   "file": "lib/connector_c17_10_r3.png",
+   "box": [
+    534,
+    1315,
+    717,
+    1464
+   ],
+   "column": 17,
+   "index": 10,
+   "r": 3.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c24_00_r3",
+   "file": "lib/connector_c24_00_r3.png",
+   "box": [
+    748,
+    62,
+    930,
+    78
+   ],
+   "column": 24,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c24_01_r3",
+   "file": "lib/connector_c24_01_r3.png",
+   "box": [
+    748,
+    839,
+    930,
+    857
+   ],
+   "column": 24,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c24_02_r3",
+   "file": "lib/connector_c24_02_r3.png",
+   "box": [
+    748,
+    1327,
+    930,
+    1349
+   ],
+   "column": 24,
+   "index": 2,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_00_r2.5",
+   "file": "lib/connector_c25_00_r2.5.png",
+   "box": [
+    763,
+    168,
+    915,
+    186
+   ],
+   "column": 25,
+   "index": 0,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_01_r2",
+   "file": "lib/connector_c25_01_r2.png",
+   "box": [
+    778,
+    215,
+    900,
+    292
+   ],
+   "column": 25,
+   "index": 1,
+   "r": 2.0,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c25_02_r3",
+   "file": "lib/connector_c25_02_r3.png",
+   "box": [
+    763,
+    504,
+    945,
+    520
+   ],
+   "column": 25,
+   "index": 2,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_03_r2.5",
+   "file": "lib/connector_c25_03_r2.5.png",
+   "box": [
+    778,
+    579,
+    931,
+    598
+   ],
+   "column": 25,
+   "index": 3,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_04_r2.5",
+   "file": "lib/connector_c25_04_r2.5.png",
+   "box": [
+    762,
+    900,
+    916,
+    926
+   ],
+   "column": 25,
+   "index": 4,
+   "r": 2.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c25_05_r2",
+   "file": "lib/connector_c25_05_r2.png",
+   "box": [
+    778,
+    961,
+    901,
+    984
+   ],
+   "column": 25,
+   "index": 5,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c25_06_r3",
+   "file": "lib/connector_c25_06_r3.png",
+   "box": [
+    763,
+    1114,
+    945,
+    1136
+   ],
+   "column": 25,
+   "index": 6,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_07_r2.5",
+   "file": "lib/connector_c25_07_r2.5.png",
+   "box": [
+    777,
+    1158,
+    932,
+    1179
+   ],
+   "column": 25,
+   "index": 7,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_08_r2.5",
+   "file": "lib/connector_c25_08_r2.5.png",
+   "box": [
+    762,
+    1356,
+    916,
+    1376
+   ],
+   "column": 25,
+   "index": 8,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c25_09_r2",
+   "file": "lib/connector_c25_09_r2.png",
+   "box": [
+    778,
+    1387,
+    901,
+    1408
+   ],
+   "column": 25,
+   "index": 9,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c26_00_r1.5",
+   "file": "lib/connector_c26_00_r1.5.png",
+   "box": [
+    793,
+    368,
+    884,
+    398
+   ],
+   "column": 26,
+   "index": 0,
+   "r": 1.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c26_01_r1",
+   "file": "lib/connector_c26_01_r1.png",
+   "box": [
+    809,
+    459,
+    869,
+    488
+   ],
+   "column": 26,
+   "index": 1,
+   "r": 1.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c26_02_r2",
+   "file": "lib/connector_c26_02_r2.png",
+   "box": [
+    793,
+    642,
+    916,
+    701
+   ],
+   "column": 26,
+   "index": 2,
+   "r": 2.0,
+   "height": 2.0
+  },
+  {
+   "name": "connector_c26_03_r1.5",
+   "file": "lib/connector_c26_03_r1.5.png",
+   "box": [
+    809,
+    703,
+    900,
+    748
+   ],
+   "column": 26,
+   "index": 3,
+   "r": 1.5,
+   "height": 1.5
+  },
+  {
+   "name": "connector_c26_04_r1.5",
+   "file": "lib/connector_c26_04_r1.5.png",
+   "box": [
+    793,
+    1022,
+    886,
+    1040
+   ],
+   "column": 26,
+   "index": 4,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c26_05_r1",
+   "file": "lib/connector_c26_05_r1.png",
+   "box": [
+    809,
+    1083,
+    869,
+    1098
+   ],
+   "column": 26,
+   "index": 5,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c26_06_r2",
+   "file": "lib/connector_c26_06_r2.png",
+   "box": [
+    793,
+    1204,
+    916,
+    1229
+   ],
+   "column": 26,
+   "index": 6,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c26_07_r1.5",
+   "file": "lib/connector_c26_07_r1.5.png",
+   "box": [
+    809,
+    1248,
+    901,
+    1266
+   ],
+   "column": 26,
+   "index": 7,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c26_08_r1.5",
+   "file": "lib/connector_c26_08_r1.5.png",
+   "box": [
+    793,
+    1418,
+    886,
+    1434
+   ],
+   "column": 26,
+   "index": 8,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c26_09_r1",
+   "file": "lib/connector_c26_09_r1.png",
+   "box": [
+    809,
+    1448,
+    869,
+    1464
+   ],
+   "column": 26,
+   "index": 9,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c27_00_r1",
+   "file": "lib/connector_c27_00_r1.png",
+   "box": [
+    824,
+    808,
+    884,
+    824
+   ],
+   "column": 27,
+   "index": 0,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c27_01_r1",
+   "file": "lib/connector_c27_01_r1.png",
+   "box": [
+    824,
+    1296,
+    884,
+    1311
+   ],
+   "column": 27,
+   "index": 1,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c32_00_r3",
+   "file": "lib/connector_c32_00_r3.png",
+   "box": [
+    961,
+    108,
+    1143,
+    126
+   ],
+   "column": 32,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c32_01_r3",
+   "file": "lib/connector_c32_01_r3.png",
+   "box": [
+    976,
+    382,
+    1159,
+    398
+   ],
+   "column": 32,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c32_02_r3",
+   "file": "lib/connector_c32_02_r3.png",
+   "box": [
+    961,
+    961,
+    1143,
+    977
+   ],
+   "column": 32,
+   "index": 2,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c32_03_r2.5",
+   "file": "lib/connector_c32_03_r2.5.png",
+   "box": [
+    976,
+    1098,
+    1128,
+    1114
+   ],
+   "column": 32,
+   "index": 3,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c33_00_r2",
+   "file": "lib/connector_c33_00_r2.png",
+   "box": [
+    992,
+    229,
+    1113,
+    250
+   ],
+   "column": 33,
+   "index": 0,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c33_01_r2.5",
+   "file": "lib/connector_c33_01_r2.5.png",
+   "box": [
+    992,
+    520,
+    1143,
+    550
+   ],
+   "column": 33,
+   "index": 1,
+   "r": 2.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c33_02_r2",
+   "file": "lib/connector_c33_02_r2.png",
+   "box": [
+    1007,
+    554,
+    1128,
+    687
+   ],
+   "column": 33,
+   "index": 2,
+   "r": 2.0,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c33_03_r2",
+   "file": "lib/connector_c33_03_r2.png",
+   "box": [
+    992,
+    1118,
+    1113,
+    1239
+   ],
+   "column": 33,
+   "index": 3,
+   "r": 2.0,
+   "height": 4.0
+  },
+  {
+   "name": "connector_c33_04_r1.5",
+   "file": "lib/connector_c33_04_r1.5.png",
+   "box": [
+    1007,
+    1340,
+    1098,
+    1358
+   ],
+   "column": 33,
+   "index": 4,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c34_00_r1",
+   "file": "lib/connector_c34_00_r1.png",
+   "box": [
+    1022,
+    352,
+    1082,
+    367
+   ],
+   "column": 34,
+   "index": 0,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c34_01_r1.5",
+   "file": "lib/connector_c34_01_r1.5.png",
+   "box": [
+    1022,
+    794,
+    1113,
+    825
+   ],
+   "column": 34,
+   "index": 1,
+   "r": 1.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c34_02_r1",
+   "file": "lib/connector_c34_02_r1.png",
+   "box": [
+    1037,
+    916,
+    1098,
+    946
+   ],
+   "column": 34,
+   "index": 2,
+   "r": 1.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c34_03_r1",
+   "file": "lib/connector_c34_03_r1.png",
+   "box": [
+    1022,
+    1434,
+    1082,
+    1464
+   ],
+   "column": 34,
+   "index": 3,
+   "r": 1.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c35_00_r0.5",
+   "file": "lib/connector_c35_00_r0.5.png",
+   "box": [
+    1058,
+    828,
+    1062,
+    915
+   ],
+   "column": 35,
+   "index": 0,
+   "r": 0.5,
+   "height": 3.0
+  },
+  {
+   "name": "connector_c39_00_r3",
+   "file": "lib/connector_c39_00_r3.png",
+   "box": [
+    1190,
+    458,
+    1372,
+    474
+   ],
+   "column": 39,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c39_01_r3",
+   "file": "lib/connector_c39_01_r3.png",
+   "box": [
+    1174,
+    839,
+    1357,
+    857
+   ],
+   "column": 39,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c39_02_r2.5",
+   "file": "lib/connector_c39_02_r2.5.png",
+   "box": [
+    1190,
+    1004,
+    1342,
+    1022
+   ],
+   "column": 39,
+   "index": 2,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c40_00_r3",
+   "file": "lib/connector_c40_00_r3.png",
+   "box": [
+    1205,
+    184,
+    1387,
+    202
+   ],
+   "column": 40,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c40_01_r2.5",
+   "file": "lib/connector_c40_01_r2.5.png",
+   "box": [
+    1205,
+    640,
+    1357,
+    659
+   ],
+   "column": 40,
+   "index": 1,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c40_02_r2",
+   "file": "lib/connector_c40_02_r2.png",
+   "box": [
+    1220,
+    660,
+    1342,
+    824
+   ],
+   "column": 40,
+   "index": 2,
+   "r": 2.0,
+   "height": 5.5
+  },
+  {
+   "name": "connector_c40_03_r2",
+   "file": "lib/connector_c40_03_r2.png",
+   "box": [
+    1205,
+    1027,
+    1326,
+    1175
+   ],
+   "column": 40,
+   "index": 3,
+   "r": 2.0,
+   "height": 5.0
+  },
+  {
+   "name": "connector_c40_04_r1.5",
+   "file": "lib/connector_c40_04_r1.5.png",
+   "box": [
+    1220,
+    1282,
+    1311,
+    1327
+   ],
+   "column": 40,
+   "index": 4,
+   "r": 1.5,
+   "height": 1.5
+  },
+  {
+   "name": "connector_c41_00_r2",
+   "file": "lib/connector_c41_00_r2.png",
+   "box": [
+    1235,
+    306,
+    1357,
+    322
+   ],
+   "column": 41,
+   "index": 0,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c41_01_r1",
+   "file": "lib/connector_c41_01_r1.png",
+   "box": [
+    1235,
+    1331,
+    1296,
+    1464
+   ],
+   "column": 41,
+   "index": 1,
+   "r": 1.0,
+   "height": 4.5
+  },
+  {
+   "name": "connector_c42_00_r1",
+   "file": "lib/connector_c42_00_r1.png",
+   "box": [
+    1266,
+    427,
+    1326,
+    443
+   ],
+   "column": 42,
+   "index": 0,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c45_00_r3",
+   "file": "lib/connector_c45_00_r3.png",
+   "box": [
+    1372,
+    1114,
+    1555,
+    1132
+   ],
+   "column": 45,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c46_00_r3",
+   "file": "lib/connector_c46_00_r3.png",
+   "box": [
+    1388,
+    230,
+    1570,
+    247
+   ],
+   "column": 46,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c46_01_r3",
+   "file": "lib/connector_c46_01_r3.png",
+   "box": [
+    1403,
+    474,
+    1585,
+    491
+   ],
+   "column": 46,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c46_02_r3",
+   "file": "lib/connector_c46_02_r3.png",
+   "box": [
+    1388,
+    718,
+    1570,
+    740
+   ],
+   "column": 46,
+   "index": 2,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c46_03_r3",
+   "file": "lib/connector_c46_03_r3.png",
+   "box": [
+    1403,
+    931,
+    1585,
+    954
+   ],
+   "column": 46,
+   "index": 3,
+   "r": 3.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c46_04_r2",
+   "file": "lib/connector_c46_04_r2.png",
+   "box": [
+    1403,
+    1174,
+    1524,
+    1197
+   ],
+   "column": 46,
+   "index": 4,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c46_05_r3",
+   "file": "lib/connector_c46_05_r3.png",
+   "box": [
+    1403,
+    1266,
+    1585,
+    1372
+   ],
+   "column": 46,
+   "index": 5,
+   "r": 3.0,
+   "height": 3.5
+  },
+  {
+   "name": "connector_c46_06_r3",
+   "file": "lib/connector_c46_06_r3.png",
+   "box": [
+    1388,
+    1388,
+    1570,
+    1464
+   ],
+   "column": 46,
+   "index": 6,
+   "r": 3.0,
+   "height": 2.5
+  },
+  {
+   "name": "connector_c47_00_r2",
+   "file": "lib/connector_c47_00_r2.png",
+   "box": [
+    1418,
+    335,
+    1540,
+    358
+   ],
+   "column": 47,
+   "index": 0,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c47_01_r2",
+   "file": "lib/connector_c47_01_r2.png",
+   "box": [
+    1433,
+    579,
+    1555,
+    606
+   ],
+   "column": 47,
+   "index": 1,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c47_02_r2",
+   "file": "lib/connector_c47_02_r2.png",
+   "box": [
+    1418,
+    808,
+    1540,
+    832
+   ],
+   "column": 47,
+   "index": 2,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c47_03_r2",
+   "file": "lib/connector_c47_03_r2.png",
+   "box": [
+    1433,
+    1005,
+    1555,
+    1029
+   ],
+   "column": 47,
+   "index": 3,
+   "r": 2.0,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c47_04_r1",
+   "file": "lib/connector_c47_04_r1.png",
+   "box": [
+    1433,
+    1235,
+    1494,
+    1250
+   ],
+   "column": 47,
+   "index": 4,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c48_00_r1",
+   "file": "lib/connector_c48_00_r1.png",
+   "box": [
+    1449,
+    443,
+    1509,
+    458
+   ],
+   "column": 48,
+   "index": 0,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c48_01_r1",
+   "file": "lib/connector_c48_01_r1.png",
+   "box": [
+    1464,
+    687,
+    1524,
+    702
+   ],
+   "column": 48,
+   "index": 1,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c48_02_r1",
+   "file": "lib/connector_c48_02_r1.png",
+   "box": [
+    1449,
+    900,
+    1509,
+    915
+   ],
+   "column": 48,
+   "index": 2,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c48_03_r1",
+   "file": "lib/connector_c48_03_r1.png",
+   "box": [
+    1464,
+    1083,
+    1524,
+    1098
+   ],
+   "column": 48,
+   "index": 3,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c53_00_r3",
+   "file": "lib/connector_c53_00_r3.png",
+   "box": [
+    1616,
+    641,
+    1799,
+    657
+   ],
+   "column": 53,
+   "index": 0,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c53_01_r3",
+   "file": "lib/connector_c53_01_r3.png",
+   "box": [
+    1616,
+    1190,
+    1799,
+    1206
+   ],
+   "column": 53,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c54_00_r2",
+   "file": "lib/connector_c54_00_r2.png",
+   "box": [
+    1647,
+    808,
+    1768,
+    824
+   ],
+   "column": 54,
+   "index": 0,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c54_01_r3",
+   "file": "lib/connector_c54_01_r3.png",
+   "box": [
+    1647,
+    839,
+    1829,
+    856
+   ],
+   "column": 54,
+   "index": 1,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c54_02_r3",
+   "file": "lib/connector_c54_02_r3.png",
+   "box": [
+    1632,
+    1022,
+    1814,
+    1039
+   ],
+   "column": 54,
+   "index": 2,
+   "r": 3.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c54_03_r2",
+   "file": "lib/connector_c54_03_r2.png",
+   "box": [
+    1647,
+    1311,
+    1768,
+    1330
+   ],
+   "column": 54,
+   "index": 3,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c55_00_r2",
+   "file": "lib/connector_c55_00_r2.png",
+   "box": [
+    1677,
+    991,
+    1799,
+    1007
+   ],
+   "column": 55,
+   "index": 0,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c55_01_r2",
+   "file": "lib/connector_c55_01_r2.png",
+   "box": [
+    1662,
+    1159,
+    1783,
+    1174
+   ],
+   "column": 55,
+   "index": 1,
+   "r": 2.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c55_02_r1",
+   "file": "lib/connector_c55_02_r1.png",
+   "box": [
+    1677,
+    1448,
+    1738,
+    1464
+   ],
+   "column": 55,
+   "index": 2,
+   "r": 1.0,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c60_00_r2.5",
+   "file": "lib/connector_c60_00_r2.5.png",
+   "box": [
+    1814,
+    1418,
+    1966,
+    1464
+   ],
+   "column": 60,
+   "index": 0,
+   "r": 2.5,
+   "height": 1.5
+  },
+  {
+   "name": "connector_c61_00_r2.5",
+   "file": "lib/connector_c61_00_r2.5.png",
+   "box": [
+    1845,
+    885,
+    1997,
+    909
+   ],
+   "column": 61,
+   "index": 0,
+   "r": 2.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c61_01_r2.5",
+   "file": "lib/connector_c61_01_r2.5.png",
+   "box": [
+    1845,
+    1251,
+    1997,
+    1269
+   ],
+   "column": 61,
+   "index": 1,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c61_02_r2.5",
+   "file": "lib/connector_c61_02_r2.5.png",
+   "box": [
+    1830,
+    1342,
+    1982,
+    1403
+   ],
+   "column": 61,
+   "index": 2,
+   "r": 2.5,
+   "height": 2.0
+  },
+  {
+   "name": "connector_c62_00_r2.5",
+   "file": "lib/connector_c62_00_r2.5.png",
+   "box": [
+    1860,
+    382,
+    2012,
+    400
+   ],
+   "column": 62,
+   "index": 0,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c62_01_r2.5",
+   "file": "lib/connector_c62_01_r2.5.png",
+   "box": [
+    1875,
+    565,
+    2027,
+    583
+   ],
+   "column": 62,
+   "index": 1,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c62_02_r2.5",
+   "file": "lib/connector_c62_02_r2.5.png",
+   "box": [
+    1860,
+    733,
+    2012,
+    755
+   ],
+   "column": 62,
+   "index": 2,
+   "r": 2.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c62_03_r1.5",
+   "file": "lib/connector_c62_03_r1.5.png",
+   "box": [
+    1875,
+    990,
+    1966,
+    1007
+   ],
+   "column": 62,
+   "index": 3,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c62_04_r2.5",
+   "file": "lib/connector_c62_04_r2.5.png",
+   "box": [
+    1875,
+    1022,
+    2027,
+    1046
+   ],
+   "column": 62,
+   "index": 4,
+   "r": 2.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c62_05_r2.5",
+   "file": "lib/connector_c62_05_r2.5.png",
+   "box": [
+    1860,
+    1144,
+    2012,
+    1168
+   ],
+   "column": 62,
+   "index": 5,
+   "r": 2.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c62_06_r1.5",
+   "file": "lib/connector_c62_06_r1.5.png",
+   "box": [
+    1875,
+    1307,
+    1968,
+    1327
+   ],
+   "column": 62,
+   "index": 6,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c63_00_r1.5",
+   "file": "lib/connector_c63_00_r1.5.png",
+   "box": [
+    1891,
+    520,
+    1982,
+    549
+   ],
+   "column": 63,
+   "index": 0,
+   "r": 1.5,
+   "height": 1.0
+  },
+  {
+   "name": "connector_c63_01_r1.5",
+   "file": "lib/connector_c63_01_r1.5.png",
+   "box": [
+    1906,
+    701,
+    1997,
+    717
+   ],
+   "column": 63,
+   "index": 1,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c63_02_r1.5",
+   "file": "lib/connector_c63_02_r1.5.png",
+   "box": [
+    1891,
+    853,
+    1982,
+    869
+   ],
+   "column": 63,
+   "index": 2,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c63_03_r1.5",
+   "file": "lib/connector_c63_03_r1.5.png",
+   "box": [
+    1906,
+    1112,
+    1997,
+    1128
+   ],
+   "column": 63,
+   "index": 3,
+   "r": 1.5,
+   "height": 0.5
+  },
+  {
+   "name": "connector_c63_04_r1.5",
+   "file": "lib/connector_c63_04_r1.5.png",
+   "box": [
+    1891,
+    1219,
+    1982,
+    1235
+   ],
+   "column": 63,
+   "index": 4,
+   "r": 1.5,
+   "height": 0.5
+  }
+ ],
+ "small": [
+  {
+   "name": "landing_leg_big",
+   "file": "lib/landing_leg_big.png",
+   "box": [
+    1958,
+    41,
+    2047,
+    399
+   ]
+  },
+  {
+   "name": "probe",
+   "file": "lib/probe.png",
+   "box": [
+    154,
+    130,
+    239,
+    182
+   ]
+  },
+  {
+   "name": "cone_dark",
+   "file": "lib/cone_dark.png",
+   "box": [
+    300,
+    130,
+    509,
+    339
+   ]
+  },
+  {
+   "name": "strut_short",
+   "file": "lib/strut_short.png",
+   "box": [
+    562,
+    130,
+    770,
+    182
+   ]
+  },
+  {
+   "name": "fuel_tank_4x4",
+   "file": "lib/fuel_tank_4x4.png",
+   "box": [
+    822,
+    130,
+    1030,
+    338
+   ]
+  },
+  {
+   "name": "engine_frontier",
+   "file": "lib/engine_frontier.png",
+   "box": [
+    1082,
+    130,
+    1291,
+    443
+   ]
+  },
+  {
+   "name": "engine_hawk",
+   "file": "lib/engine_hawk.png",
+   "box": [
+    1317,
+    130,
+    1474,
+    338
+   ]
+  },
+  {
+   "name": "engine_kolibri",
+   "file": "lib/engine_kolibri.png",
+   "box": [
+    1499,
+    130,
+    1604,
+    286
+   ]
+  },
+  {
+   "name": "heat_shield_s",
+   "file": "lib/heat_shield_s.png",
+   "box": [
+    40,
+    234,
+    249,
+    261
+   ]
+  },
+  {
+   "name": "base_small",
+   "file": "lib/base_small.png",
+   "box": [
+    1666,
+    182,
+    1750,
+    235
+   ]
+  },
+  {
+   "name": "strut_mid",
+   "file": "lib/strut_mid.png",
+   "box": [
+    562,
+    287,
+    770,
+    391
+   ]
+  },
+  {
+   "name": "rcs_slim",
+   "file": "lib/rcs_slim.png",
+   "box": [
+    1813,
+    287,
+    1839,
+    391
+   ]
+  },
+  {
+   "name": "parachute",
+   "file": "lib/parachute.png",
+   "box": [
+    93,
+    313,
+    300,
+    547
+   ]
+  },
+  {
+   "name": "rcs_pair",
+   "file": "lib/rcs_pair.png",
+   "box": [
+    1656,
+    303,
+    1703,
+    374
+   ]
+  },
+  {
+   "name": "landing_leg",
+   "file": "lib/landing_leg.png",
+   "box": [
+    397,
+    367,
+    466,
+    603
+   ]
+  },
+  {
+   "name": "side_separator",
+   "file": "lib/side_separator.png",
+   "box": [
+    1338,
+    366,
+    1400,
+    521
+   ]
+  },
+  {
+   "name": "wheel_medium_side",
+   "file": "lib/wheel_medium_side.png",
+   "box": [
+    2017,
+    396,
+    2073,
+    594
+   ]
+  },
+  {
+   "name": "heat_shield_l",
+   "file": "lib/heat_shield_l.png",
+   "box": [
+    1447,
+    443,
+    1969,
+    504
+   ]
+  },
+  {
+   "name": "strut_long",
+   "file": "lib/strut_long.png",
+   "box": [
+    614,
+    495,
+    926,
+    547
+   ]
+  },
+  {
+   "name": "heat_shield_m",
+   "file": "lib/heat_shield_m.png",
+   "box": [
+    978,
+    495,
+    1291,
+    533
+   ]
+  },
+  {
+   "name": "heat_shield_xl",
+   "file": "lib/heat_shield_xl.png",
+   "box": [
+    1396,
+    548,
+    1916,
+    599
+   ]
+  },
+  {
+   "name": "strut_wide",
+   "file": "lib/strut_wide.png",
+   "box": [
+    92,
+    652,
+    509,
+    703
+   ]
+  },
+  {
+   "name": "heat_shield_s2",
+   "file": "lib/heat_shield_s2.png",
+   "box": [
+    562,
+    651,
+    978,
+    700
+   ]
+  },
+  {
+   "name": "heat_shield_m2",
+   "file": "lib/heat_shield_m2.png",
+   "box": [
+    1030,
+    651,
+    1448,
+    701
+   ]
+  },
+  {
+   "name": "heat_shield_xl2",
+   "file": "lib/heat_shield_xl2.png",
+   "box": [
+    1552,
+    651,
+    2073,
+    712
+   ]
+  },
+  {
+   "name": "strut_xwide",
+   "file": "lib/strut_xwide.png",
+   "box": [
+    92,
+    756,
+    717,
+    808
+   ]
+  },
+  {
+   "name": "heat_shield_l2",
+   "file": "lib/heat_shield_l2.png",
+   "box": [
+    770,
+    756,
+    1395,
+    827
+   ]
+  },
+  {
+   "name": "heat_shield_xl3",
+   "file": "lib/heat_shield_xl3.png",
+   "box": [
+    1447,
+    756,
+    2073,
+    828
+   ]
+  },
+  {
+   "name": "engine_titan",
+   "file": "lib/engine_titan.png",
+   "box": [
+    92,
+    860,
+    405,
+    1277
+   ]
+  },
+  {
+   "name": "engine_valiant",
+   "file": "lib/engine_valiant.png",
+   "box": [
+    457,
+    860,
+    666,
+    1226
+   ]
+  },
+  {
+   "name": "wheel_big",
+   "file": "lib/wheel_big.png",
+   "box": [
+    1927,
+    860,
+    2062,
+    1011
+   ]
+  },
+  {
+   "name": "docking_small",
+   "file": "lib/docking_small.png",
+   "box": [
+    770,
+    912,
+    822,
+    964
+   ]
+  },
+  {
+   "name": "docking_port",
+   "file": "lib/docking_port.png",
+   "box": [
+    874,
+    912,
+    978,
+    964
+   ]
+  },
+  {
+   "name": "base_frame",
+   "file": "lib/base_frame.png",
+   "box": [
+    1031,
+    912,
+    1239,
+    964
+   ]
+  },
+  {
+   "name": "rcs_block",
+   "file": "lib/rcs_block.png",
+   "box": [
+    1351,
+    912,
+    1440,
+    965
+   ]
+  },
+  {
+   "name": "base_big",
+   "file": "lib/base_big.png",
+   "box": [
+    1552,
+    912,
+    1761,
+    1017
+   ]
+  },
+  {
+   "name": "wheel_medium",
+   "file": "lib/wheel_medium.png",
+   "box": [
+    1818,
+    913,
+    1911,
+    1016
+   ]
+  },
+  {
+   "name": "strut_grid",
+   "file": "lib/strut_grid.png",
+   "box": [
+    770,
+    1017,
+    1187,
+    1068
+   ]
+  },
+  {
+   "name": "strut_grid_short",
+   "file": "lib/strut_grid_short.png",
+   "box": [
+    1349,
+    1016,
+    1546,
+    1069
+   ]
+  },
+  {
+   "name": "landing_pad",
+   "file": "lib/landing_pad.png",
+   "box": [
+    1763,
+    1064,
+    2071,
+    1173
+   ]
+  },
+  {
+   "name": "strut_grid_long",
+   "file": "lib/strut_grid_long.png",
+   "box": [
+    718,
+    1121,
+    1343,
+    1173
+   ]
+  },
+  {
+   "name": "strut_flat",
+   "file": "lib/strut_flat.png",
+   "box": [
+    1401,
+    1120,
+    1703,
+    1173
+   ]
+  }
+ ]
+}

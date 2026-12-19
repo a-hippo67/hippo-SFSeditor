@@ -1,3 +1,35 @@
 {
-  "parts": {}
+  "_说明": "自定义零件外观定义。kind 可选 tank/capsule/probe/strut/separator/fairing/heatshield/cone/parachute/docking/leg/wheel/rcs/engine/generic；width_field/height_field 指向蓝图 N 字段。保存后立即用于画布。",
+  "parts": {
+    "Hippo Cargo Tank": {
+      "kind": "tank",
+      "width_field": "width_original",
+      "height_field": "height",
+      "width": 3.0,
+      "height": 2.0,
+      "fill": "#38bdf8",
+      "stroke": "#0b1220",
+      "accent": "#fbbf24"
+    },
+    "Hippo Ion Drive": {
+      "kind": "engine",
+      "width_field": "size",
+      "height_field": "height",
+      "width": 1.0,
+      "height": 2.0,
+      "fill": "#a78bfa",
+      "stroke": "#0b1220",
+      "accent": "#e9d5ff"
+    },
+    "Hippo Docking Ring": {
+      "kind": "docking",
+      "width_field": "width",
+      "height_field": "height",
+      "width": 1.5,
+      "height": 0.5,
+      "fill": "#94a3b8",
+      "stroke": "#0b1220",
+      "accent": "#f8fafc"
+    }
+  }
 }

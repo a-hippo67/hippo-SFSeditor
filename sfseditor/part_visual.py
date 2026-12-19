@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .sprite_index import is_notched, pick_sprite
+
 
 @dataclass(frozen=True)
 class PartVisual:
@@ -24,6 +26,7 @@ class PartVisual:
     custom: bool = False
     sprite: str = ""
     membrane: float = 0.0
+    notched: bool = False
 
 
 COLOR_TEX: dict[str, str] = {
@@ -198,24 +201,25 @@ def visual_for(part: dict, custom_shapes: dict[str, dict] | None = None) -> Part
         width, height = max(0.5, sx), max(0.5, sy)
         fill = "#8b5cf6"
         accent = "#e9d5ff"
-    sprite = ""
-    if kind == "tank":
-        base = _number(params.get("width_original"), 2.0)
-        bucket = 1 if base <= 1.2 else 2 if base <= 2.2 else 3 if base <= 3.2 else 4 if base <= 5 else 8
-        top = params.get("width_a", base)
-        bottom = params.get("width_b", base)
-        tapered = abs(_number(top, base) - _number(bottom, base)) > 0.05
-        sprite = f"tank_{'taper' if tapered else 'cyl'}_{bucket}"
-    elif kind in {"fairing", "cone"}:
-        sprite = "fairing_notch" if name in {"Fairing", "Fairing Cone"} else "fairing_plain"
-    elif kind == "separator":
-        sprite = "separator"
-    elif kind == "heatshield":
-        sprite = "heatshield"
+    sprite = pick_sprite(kind, part)
+    if not sprite:
+        if kind == "tank":
+            base = _number(params.get("width_original"), 2.0)
+            bucket = 1 if base <= 1.2 else 2 if base <= 2.2 else 3 if base <= 3.2 else 4 if base <= 5 else 8
+            top = params.get("width_a", base)
+            bottom = params.get("width_b", base)
+            tapered = abs(_number(top, base) - _number(bottom, base)) > 0.05
+            sprite = f"tank_{'taper' if tapered else 'cyl'}_{bucket}"
+        elif kind in {"fairing", "cone"}:
+            sprite = "fairing_notch" if name in {"Fairing", "Fairing Cone"} else "fairing_plain"
+        elif kind == "separator":
+            sprite = "separator"
+        elif kind == "heatshield":
+            sprite = "heatshield"
     membrane = 0.0
     if kind == "separator":
         membrane = max(0.0, min(1.0, _number(params.get("force_percent"), 0.5)))
-    return PartVisual(kind, width, height, fill, "#0b1220", accent, fuel, flame, fragment, False, sprite, membrane)
+    return PartVisual(kind, width, height, fill, "#0b1220", accent, fuel, flame, fragment, False, sprite, membrane, is_notched(sprite))
 
 
 def stage_color(stage_id: Any) -> str:

@@ -108,6 +108,43 @@ def scan_reference_sources(app_dir: str | Path | None) -> ModReport:
     return report
 
 
+# 首次进入模组编辑时写入的默认示例（冻结态也能生成，不依赖外部 data 模板）
+EXAMPLE_CUSTOM_PARTS: dict[str, Any] = {
+    "_说明": "自定义零件外观定义。kind 可选 tank/capsule/probe/strut/separator/fairing/heatshield/cone/parachute/docking/leg/wheel/rcs/engine/generic；width_field/height_field 指向蓝图 N 字段。保存后立即用于画布。",
+    "parts": {
+        "Hippo Cargo Tank": {
+            "kind": "tank", "width_field": "width_original", "height_field": "height",
+            "width": 3.0, "height": 2.0, "fill": "#38bdf8", "stroke": "#0b1220", "accent": "#fbbf24",
+        },
+        "Hippo Ion Drive": {
+            "kind": "engine", "width_field": "size", "height_field": "height",
+            "width": 1.0, "height": 2.0, "fill": "#a78bfa", "stroke": "#0b1220", "accent": "#e9d5ff",
+        },
+        "Hippo Docking Ring": {
+            "kind": "docking", "width_field": "width", "height_field": "height",
+            "width": 1.5, "height": 0.5, "fill": "#94a3b8", "stroke": "#0b1220", "accent": "#f8fafc",
+        },
+    },
+}
+
+
+def ensure_custom_parts(data_dir: Path) -> Path:
+    """保证 data/mods/custom_parts.json 存在且含示例，返回路径。"""
+    folder = data_dir / "mods"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "custom_parts.json"
+    if not path.exists():
+        path.write_text(json.dumps(EXAMPLE_CUSTOM_PARTS, ensure_ascii=False, indent=2), encoding="utf-8")
+        return path
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        if not isinstance(payload, dict) or not payload.get("parts"):
+            raise ValueError("empty")
+    except (OSError, ValueError):
+        path.write_text(json.dumps(EXAMPLE_CUSTOM_PARTS, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 def load_custom_shapes(data_dir: Path) -> dict[str, dict]:
     """Merge data/mods/*.json: {"parts": {"PartName": {kind, width_field, ...}}}."""
     shapes: dict[str, dict] = {}

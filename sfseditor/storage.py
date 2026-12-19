@@ -80,24 +80,45 @@ class LibraryScanner:
     def __init__(self, settings: Settings):
         self.settings = settings
 
-    def scan(self) -> ScanNode:
-        root = ScanNode("SFS 资料库")
+    def scan(self, mode: str = "all", extra_roots: list[Path] | None = None) -> ScanNode:
+        """按工作模式过滤资料库。
+
+        mode=blueprint 只给蓝图子树；world 只给世界/快照；
+        mod 只给 .pack / 贴图包 / 太阳系 / DLL；config 不扫描文件。
+        """
+        titles = {"blueprint": "蓝图", "world": "世界 / 快照", "mod": "模组文件", "all": "SFS 资料库"}
+        root = ScanNode(titles.get(mode, "SFS 资料库"))
         paths: list[Path] = []
-        sample = DATA_DIR / "sample_saving"
-        if sample.exists():
-            paths.append(sample)
         if self.settings.game_directory:
             game = Path(self.settings.game_directory)
             saving = game / "Saving"
-            if saving.exists():
-                paths.append(saving)
             data = game / "SpaceflightSimulator_Data"
-            if data.exists():
-                paths.append(data)
+            if mode == "blueprint":
+                if (saving / "Blueprints").exists():
+                    paths.append(saving / "Blueprints")
+            elif mode == "world":
+                if (saving / "Worlds").exists():
+                    paths.append(saving / "Worlds")
+            elif mode == "mod":
+                for candidate in (data / "Planet Data", data / "Custom Solar Systems", data):
+                    if candidate.exists() and candidate.is_dir():
+                        paths.append(candidate)
+                for pack in data.rglob("*.pack"):
+                    paths.append(pack)
+            else:
+                if saving.exists():
+                    paths.append(saving)
+                if data.exists():
+                    paths.append(data)
+        if extra_roots:
+            paths.extend(p for p in extra_roots if p.exists())
         for path in paths:
-            root.children.append(self._scan_path(path))
+            node = self._scan_path(path)
+            if node.label in {"Blueprints", "Worlds"}:
+                node.label = {"Blueprints": "蓝图", "Worlds": "世界"}.get(node.label, node.label)
+            root.children.append(node)
         if not root.children:
-            root.children.append(ScanNode("尚未绑定目录；可在设置中绑定 SFS 主目录"))
+            root.children.append(ScanNode("该模式下没有找到文件；可在设置中绑定 SFS 主目录"))
         return root
 
     def _scan_path(self, path: Path) -> ScanNode:
@@ -105,6 +126,13 @@ class LibraryScanner:
             node = self._scan_saving(path)
             if path.name != "Saving":
                 node.label = path.name
+            return node
+        if path.name == "Blueprints":
+            node = ScanNode("蓝图", path, "blueprints")
+            for folder in sorted(path.iterdir(), key=lambda p: p.name.lower()) if path.is_dir() else []:
+                candidate = folder / "Blueprint.txt" if folder.is_dir() else folder
+                if candidate.is_file() and candidate.suffix.lower() in {".txt", ".bp", ".json"}:
+                    node.children.append(ScanNode(folder.stem, candidate, "blueprint", document_kind="blueprint"))
             return node
         if path.name.lower() in {"planet data", "custom solar systems", "spaceflightsimulator_data"}:
             return self._scan_data(path)

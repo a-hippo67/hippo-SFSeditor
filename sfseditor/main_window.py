@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+import sys
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QItemSelectionModel, QSettings, QTimer, Qt
-from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence, QTextCursor
+from PySide6.QtCore import QItemSelectionModel, QSettings, QSize, QTimer, Qt
+from PySide6.QtGui import QAction, QBrush, QCloseEvent, QColor, QIcon, QKeySequence, QTextCursor
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -15,6 +17,7 @@ from PySide6.QtWidgets import (
     QMdiArea,
     QMdiSubWindow,
     QMenu,
+    QCheckBox,
     QDialog,
     QFileDialog,
     QHBoxLayout,
@@ -29,6 +32,8 @@ from PySide6.QtWidgets import (
     QSplitter,
     QTabWidget,
     QTextBrowser,
+    QToolBar,
+    QToolButton,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -36,7 +41,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
 )
 
-from . import __version__ as APP_VERSION
+from . import read_version
 from .commands import COMMAND_HELP, clean_link_groups, execute_command, linked_indices
 from .core import (
     Document,
@@ -60,7 +65,8 @@ from .links import (
     paste_parts,
     unlink_indices,
 )
-from .modding import load_custom_shapes, scan_game_mods, scan_reference_sources
+from .footprint import describe_overlap, overlaps as footprint_overlaps
+from .modding import ensure_custom_parts, load_custom_shapes, scan_game_mods, scan_reference_sources
 from .palette import PART_CATEGORIES
 from .part_visual import stage_color
 from .semantics import FIELD_SPECS, field_label, walk_fields
@@ -88,8 +94,9 @@ class MainWindow(QMainWindow):
         self.selection_locked = False
         self._loading = False
         self._last_directory = str(DATA_DIR)
+        ensure_custom_parts(DATA_DIR)  # 首次启动即生成模组示例（冻结态同样可用）
         self.custom_shapes = load_custom_shapes(DATA_DIR)
-        self.setWindowTitle(f"hippo-SFSeditor v{APP_VERSION}")
+        self.setWindowTitle(f"hippo-SFSeditor v{read_version()}")
         icon_path = Path(__file__).resolve().parents[1] / "assets" / "icon.ico"
         if icon_path.exists():
             self.setWindowIcon(QIcon(str(icon_path)))
@@ -104,7 +111,7 @@ class MainWindow(QMainWindow):
         self._refresh_library()
         self._update_enabled()
         self._update_batch_state()
-        self.statusBar().showMessage("就绪。样本存档已复制到 data/sample_saving；不会直接改写游戏原存档。")
+        self.statusBar().showMessage("就绪。可扫描游戏目录或导入蓝图；不会直接改写游戏原存档。")
 
     def _build_ui(self) -> None:
         self.tabs = QTabWidget()
@@ -131,14 +138,34 @@ class MainWindow(QMainWindow):
         self.library.itemDoubleClicked.connect(self._library_double_clicked)
         self.library_dock = self._create_dock("资料库", self.library, Qt.DockWidgetArea.LeftDockWidgetArea)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.library_dock)
+        self.catalog_list = QListWidget()
+        self.catalog_list.setIconSize(QSize(48, 48))
+        self.catalog_list.itemDoubleClicked.connect(self._catalog_double_clicked)
+        self.catalog_dock = self._create_dock("零件图鉴", self.catalog_list, Qt.DockWidgetArea.LeftDockWidgetArea)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.catalog_dock)
+        self._refresh_catalog()
         self.mode_panel = QWidget()
         mode_layout = QVBoxLayout(self.mode_panel)
+        self.mode_hint = QTextBrowser()
+        self.mode_hint.setOpenExternalLinks(False)
+        self.mode_hint.setMaximumHeight(200)
+        mode_layout.addWidget(self.mode_hint)
         self.mode_editor = JsonFieldTree()
         self.mode_editor.valueChanged.connect(self._mode_field_changed)
         mode_layout.addWidget(self.mode_editor)
-        self.mode_save = QPushButton("保存到文件")
+        mod_btn_row = QHBoxLayout()
+        self.mode_add_example = QPushButton("插入示例零件")
+        self.mode_add_example.setToolTip("在 parts 下新增一个自定义零件实例")
+        self.mode_add_example.clicked.connect(self._mode_add_example)
+        mod_btn_row.addWidget(self.mode_add_example)
+        self.mode_import_resource = QPushButton("导入 resource 示例")
+        self.mode_import_resource.setToolTip("把随包 resource 的蓝图/太阳系样例加入资料库")
+        self.mode_import_resource.clicked.connect(self._import_resource_examples)
+        mod_btn_row.addWidget(self.mode_import_resource)
+        self.mode_save = QPushButton("保存")
         self.mode_save.clicked.connect(self._mode_save)
-        mode_layout.addWidget(self.mode_save)
+        mod_btn_row.addWidget(self.mode_save)
+        mode_layout.addLayout(mod_btn_row)
         self.mode_path: Path | None = None
         self.mode_data: Any = None
         self.mode_dock = self._create_dock("模式面板", self.mode_panel, Qt.DockWidgetArea.RightDockWidgetArea)
@@ -156,6 +183,42 @@ class MainWindow(QMainWindow):
         dock.setObjectName(title)
         dock.setWidget(widget)
         return dock
+
+    def _refresh_catalog(self) -> None:
+        """Load the rebuilt sprite catalogue into a clickable dock."""
+        self.catalog_list.clear()
+        root = Path(__file__).resolve().parents[1]
+        data_path = root / "assets" / "catalog_v2.json"
+        if not data_path.exists():
+            self.catalog_list.addItem("未找到 catalog_v2.json")
+            return
+        try:
+            data = json.loads(data_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self.catalog_list.addItem("图鉴数据读取失败")
+            return
+        from .palette import display_name
+        for name, info in sorted(data.get("modules", {}).items()):
+            fw, fh = info.get("footprint", [0, 0])
+            item = QListWidgetItem(f"{display_name(name)}  {fw:g}×{fh:g}")
+            item.setData(256, name)
+            sprites = info.get("sprites", [])
+            if sprites:
+                fn = sprites[0].get("file", "")
+                if not fn.endswith(".png"):
+                    fn += ".png"
+                path = root / "assets" / "sprites" / "catalog2" / fn
+                if path.exists():
+                    item.setIcon(QIcon(str(path)))
+            self.catalog_list.addItem(item)
+
+    def _catalog_double_clicked(self, item: QListWidgetItem) -> None:
+        name = item.data(256)
+        if not name or not self.document:
+            self.statusBar().showMessage("先打开蓝图，再从图鉴双击零件放置。", 4000)
+            return
+        self.canvas.begin_placement(str(name))
+        self.statusBar().showMessage(f"放置模式：{name}；左键画布落点，Esc 取消。", 4000)
 
     def _build_mode_selector(self) -> None:
         bar = QWidget(self.menuBar())
@@ -175,15 +238,30 @@ class MainWindow(QMainWindow):
         self.page_combo.addItems(self.page_titles)
         self.page_combo.currentIndexChanged.connect(self._show_page)
         row.addWidget(self.page_combo)
+        # 对应游戏 AdaptModule.disableAdaptation：运行时开关，不写进蓝图。
+        self.adaptation_check = QCheckBox("禁用适应变形")
+        self.adaptation_check.setToolTip("关闭后按蓝图已保存的 width_a/width_b 显示，不再预测共轴贴合变形")
+        self.adaptation_check.toggled.connect(self._adaptation_toggled)
+        row.addWidget(self.adaptation_check)
         self.menuBar().setCornerWidget(bar, Qt.Corner.TopRightCorner)
         self._float_panel = None
+
+    def _adaptation_toggled(self, checked: bool) -> None:
+        canvas = getattr(self, "canvas", None)
+        if canvas is None:
+            return
+        canvas.set_adaptive_enabled(not checked)
+        self.statusBar().showMessage(
+            "已禁用适应变形预览：按蓝图已保存的 width_a/width_b 显示。" if checked
+            else "已启用适应变形预览：共轴紧贴时预测贴合端变形。", 3000,
+        )
 
     def _detach_pages(self) -> None:
         for widget in self.pages:
             index = self.tabs.indexOf(widget)
             if index >= 0:
                 self.tabs.removeTab(index)
-            if widget.parent() is self._splitter:
+            if widget.parent() is not None:
                 widget.setParent(None)
             sub = getattr(self, "_mdi_subwindows", {}).get(id(widget))
             if sub is not None:
@@ -191,6 +269,130 @@ class MainWindow(QMainWindow):
                 self._mdi.removeSubWindow(sub)
                 sub.deleteLater()
         self._mdi_subwindows = {}
+        self._taskbar_buttons = {}
+        bar = getattr(self, "_mdi_taskbar", None)
+        if bar is not None:
+            bar.clear()
+            bar.hide()
+        # 独立顶层窗口：把 page 取回，关闭窗口对象（不销毁 page）
+        old_windows = list(getattr(self, "_top_windows", {}).values())
+        self._top_windows = {}
+        self._closing = True
+        for window in old_windows:
+            try:
+                window.setCentralWidget(QWidget())  # 占位的空 widget，避免关闭时带走 page
+                window.close()
+                window.deleteLater()
+            except RuntimeError:
+                pass
+        self._closing = False
+
+    def _on_top_window_closed(self, page: QWidget) -> None:
+        """独立窗口被用户关闭：把 page 还回主窗口的标签页，避免丢失。"""
+        if getattr(self, "_closing", False):
+            return
+        if id(page) in getattr(self, "_top_windows", {}):
+            page.setParent(None)
+            del self._top_windows[id(page)]
+            if self.tabs.indexOf(page) < 0:
+                self.tabs.addTab(page, self.page_titles[self.pages.index(page)])
+            self.workspace_stack.setCurrentIndex(0)
+            self.statusBar().showMessage(f"窗口已关闭，页面已移回标签：{self.page_titles[self.pages.index(page)]}", 3000)
+
+    def _open_mdi_windows(self) -> None:
+        """多窗口：主窗口内部的 MDI 子窗口 + 底部任务栏。
+
+        子窗口可移动/调整大小/最大化/最小化，但**不可关闭**（去掉系统关闭按钮，
+        并屏蔽 Close 事件）——页面只能通过切换布局离开，不会丢失。
+        """
+        self._mdi_subwindows = {}
+        self._taskbar_buttons = {}
+        self._top_windows = {}
+        self._mdi.setViewMode(QMdiArea.ViewMode.SubWindowView)
+        self._mdi.setBackground(QBrush(QColor("#0b1220")))
+        for offset, (widget, title) in enumerate(zip(self.pages, self.page_titles)):
+            sub = QMdiSubWindow()
+            sub.setWindowTitle(title)
+            icon_path = Path(__file__).resolve().parents[1] / "assets" / "icon.ico"
+            if icon_path.exists():
+                sub.setWindowIcon(QIcon(str(icon_path)))
+            # 去掉系统菜单里的关闭项，保留最大化/最小化/移动/调整大小。
+            flags = (Qt.WindowType.SubWindow | Qt.WindowType.WindowMinimizeButtonHint
+                     | Qt.WindowType.WindowMaximizeButtonHint | Qt.WindowType.WindowTitleHint)
+            sub.setWindowFlags(flags)
+            sub.setWidget(widget)
+            sub.resize(760, 560)
+            sub.move(40 + offset * 36, 30 + offset * 30)
+            sub.installEventFilter(self)
+            self._mdi.addSubWindow(sub)
+            self._mdi_subwindows[id(widget)] = sub
+            sub.show()
+        self._build_taskbar()
+        self.statusBar().showMessage("多窗口：底部任务栏切换；子窗口可移动/缩放/最大化/最小化，不可关闭。", 3000)
+
+    def _build_taskbar(self) -> None:
+        """底部自绘任务栏：每个页面一个按钮，点击激活对应 MDI 子窗口。"""
+        bar = getattr(self, "_mdi_taskbar", None)
+        if bar is None:
+            bar = QToolBar("窗口任务栏", self)
+            bar.setObjectName("mdiTaskbar")
+            bar.setMovable(False)
+            self._mdi_taskbar = bar
+        bar.clear()
+        self._taskbar_buttons = {}
+        for widget, title in zip(self.pages, self.page_titles):
+            btn = QToolButton(bar)
+            btn.setText(title)
+            btn.setCheckable(True)
+            btn.setToolTip(f"切换到：{title}")
+            btn.clicked.connect(lambda checked=False, w=widget: self._activate_mdi_page(w))
+            bar.addWidget(btn)
+            self._taskbar_buttons[id(widget)] = btn
+        self.addToolBar(Qt.ToolBarArea.BottomToolBarArea, bar)
+        bar.show()
+        if self._mdi_subwindows:
+            first = next(iter(self._mdi_subwindows.values()))
+            self._sync_taskbar_check(first)
+
+    def _activate_mdi_page(self, widget: QWidget) -> None:
+        sub = getattr(self, "_mdi_subwindows", {}).get(id(widget))
+        if sub is None:
+            return
+        sub.showNormal() if sub.isMinimized() else None
+        sub.raise_()
+        sub.setFocus()
+        self._sync_taskbar_check(sub)
+
+    def _sync_taskbar_check(self, active_sub: QMdiSubWindow) -> None:
+        for page_id, sub in getattr(self, "_mdi_subwindows", {}).items():
+            btn = getattr(self, "_taskbar_buttons", {}).get(page_id)
+            if btn is not None:
+                btn.setChecked(sub is active_sub)
+
+    def eventFilter(self, obj, event):
+        from PySide6.QtCore import QEvent
+        # MDI 子窗口不可关闭：吞掉 Close，改为恢复显示。
+        if event.type() == QEvent.Type.Close:
+            for page_id, sub in list(getattr(self, "_mdi_subwindows", {}).items()):
+                if obj is sub:
+                    sub.showNormal()
+                    sub.raise_()
+                    self._sync_taskbar_check(sub)
+                    event.ignore()
+                    return True
+            for page_id, window in list(getattr(self, "_top_windows", {}).items()):
+                if obj is window:
+                    page = next((p for p in self.pages if id(p) == page_id), None)
+                    if page is not None:
+                        window.setCentralWidget(QWidget())
+                        self._on_top_window_closed(page)
+                    break
+        if event.type() in (QEvent.Type.WindowActivate, QEvent.Type.FocusIn):
+            for page_id, sub in getattr(self, "_mdi_subwindows", {}).items():
+                if obj is sub:
+                    self._sync_taskbar_check(sub)
+                    break
+        return super().eventFilter(obj, event)
 
     def _attach_to_tabs(self) -> None:
         self._detach_pages()
@@ -216,17 +418,10 @@ class MainWindow(QMainWindow):
             self._splitter.setSizes([560, 480, 440])
             index = 1
         elif mode == "多窗口":
+            # 主窗口内部的 MDI 子窗口 + 底部任务栏（不可关闭）
             self._detach_pages()
-            self._mdi_subwindows = {}
-            for widget, title in zip(self.pages, self.page_titles):
-                sub = QMdiSubWindow()
-                sub.setWindowTitle(title)
-                sub.setWidget(widget)
-                self._mdi.addSubWindow(sub)
-                self._mdi_subwindows[id(widget)] = sub
-                sub.show()
-            self._mdi.tileSubWindows()
-            index = 1
+            self._open_mdi_windows()
+            index = 2  # workspace_stack 第 3 页是 _mdi
         else:
             self._attach_to_tabs()
             self.tabs.setTabPosition(QTabWidget.TabPosition.North)
@@ -246,6 +441,11 @@ class MainWindow(QMainWindow):
         if sub is not None:
             sub.show()
             sub.raise_()
+        top = getattr(self, "_top_windows", {}).get(id(widget))
+        if top is not None:
+            top.show()
+            top.raise_()
+            top.activateWindow()
         self.workspace_stack.setCurrentIndex(0 if self.tabs.indexOf(widget) >= 0 else (2 if sub is not None else 1))
 
     def _sync_float_panel(self, enabled: bool) -> None:
@@ -276,19 +476,31 @@ class MainWindow(QMainWindow):
             "蓝图编辑": "blueprint", "世界 / 快照": "world",
             "模组编辑": "mod", "应用配置": "config",
         }.get(mode, "blueprint")
-        self.library_dock.setVisible(self.work_mode in {"blueprint", "world"})
+        # 资料库始终可见，并按模式过滤：蓝图模式只看蓝图目录。
+        self.library_dock.setVisible(True)
+        self._refresh_library()
         show_panel = self.work_mode in {"mod", "config"}
         self.mode_dock.setVisible(show_panel)
         if self.work_mode == "mod":
-            self.mode_path = DATA_DIR / "mods" / "custom_parts.json"
-            self.mode_path.parent.mkdir(parents=True, exist_ok=True)
-            if not self.mode_path.exists():
-                self.mode_path.write_text("{}", encoding="utf-8")
+            self.mode_path = ensure_custom_parts(DATA_DIR)
             self._scan_mods(silent=True)
         elif self.work_mode == "config":
             self.mode_path = SETTINGS_PATH
         if show_panel:
             self._reload_mode_data()
+        hints = {
+            "blueprint": "蓝图编辑：左侧图鉴双击零件进入放置模式；画布始终显示 0.5 单位格线。",
+            "world": "世界 / 快照：可编辑 Saving 中的火箭快照，画布同样按 0.5 格线对齐。",
+            "mod": (
+                "<b>模组编辑 · 三步上手</b><br>"
+                "1. 左侧资料库已切到「模组文件」，显示 resource 与游戏目录里的 .pack / 太阳系 / DLL。<br>"
+                "2. 下方表格是自定义零件：<b>插入示例零件</b> → 改名字和颜色 → <b>保存</b>，画布立即生效。<br>"
+                "3. 用<b>导入 resource 示例</b>把随包样例加入资料库；.pack / DLL 是 Unity 资源，本工具只读登记、不改写。"
+            ),
+            "config": "应用配置：编辑 WorkBuddy 本地设置；保存后生效于当前用户。",
+        }
+        self.mode_hint.setHtml(hints.get(self.work_mode, ""))
+        self.mode_dock.setWindowTitle("模组 / 模式面板" if self.work_mode == "mod" else "模式面板")
         self.statusBar().showMessage(f"工作模式：{mode}", 3000)
 
     def _reload_mode_data(self) -> None:
@@ -316,7 +528,59 @@ class MainWindow(QMainWindow):
         except OSError as exc:
             QMessageBox.critical(self, "保存失败", str(exc))
             return
-        self.statusBar().showMessage(f"已保存 {self.mode_path}", 3000)
+        # 模组编辑：保存后立即重载自定义外观到两个画布（面板文字承诺的行为）
+        if self.work_mode == "mod":
+            self._reload_custom_shapes(silent=True)
+        self.statusBar().showMessage(f"已保存 {self.mode_path}（外观已生效）", 3000)
+
+    def _mode_add_example(self) -> None:
+        """在模组 JSON 的 parts 下插入一个可编辑的示例零件实例。"""
+        if self.work_mode != "mod" or not isinstance(self.mode_data, dict):
+            self.statusBar().showMessage("先切换到「模组编辑」模式。", 3000)
+            return
+        parts = self.mode_data.setdefault("parts", {})
+        if not isinstance(parts, dict):
+            parts = {}
+            self.mode_data["parts"] = parts
+        n = len(parts) + 1
+        name, unique = f"My Custom Part {n}", f"My Custom Part {n}"
+        i = 1
+        while unique in parts:
+            i += 1
+            unique = f"My Custom Part {n}_{i}"
+        parts[unique] = {
+            "kind": "generic", "width_field": "width", "height_field": "height",
+            "width": 1.5, "height": 1.0,
+            "fill": "#38bdf8", "stroke": "#0b1220", "accent": "#f8fafc",
+        }
+        self.mode_editor.set_data(self.mode_data)
+        self.statusBar().showMessage(f"已插入示例零件「{unique}」，编辑后点保存。", 4000)
+
+    def _import_resource_examples(self) -> None:
+        """把随包 resource 的蓝图 / 太阳系 / 世界样例加入左侧资料库。"""
+        root = Path(os.environ.get("SFSEDITOR_APP_DIR", Path(__file__).resolve().parents[1]))
+        resource = root / "resource"
+        if getattr(sys, "frozen", False) and not resource.exists():
+            resource = Path(getattr(sys, "_MEIPASS", ".")) / "resource"
+        candidates = [
+            resource / "blueprints", resource / "solar", resource / "world",
+            resource / "mods_sources", resource / "unpacked",
+        ]
+        found = [p for p in candidates if p.is_dir()]
+        if not found:
+            QMessageBox.information(self, "导入 resource 示例",
+                                    "没找到随包 resource 目录。\n"
+                                    "源码版：把示例资料放到 SFSeditor/resource/ 下。\n"
+                                    "exe 版：把 resource 文件夹放到 exe 同目录。")
+            return
+        self._resource_roots = found
+        self._refresh_library()
+        QMessageBox.information(
+            self, "导入 resource 示例",
+            f"已把 {len(found)} 个资料目录加入左侧资料库：\n"
+            + "\n".join(f"· {p.name}" for p in found)
+            + "\n\n双击文件即可打开查看。若要常驻，可在设置里绑定 SFS 主目录。",
+        )
 
     def _build_edit_tab(self) -> None:
         page = QWidget()
@@ -495,6 +759,8 @@ class MainWindow(QMainWindow):
 
     def _build_actions(self) -> None:
         file_menu = self.menuBar().addMenu("文件(&F)")
+        self._add_action(file_menu, "新建空白蓝图", self._new_blueprint, "Ctrl+N")
+        self._add_action(file_menu, "复制当前蓝图", self._duplicate_blueprint, "Ctrl+Shift+N")
         self._add_action(file_menu, "导入 JSON / SFS…", self._import, "Ctrl+O")
         self._add_action(file_menu, "保存", self._save, "Ctrl+S")
         self._add_action(file_menu, "另存为…", self._save_as, "Ctrl+Shift+S")
@@ -569,10 +835,32 @@ class MainWindow(QMainWindow):
         """)
 
     def _refresh_library(self) -> None:
+        """资料库按单层文件列出，不再显示「蓝图>蓝图>具体蓝图」多级树。"""
         self.library.clear()
-        root = LibraryScanner(self.settings).scan()
-        self._populate_tree(root, None)
-        self.library.expandToDepth(1)
+        mode = getattr(self, "work_mode", "blueprint")
+        extra = getattr(self, "_resource_roots", [])
+        root = LibraryScanner(self.settings).scan(mode, extra_roots=extra)
+        files: list[tuple[str, Path, str]] = []
+
+        def walk(node: ScanNode) -> None:
+            if node.path and node.path.is_file():
+                files.append((node.label, node.path, node.category))
+            for child in node.children:
+                walk(child)
+
+        walk(root)
+        # 同名文件（蓝图/世界里的 Blueprint.txt）带上父目录名以便区分。
+        counts: dict[str, int] = {}
+        for label, _, _ in files:
+            counts[label] = counts.get(label, 0) + 1
+        for label, path, category in files:
+            text = f"{path.parent.name}/{label}" if counts[label] > 1 else label
+            item = QTreeWidgetItem([text])
+            item.setData(0, Qt.ItemDataRole.UserRole, str(path))
+            item.setData(0, Qt.ItemDataRole.UserRole + 1, category)
+            item.setToolTip(0, str(path))
+            self.library.addTopLevelItem(item)
+        self.library_dock.setWindowTitle(f"资料库 · {root.label} · {len(files)} 个文件")
 
     def _populate_tree(self, node: ScanNode, parent: QTreeWidgetItem | None) -> None:
         item = QTreeWidgetItem([node.label])
@@ -693,13 +981,13 @@ class MainWindow(QMainWindow):
 
     def _update_header(self) -> None:
         if not self.document:
-            self.setWindowTitle(f"hippo-SFSeditor v{APP_VERSION}")
+            self.setWindowTitle(f"hippo-SFSeditor v{read_version()}")
             self.version_label.setText("版本：—")
             self.dirty_label.setText("未修改")
             return
         required, unknown = required_version(self.document)
         source = self.document.version or "未标注"
-        self.setWindowTitle(f"{self.document.title}{' *' if self.document.dirty else ''} — hippo-SFSeditor v{APP_VERSION}")
+        self.setWindowTitle(f"{self.document.title}{' *' if self.document.dirty else ''} — hippo-SFSeditor v{read_version()}")
         self.version_label.setText(f"文件版本 {source} · 最高需求 {required}" + (f" · 未知 {len(unknown)}" if unknown else ""))
         self.dirty_label.setText("已修改" if self.document.dirty else "未修改")
 
@@ -982,12 +1270,61 @@ class MainWindow(QMainWindow):
             self._run_command("duplicate")
 
     def _open_palette(self) -> None:
-        menu = QMenu(self)
+        """新建模块：网格对话框，每项显示真实贴图 + 中文名（按游戏分类分组）。"""
+        from .palette import display_name
+        from .catalog_sprite import variants as sprite_variants
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("新建模块 · 选择零件")
+        dialog.resize(760, 560)
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel("点击零件进入放置模式，再到画布左键确定位置。"))
+
+        tabs = QTabWidget()
         for category, names in PART_CATEGORIES.items():
-            submenu = menu.addMenu(category)
+            page = QWidget()
+            grid = QListWidget()
+            grid.setViewMode(QListWidget.ViewMode.IconMode)
+            grid.setResizeMode(QListWidget.ResizeMode.Adjust)
+            grid.setIconSize(QSize(56, 56))
+            grid.setSpacing(12)
+            grid.setMovement(QListWidget.Movement.Static)
+            grid.itemDoubleClicked.connect(
+                lambda item: (self._begin_placement(item.data(256)), dialog.accept())
+            )
             for name in dict.fromkeys(names):
-                submenu.addAction(name).triggered.connect(lambda checked=False, n=name: self._begin_placement(n))
-        menu.exec(self.add_button.mapToGlobal(self.add_button.rect().bottomLeft()))
+                item = QListWidgetItem(display_name(name))
+                item.setData(256, name)
+                refs = sprite_variants(name)
+                if refs:
+                    item.setIcon(QIcon(str(refs[0].path)))
+                item.setToolTip(f"{name} · 双击选择")
+                grid.addItem(item)
+            page_layout = QVBoxLayout(page)
+            page_layout.addWidget(grid)
+            tabs.addTab(page, category)
+        layout.addWidget(tabs)
+        buttons = QHBoxLayout()
+        choose = QPushButton("选择放置")
+        cancel = QPushButton("取消")
+        buttons.addStretch(1)
+        buttons.addWidget(choose)
+        buttons.addWidget(cancel)
+        layout.addLayout(buttons)
+
+        def accept() -> None:
+            current = tabs.currentWidget()
+            grid = current.findChild(QListWidget) if current else None
+            item = grid.currentItem() if grid else None
+            if item:
+                self._begin_placement(item.data(256))
+                dialog.accept()
+            else:
+                self.statusBar().showMessage("先选中一个零件。", 2000)
+
+        choose.clicked.connect(accept)
+        cancel.clicked.connect(dialog.reject)
+        dialog.exec()
 
     def _begin_placement(self, name: str) -> None:
         if not self.document or self.document.kind not in {"blueprint", "rockets"}:
@@ -998,12 +1335,16 @@ class MainWindow(QMainWindow):
 
     def _insert_part(self, name: str, x: float, y: float) -> None:
         from .commands import add_part_at
+        from .catalog_sprite import anchor_y
 
         if not self.document:
             return
-        add_part_at(self.document, name, x, y)
+        # 画布点击位置是贴图可见中心；蓝图 p 要减去锚点，渲染时再加回来，
+        # 否则放下零件后视觉位置会比点击位置偏移 anchor_y。
+        py = y - anchor_y({"n": name})
+        add_part_at(self.document, name, x, py)
         self._refresh_from_model()
-        self.statusBar().showMessage(f"已添加 {name} 于 ({x}, {y})。", 3000)
+        self.statusBar().showMessage(f"已添加 {name} 于 ({x:g}, {py:g})。", 3000)
 
     def _delete_indices(self, indices: list[int]) -> None:
         if not self.document:
@@ -1159,7 +1500,8 @@ class MainWindow(QMainWindow):
         <p class="ok">单文件版：<code>hippo-SFSeditor.exe</code> 与 <code>run.py</code> 同目录即可；设置、备份、导出都写在该目录旁边的 <code>data/</code>，不受 PyInstaller 临时解压目录影响。</p>
         <h2>快速开始</h2>
         <ol>
-          <li>在左侧资料库双击蓝图、世界快照或行星数据。</li>
+          <li>在左侧资料库双击蓝图、世界快照或行星数据；「零件图鉴」里双击零件可直接进入放置模式。</li>
+          <li>画布始终显示 0.5 单位格线，1 单位与 5 单位线逐级加深；保存时会提示占位重叠。</li>
           <li>左键点零件选中/取消，点已选中零件拖动整组；左键拖空白处平移画布；右键拖矩形框选。</li>
           <li>左上角“＋ 新建元素”按游戏分类选零件，随后在画布上左键确定位置；拖到右下角垃圾桶删除。</li>
           <li>右上角切换工作模式（蓝图 / 世界快照 / 模组 / 应用配置）与布局（横向 / 纵向 / 分屏 / 单屏 / 多窗口 / 实时浮窗）。</li>
@@ -1231,6 +1573,34 @@ class MainWindow(QMainWindow):
         """
         self.help_browser.setHtml(html)
 
+    def _new_blueprint(self) -> None:
+        """新建空白蓝图：只有 parts 空数组，保存时用另存为落盘。"""
+        def create() -> None:
+            from .core import Document
+            data = {"parts": [], "version": getattr(self.settings, "minimum_version", "1.5")}
+            doc = Document(path=None, data=data, kind="blueprint", dirty=True)
+            self._set_document(doc)
+            self.statusBar().showMessage("已新建空白蓝图：用「＋ 新建元素」放置零件，Ctrl+S 另存。", 4000)
+
+        self._confirm_discard_then(create)
+
+    def _duplicate_blueprint(self) -> None:
+        """复制当前蓝图：深拷贝数据，路径清空（不覆盖原文件）。"""
+        if not self.document or self.document.kind != "blueprint":
+            QMessageBox.information(self, "复制蓝图", "先打开一个蓝图再复制。")
+            return
+
+        def create() -> None:
+            from .core import Document
+            doc = Document(path=None, data=self.document.clone_data(), kind="blueprint",
+                           version=self.document.version, dirty=True)
+            doc.metadata = dict(self.document.metadata)
+            doc.metadata["selected_parts"] = []
+            self._set_document(doc)
+            self.statusBar().showMessage("已复制蓝图（未落盘）。Ctrl+S 另存为新文件。", 4000)
+
+        self._confirm_discard_then(create)
+
     def _import(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self, "导入 JSON / SFS", self._last_directory, "SFS 文件 (*.json *.txt *.bp *.sfs);;所有文件 (*.*)")
         if not path:
@@ -1293,11 +1663,25 @@ class MainWindow(QMainWindow):
         diagnostics = validate_document(self.document, self.settings.minimum_version)
         diagnostics.extend(branch_reference_errors(self.document))
         errors = [d for d in diagnostics if d.level == "error"]
-        if not errors:
-            return True
-        text = "\n".join(d.message for d in errors[:8])
-        answer = QMessageBox.question(self, "校验存在错误", "仍要保存吗？游戏可能拒绝加载。\n\n" + text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
-        return answer == QMessageBox.StandardButton.Yes
+        if errors:
+            text = "\n".join(d.message for d in errors[:8])
+            answer = QMessageBox.question(self, "校验存在错误", "仍要保存吗？游戏可能拒绝加载。\n\n" + text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+            if answer != QMessageBox.StandardButton.Yes:
+                return False
+
+        # SFS 不强制零件互不重叠，但重叠时这里给一次明确提示
+        parts = active_parts(self.document) if self.document else []
+        pairs = footprint_overlaps(parts)
+        if pairs:
+            text = "\n".join(describe_overlap(parts, pair) for pair in pairs[:8])
+            answer = QMessageBox.question(
+                self, "占位重叠", f"检测到 {len(pairs)} 处占位重叠。SFS 仍会保存，但游戏内可能挤压/遮挡。\n\n{text}\n\n仍要保存吗？",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return False
+        return True
 
     def _export_json(self) -> None:
         if not self.document:
@@ -1372,10 +1756,13 @@ class MainWindow(QMainWindow):
         report = scan_game_mods(self.settings.game_directory)
         sources = scan_reference_sources(Path(__file__).resolve().parents[1])
         report.reference_sources = sources.reference_sources
+        summary = report.summary()
+        if hasattr(self, "mode_hint"):
+            self.mode_hint.setPlainText(summary)
         if not silent:
-            QMessageBox.information(self, "Mods 扫描", report.summary())
+            QMessageBox.information(self, "Mods 扫描", summary)
 
-    def _reload_custom_shapes(self) -> None:
+    def _reload_custom_shapes(self, silent: bool = False) -> None:
         self.custom_shapes = load_custom_shapes(DATA_DIR)
         self.canvas.set_custom_shapes(self.custom_shapes)
         self.compile_canvas.set_custom_shapes(self.custom_shapes)
@@ -1383,7 +1770,8 @@ class MainWindow(QMainWindow):
         linked = sorted({index for group in clean_link_groups(self.document) for index in group}) if self.document else []
         self.canvas.set_parts(parts, self.document.metadata.get("selected_parts", []) if self.document else [], linked)
         self.compile_canvas.set_parts(parts, [], linked)
-        QMessageBox.information(self, "自定义外观", f"已加载 {len(self.custom_shapes)} 个自定义零件定义。")
+        if not silent:
+            QMessageBox.information(self, "自定义外观", f"已加载 {len(self.custom_shapes)} 个自定义零件定义。")
 
     def _confirm_discard_then(self, callback) -> None:
         if self.document and self.document.dirty:
@@ -1393,6 +1781,14 @@ class MainWindow(QMainWindow):
         callback()
 
     def closeEvent(self, event: QCloseEvent) -> None:
+        # 关闭独立窗口前先标记，避免事件过滤器把 page 移回标签引发重入
+        self._closing = True
+        for window in list(getattr(self, "_top_windows", {}).values()):
+            try:
+                window.close()
+            except RuntimeError:
+                pass
+        self._top_windows = {}
         if self.document and self.document.dirty:
             answer = QMessageBox.question(self, "未保存的修改", "退出前有未保存修改。确定退出？", QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Cancel)
             if answer == QMessageBox.StandardButton.Save:

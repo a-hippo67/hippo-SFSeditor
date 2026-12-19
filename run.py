@@ -20,6 +20,13 @@ APP_DIR = application_dir()
 os.environ["SFSEDITOR_APP_DIR"] = str(APP_DIR)
 os.chdir(APP_DIR)
 
+# exe 只是启动壳：源码 sfseditor/ 放在 exe 同目录（外部），构建时用
+# --exclude-module sfseditor 不把源码打进 exe。冻结时把 exe 目录放到 sys.path
+# 最前，import 就会加载外部源码——改 .py 不用重打包。
+# 注意：exe 必须与 sfseditor/ 目录、assets/ 目录放在一起运行（zip 已含）。
+if getattr(sys, "frozen", False):
+    sys.path.insert(0, str(APP_DIR))
+
 from sfseditor.__main__ import main
 
 

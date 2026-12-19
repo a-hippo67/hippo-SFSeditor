@@ -1,0 +1,4092 @@
+{
+ "version": 2,
+ "unit": "game grid",
+ "sprites": [
+  {
+   "name": "landing_leg_big",
+   "file": "lib/landing_leg_big.png",
+   "sheet": "s4",
+   "index": 0,
+   "box": [
+    1958,
+    41,
+    2047,
+    399
+   ],
+   "kind": "part",
+   "w": 3.5,
+   "h": 14.0,
+   "top": 1.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "probe",
+   "file": "lib/probe.png",
+   "sheet": "s4",
+   "index": 1,
+   "box": [
+    154,
+    130,
+    239,
+    182
+   ],
+   "kind": "part",
+   "w": 3.5,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "cone_dark",
+   "file": "lib/cone_dark.png",
+   "sheet": "s4",
+   "index": 2,
+   "box": [
+    300,
+    130,
+    509,
+    339
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 8.0,
+   "top": 3.5,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "strut_short",
+   "file": "lib/strut_short.png",
+   "sheet": "s4",
+   "index": 3,
+   "box": [
+    562,
+    130,
+    770,
+    182
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 2.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "fuel_tank_4x4",
+   "file": "lib/fuel_tank_4x4.png",
+   "sheet": "s4",
+   "index": 4,
+   "box": [
+    822,
+    130,
+    1030,
+    338
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 8.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "engine_frontier",
+   "file": "lib/engine_frontier.png",
+   "sheet": "s4",
+   "index": 5,
+   "box": [
+    1082,
+    130,
+    1291,
+    443
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 12.0,
+   "top": 8.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "engine_hawk",
+   "file": "lib/engine_hawk.png",
+   "sheet": "s4",
+   "index": 6,
+   "box": [
+    1317,
+    130,
+    1474,
+    338
+   ],
+   "kind": "part",
+   "w": 6.0,
+   "h": 8.0,
+   "top": 6.0,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "engine_kolibri",
+   "file": "lib/engine_kolibri.png",
+   "sheet": "s4",
+   "index": 7,
+   "box": [
+    1499,
+    130,
+    1604,
+    286
+   ],
+   "kind": "part",
+   "w": 4.0,
+   "h": 6.0,
+   "top": 4.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_s",
+   "file": "lib/heat_shield_s.png",
+   "sheet": "s4",
+   "index": 8,
+   "box": [
+    40,
+    234,
+    249,
+    261
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 1.0,
+   "top": 8.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "base_small",
+   "file": "lib/base_small.png",
+   "sheet": "s4",
+   "index": 9,
+   "box": [
+    1666,
+    182,
+    1750,
+    235
+   ],
+   "kind": "part",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "strut_mid",
+   "file": "lib/strut_mid.png",
+   "sheet": "s4",
+   "index": 10,
+   "box": [
+    562,
+    287,
+    770,
+    391
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 4.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "rcs_slim",
+   "file": "lib/rcs_slim.png",
+   "sheet": "s4",
+   "index": 11,
+   "box": [
+    1813,
+    287,
+    1839,
+    391
+   ],
+   "kind": "part",
+   "w": 1.0,
+   "h": 4.0,
+   "top": 1.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "parachute",
+   "file": "lib/parachute.png",
+   "sheet": "s4",
+   "index": 12,
+   "box": [
+    93,
+    313,
+    300,
+    547
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 9.0,
+   "top": 5.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "rcs_pair",
+   "file": "lib/rcs_pair.png",
+   "sheet": "s4",
+   "index": 13,
+   "box": [
+    1656,
+    303,
+    1703,
+    374
+   ],
+   "kind": "part",
+   "w": 2.0,
+   "h": 3.0,
+   "top": 1.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "landing_leg",
+   "file": "lib/landing_leg.png",
+   "sheet": "s4",
+   "index": 14,
+   "box": [
+    397,
+    367,
+    466,
+    603
+   ],
+   "kind": "part",
+   "w": 2.5,
+   "h": 9.0,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "side_separator",
+   "file": "lib/side_separator.png",
+   "sheet": "s4",
+   "index": 15,
+   "box": [
+    1338,
+    366,
+    1400,
+    521
+   ],
+   "kind": "part",
+   "w": 2.5,
+   "h": 6.0,
+   "top": 2.5,
+   "bottom": 2.5,
+   "notched": true
+  },
+  {
+   "name": "wheel_medium_side",
+   "file": "lib/wheel_medium_side.png",
+   "sheet": "s4",
+   "index": 16,
+   "box": [
+    2017,
+    396,
+    2073,
+    594
+   ],
+   "kind": "part",
+   "w": 2.0,
+   "h": 7.5,
+   "top": 1.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_l",
+   "file": "lib/heat_shield_l.png",
+   "sheet": "s4",
+   "index": 17,
+   "box": [
+    1447,
+    443,
+    1969,
+    504
+   ],
+   "kind": "part",
+   "w": 20.0,
+   "h": 2.5,
+   "top": 20.0,
+   "bottom": 10.5,
+   "notched": false
+  },
+  {
+   "name": "strut_long",
+   "file": "lib/strut_long.png",
+   "sheet": "s4",
+   "index": 18,
+   "box": [
+    614,
+    495,
+    926,
+    547
+   ],
+   "kind": "part",
+   "w": 12.0,
+   "h": 2.0,
+   "top": 12.0,
+   "bottom": 12.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_m",
+   "file": "lib/heat_shield_m.png",
+   "sheet": "s4",
+   "index": 19,
+   "box": [
+    978,
+    495,
+    1291,
+    533
+   ],
+   "kind": "part",
+   "w": 12.0,
+   "h": 1.5,
+   "top": 12.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_xl",
+   "file": "lib/heat_shield_xl.png",
+   "sheet": "s4",
+   "index": 20,
+   "box": [
+    1396,
+    548,
+    1916,
+    599
+   ],
+   "kind": "part",
+   "w": 20.0,
+   "h": 2.0,
+   "top": 20.0,
+   "bottom": 20.0,
+   "notched": false
+  },
+  {
+   "name": "strut_wide",
+   "file": "lib/strut_wide.png",
+   "sheet": "s4",
+   "index": 21,
+   "box": [
+    92,
+    652,
+    509,
+    703
+   ],
+   "kind": "part",
+   "w": 16.0,
+   "h": 2.0,
+   "top": 16.0,
+   "bottom": 16.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_s2",
+   "file": "lib/heat_shield_s2.png",
+   "sheet": "s4",
+   "index": 22,
+   "box": [
+    562,
+    651,
+    978,
+    700
+   ],
+   "kind": "part",
+   "w": 16.0,
+   "h": 2.0,
+   "top": 16.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_m2",
+   "file": "lib/heat_shield_m2.png",
+   "sheet": "s4",
+   "index": 23,
+   "box": [
+    1030,
+    651,
+    1448,
+    701
+   ],
+   "kind": "part",
+   "w": 16.0,
+   "h": 2.0,
+   "top": 16.0,
+   "bottom": 7.5,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_xl2",
+   "file": "lib/heat_shield_xl2.png",
+   "sheet": "s4",
+   "index": 24,
+   "box": [
+    1552,
+    651,
+    2073,
+    712
+   ],
+   "kind": "part",
+   "w": 20.0,
+   "h": 2.5,
+   "top": 20.0,
+   "bottom": 10.5,
+   "notched": false
+  },
+  {
+   "name": "strut_xwide",
+   "file": "lib/strut_xwide.png",
+   "sheet": "s4",
+   "index": 25,
+   "box": [
+    92,
+    756,
+    717,
+    808
+   ],
+   "kind": "part",
+   "w": 24.0,
+   "h": 2.0,
+   "top": 24.0,
+   "bottom": 24.0,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_l2",
+   "file": "lib/heat_shield_l2.png",
+   "sheet": "s4",
+   "index": 26,
+   "box": [
+    770,
+    756,
+    1395,
+    827
+   ],
+   "kind": "part",
+   "w": 24.0,
+   "h": 3.0,
+   "top": 24.0,
+   "bottom": 12.5,
+   "notched": false
+  },
+  {
+   "name": "heat_shield_xl3",
+   "file": "lib/heat_shield_xl3.png",
+   "sheet": "s4",
+   "index": 27,
+   "box": [
+    1447,
+    756,
+    2073,
+    828
+   ],
+   "kind": "part",
+   "w": 24.0,
+   "h": 3.0,
+   "top": 24.0,
+   "bottom": 12.5,
+   "notched": true
+  },
+  {
+   "name": "engine_titan",
+   "file": "lib/engine_titan.png",
+   "sheet": "s4",
+   "index": 28,
+   "box": [
+    92,
+    860,
+    405,
+    1277
+   ],
+   "kind": "part",
+   "w": 12.0,
+   "h": 16.0,
+   "top": 12.0,
+   "bottom": 9.5,
+   "notched": false
+  },
+  {
+   "name": "engine_valiant",
+   "file": "lib/engine_valiant.png",
+   "sheet": "s4",
+   "index": 29,
+   "box": [
+    457,
+    860,
+    666,
+    1226
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 14.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "wheel_big",
+   "file": "lib/wheel_big.png",
+   "sheet": "s4",
+   "index": 30,
+   "box": [
+    1927,
+    860,
+    2062,
+    1011
+   ],
+   "kind": "part",
+   "w": 5.0,
+   "h": 6.0,
+   "top": 1.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "docking_small",
+   "file": "lib/docking_small.png",
+   "sheet": "s4",
+   "index": 31,
+   "box": [
+    770,
+    912,
+    822,
+    964
+   ],
+   "kind": "part",
+   "w": 2.0,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "docking_port",
+   "file": "lib/docking_port.png",
+   "sheet": "s4",
+   "index": 32,
+   "box": [
+    874,
+    912,
+    978,
+    964
+   ],
+   "kind": "part",
+   "w": 4.0,
+   "h": 2.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "base_frame",
+   "file": "lib/base_frame.png",
+   "sheet": "s4",
+   "index": 33,
+   "box": [
+    1031,
+    912,
+    1239,
+    964
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 2.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "rcs_block",
+   "file": "lib/rcs_block.png",
+   "sheet": "s4",
+   "index": 34,
+   "box": [
+    1351,
+    912,
+    1440,
+    965
+   ],
+   "kind": "part",
+   "w": 3.5,
+   "h": 2.0,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "base_big",
+   "file": "lib/base_big.png",
+   "sheet": "s4",
+   "index": 35,
+   "box": [
+    1552,
+    912,
+    1761,
+    1017
+   ],
+   "kind": "part",
+   "w": 8.0,
+   "h": 4.0,
+   "top": 8.0,
+   "bottom": 8.0,
+   "notched": false
+  },
+  {
+   "name": "wheel_medium",
+   "file": "lib/wheel_medium.png",
+   "sheet": "s4",
+   "index": 36,
+   "box": [
+    1818,
+    913,
+    1911,
+    1016
+   ],
+   "kind": "part",
+   "w": 3.5,
+   "h": 4.0,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "strut_grid",
+   "file": "lib/strut_grid.png",
+   "sheet": "s4",
+   "index": 37,
+   "box": [
+    770,
+    1017,
+    1187,
+    1068
+   ],
+   "kind": "part",
+   "w": 16.0,
+   "h": 2.0,
+   "top": 16.0,
+   "bottom": 16.0,
+   "notched": false
+  },
+  {
+   "name": "strut_grid_short",
+   "file": "lib/strut_grid_short.png",
+   "sheet": "s4",
+   "index": 38,
+   "box": [
+    1349,
+    1016,
+    1546,
+    1069
+   ],
+   "kind": "part",
+   "w": 7.5,
+   "h": 2.0,
+   "top": 7.0,
+   "bottom": 7.0,
+   "notched": false
+  },
+  {
+   "name": "landing_pad",
+   "file": "lib/landing_pad.png",
+   "sheet": "s4",
+   "index": 39,
+   "box": [
+    1763,
+    1064,
+    2071,
+    1173
+   ],
+   "kind": "part",
+   "w": 12.0,
+   "h": 4.0,
+   "top": 7.0,
+   "bottom": 12.0,
+   "notched": false
+  },
+  {
+   "name": "strut_grid_long",
+   "file": "lib/strut_grid_long.png",
+   "sheet": "s4",
+   "index": 40,
+   "box": [
+    718,
+    1121,
+    1343,
+    1173
+   ],
+   "kind": "part",
+   "w": 24.0,
+   "h": 2.0,
+   "top": 24.0,
+   "bottom": 24.0,
+   "notched": false
+  },
+  {
+   "name": "strut_flat",
+   "file": "lib/strut_flat.png",
+   "sheet": "s4",
+   "index": 41,
+   "box": [
+    1401,
+    1120,
+    1703,
+    1173
+   ],
+   "kind": "part",
+   "w": 11.5,
+   "h": 2.0,
+   "top": 11.0,
+   "bottom": 11.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w2_h3",
+   "file": "lib/cylinder_w2_h3.png",
+   "sheet": "s5",
+   "index": 0,
+   "box": [
+    99,
+    24,
+    210,
+    191
+   ],
+   "kind": "cylinder",
+   "w": 2.0,
+   "h": 3.0,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w2_h4",
+   "file": "lib/cylinder_w2_h4.png",
+   "sheet": "s5",
+   "index": 1,
+   "box": [
+    238,
+    24,
+    349,
+    246
+   ],
+   "kind": "cylinder",
+   "w": 2.0,
+   "h": 4.0,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w3_h3.5",
+   "file": "lib/cone_w3_h3.5.png",
+   "sheet": "s5",
+   "index": 2,
+   "box": [
+    377,
+    31,
+    544,
+    219
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 3.5,
+   "top": 0.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "s5_cone_w3_h3.5",
+   "file": "lib/s5_cone_w3_h3.5.png",
+   "sheet": "s5",
+   "index": 3,
+   "box": [
+    572,
+    30,
+    738,
+    219
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 3.5,
+   "top": 0.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "shield_w3",
+   "file": "lib/shield_w3.png",
+   "sheet": "s5",
+   "index": 4,
+   "box": [
+    794,
+    24,
+    961,
+    79
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h3",
+   "file": "lib/cylinder_w3_h3.png",
+   "sheet": "s5",
+   "index": 5,
+   "box": [
+    989,
+    24,
+    1156,
+    191
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 3.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h4",
+   "file": "lib/cylinder_w3_h4.png",
+   "sheet": "s5",
+   "index": 6,
+   "box": [
+    1184,
+    24,
+    1351,
+    246
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 4.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h2",
+   "file": "lib/cylinder_w3_h2.png",
+   "sheet": "s5",
+   "index": 7,
+   "box": [
+    794,
+    136,
+    961,
+    246
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w4_h4.5",
+   "file": "lib/cone_w4_h4.5.png",
+   "sheet": "s5",
+   "index": 8,
+   "box": [
+    350,
+    275,
+    571,
+    525
+   ],
+   "kind": "cone",
+   "w": 4.0,
+   "h": 4.5,
+   "top": 1.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "s5_cone_w4_h4.5",
+   "file": "lib/s5_cone_w4_h4.5.png",
+   "sheet": "s5",
+   "index": 9,
+   "box": [
+    600,
+    274,
+    821,
+    525
+   ],
+   "kind": "cone",
+   "w": 4.0,
+   "h": 4.5,
+   "top": 1.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "shield_w4",
+   "file": "lib/shield_w4.png",
+   "sheet": "s5",
+   "index": 10,
+   "box": [
+    905,
+    275,
+    1128,
+    330
+   ],
+   "kind": "shield",
+   "w": 4.0,
+   "h": 1.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w4.5_h2.5",
+   "file": "lib/cone_w4.5_h2.5.png",
+   "sheet": "s5",
+   "index": 11,
+   "box": [
+    85,
+    303,
+    335,
+    441
+   ],
+   "kind": "cone",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 3.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w4_h3",
+   "file": "lib/cylinder_w4_h3.png",
+   "sheet": "s5",
+   "index": 12,
+   "box": [
+    1156,
+    331,
+    1378,
+    497
+   ],
+   "kind": "cylinder",
+   "w": 4.0,
+   "h": 3.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w4_h2",
+   "file": "lib/cylinder_w4_h2.png",
+   "sheet": "s5",
+   "index": 13,
+   "box": [
+    905,
+    386,
+    1128,
+    497
+   ],
+   "kind": "cylinder",
+   "w": 4.0,
+   "h": 2.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w4_h4",
+   "file": "lib/cylinder_w4_h4.png",
+   "sheet": "s5",
+   "index": 14,
+   "box": [
+    99,
+    498,
+    321,
+    720
+   ],
+   "kind": "cylinder",
+   "w": 4.0,
+   "h": 4.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w4_h8",
+   "file": "lib/cylinder_w4_h8.png",
+   "sheet": "s5",
+   "index": 15,
+   "box": [
+    349,
+    581,
+    572,
+    1026
+   ],
+   "kind": "cylinder",
+   "w": 4.0,
+   "h": 8.0,
+   "top": 4.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w6.5_h3",
+   "file": "lib/cone_w6.5_h3.png",
+   "sheet": "s5",
+   "index": 16,
+   "box": [
+    589,
+    581,
+    944,
+    748
+   ],
+   "kind": "cone",
+   "w": 6.5,
+   "h": 3.0,
+   "top": 4.5,
+   "bottom": 6.5,
+   "notched": false
+  },
+  {
+   "name": "shield_w5",
+   "file": "lib/shield_w5.png",
+   "sheet": "s5",
+   "index": 17,
+   "box": [
+    1100,
+    553,
+    1378,
+    609
+   ],
+   "kind": "shield",
+   "w": 5.0,
+   "h": 1.0,
+   "top": 5.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w5_h2",
+   "file": "lib/cylinder_w5_h2.png",
+   "sheet": "s5",
+   "index": 18,
+   "box": [
+    1100,
+    637,
+    1378,
+    748
+   ],
+   "kind": "cylinder",
+   "w": 5.0,
+   "h": 2.0,
+   "top": 5.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w5_h8",
+   "file": "lib/cylinder_w5_h8.png",
+   "sheet": "s5",
+   "index": 19,
+   "box": [
+    43,
+    776,
+    321,
+    1221
+   ],
+   "kind": "cylinder",
+   "w": 5.0,
+   "h": 8.0,
+   "top": 5.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w7.5_h3.5",
+   "file": "lib/cone_w7.5_h3.5.png",
+   "sheet": "s5",
+   "index": 20,
+   "box": [
+    586,
+    804,
+    1002,
+    998
+   ],
+   "kind": "cone",
+   "w": 7.5,
+   "h": 3.5,
+   "top": 5.5,
+   "bottom": 7.5,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w5_h3",
+   "file": "lib/cylinder_w5_h3.png",
+   "sheet": "s5",
+   "index": 21,
+   "box": [
+    1100,
+    804,
+    1378,
+    971
+   ],
+   "kind": "cylinder",
+   "w": 5.0,
+   "h": 3.0,
+   "top": 5.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w9.5_h4.5",
+   "file": "lib/cone_w9.5_h4.5.png",
+   "sheet": "s5",
+   "index": 22,
+   "box": [
+    505,
+    1055,
+    1027,
+    1305
+   ],
+   "kind": "cone",
+   "w": 9.5,
+   "h": 4.5,
+   "top": 6.5,
+   "bottom": 9.5,
+   "notched": false
+  },
+  {
+   "name": "shield_w6",
+   "file": "lib/shield_w6.png",
+   "sheet": "s5",
+   "index": 23,
+   "box": [
+    1045,
+    1027,
+    1378,
+    1082
+   ],
+   "kind": "shield",
+   "w": 6.0,
+   "h": 1.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "s5_shield_w6",
+   "file": "lib/s5_shield_w6.png",
+   "sheet": "s5",
+   "index": 24,
+   "box": [
+    1045,
+    1138,
+    1378,
+    1249
+   ],
+   "kind": "shield",
+   "w": 6.0,
+   "h": 2.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w6_h8",
+   "file": "lib/cylinder_w6_h8.png",
+   "sheet": "s5",
+   "index": 25,
+   "box": [
+    71,
+    1277,
+    405,
+    1722
+   ],
+   "kind": "cylinder",
+   "w": 6.0,
+   "h": 8.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w6_h4",
+   "file": "lib/cylinder_w6_h4.png",
+   "sheet": "s5",
+   "index": 26,
+   "box": [
+    1100,
+    1305,
+    1434,
+    1528
+   ],
+   "kind": "cylinder",
+   "w": 6.0,
+   "h": 4.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w6_h3",
+   "file": "lib/cylinder_w6_h3.png",
+   "sheet": "s5",
+   "index": 27,
+   "box": [
+    461,
+    1361,
+    794,
+    1528
+   ],
+   "kind": "cylinder",
+   "w": 6.0,
+   "h": 3.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h5.5",
+   "file": "lib/cone_w2.5_h5.5.png",
+   "sheet": "s5",
+   "index": 28,
+   "box": [
+    919,
+    1403,
+    1046,
+    1695
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 5.5,
+   "top": 0.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h4",
+   "file": "lib/cone_w1.5_h4.png",
+   "sheet": "s5",
+   "index": 29,
+   "box": [
+    780,
+    1486,
+    870,
+    1695
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 4.0,
+   "top": 1.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w2_h2.5",
+   "file": "lib/cone_w2_h2.5.png",
+   "sheet": "s5",
+   "index": 30,
+   "box": [
+    461,
+    1569,
+    572,
+    1695
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 0.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "s5_cone_w2_h2.5",
+   "file": "lib/s5_cone_w2_h2.5.png",
+   "sheet": "s5",
+   "index": 31,
+   "box": [
+    1240,
+    1598,
+    1350,
+    1722
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 0.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_cone_w4.5_h2.5",
+   "file": "lib/small_on_big_cone_w4.5_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 0,
+   "box": [
+    140,
+    58,
+    414,
+    210
+   ],
+   "kind": "cone",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 4.0,
+   "notched": true
+  },
+  {
+   "name": "taper_w2_t2_b1_h2.5",
+   "file": "lib/taper_w2_t2_b1_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 1,
+   "box": [
+    840,
+    58,
+    962,
+    210
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 2.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1_h1.5",
+   "file": "lib/taper_w2_t2_b1_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 2,
+   "box": [
+    566,
+    119,
+    688,
+    210
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 2.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1_h2",
+   "file": "lib/taper_w2_t2_b1_h2.png",
+   "sheet": "small_on_big",
+   "index": 3,
+   "box": [
+    703,
+    88,
+    825,
+    210
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w1.5_t1.5_b1_h1",
+   "file": "lib/taper_w1.5_t1.5_b1_h1.png",
+   "sheet": "small_on_big",
+   "index": 4,
+   "box": [
+    49,
+    149,
+    140,
+    210
+   ],
+   "kind": "taper",
+   "w": 1.5,
+   "h": 1.0,
+   "top": 1.5,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1_h1",
+   "file": "lib/taper_w2_t2_b1_h1.png",
+   "sheet": "small_on_big",
+   "index": 5,
+   "box": [
+    430,
+    149,
+    550,
+    210
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 1.0,
+   "top": 2.0,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1_h2",
+   "file": "lib/taper_w2.5_t2.5_b1_h2.png",
+   "sheet": "small_on_big",
+   "index": 6,
+   "box": [
+    369,
+    287,
+    521,
+    408
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 2.5,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1_h2.5",
+   "file": "lib/taper_w2.5_t2.5_b1_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 7,
+   "box": [
+    551,
+    256,
+    703,
+    408
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 2.5,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1.5_h1",
+   "file": "lib/taper_w2.5_t2.5_b1.5_h1.png",
+   "sheet": "small_on_big",
+   "index": 8,
+   "box": [
+    34,
+    332,
+    186,
+    393
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1_h1.5",
+   "file": "lib/taper_w2.5_t2.5_b1_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 9,
+   "box": [
+    201,
+    302,
+    353,
+    393
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 1.5,
+   "top": 2.5,
+   "bottom": 1.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1.5_h4.5",
+   "file": "lib/taper_w2_t2_b1.5_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 10,
+   "box": [
+    719,
+    332,
+    840,
+    606
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 4.5,
+   "top": 2.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1.5_h4.5",
+   "file": "lib/taper_w2.5_t2.5_b1.5_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 11,
+   "box": [
+    871,
+    332,
+    1023,
+    606
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 4.5,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1.5_h2",
+   "file": "lib/taper_w2_t2_b1.5_h2.png",
+   "sheet": "small_on_big",
+   "index": 12,
+   "box": [
+    354,
+    469,
+    475,
+    591
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1.5_h2.5",
+   "file": "lib/taper_w2_t2_b1.5_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 13,
+   "box": [
+    506,
+    439,
+    627,
+    591
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 2.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1.5_h1",
+   "file": "lib/taper_w2_t2_b1.5_h1.png",
+   "sheet": "small_on_big",
+   "index": 14,
+   "box": [
+    49,
+    530,
+    170,
+    591
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 1.0,
+   "top": 2.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2_t2_b1.5_h1.5",
+   "file": "lib/taper_w2_t2_b1.5_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 15,
+   "box": [
+    201,
+    500,
+    323,
+    591
+   ],
+   "kind": "taper",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 2.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_taper_w2.5_t2.5_b1.5_h1",
+   "file": "lib/small_on_big_taper_w2.5_t2.5_b1.5_h1.png",
+   "sheet": "small_on_big",
+   "index": 16,
+   "box": [
+    49,
+    683,
+    201,
+    744
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1.5_h1.5",
+   "file": "lib/taper_w2.5_t2.5_b1.5_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 17,
+   "box": [
+    232,
+    683,
+    384,
+    774
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 1.5,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1.5_h2",
+   "file": "lib/taper_w2.5_t2.5_b1.5_h2.png",
+   "sheet": "small_on_big",
+   "index": 18,
+   "box": [
+    415,
+    683,
+    566,
+    804
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b1.5_h2.5",
+   "file": "lib/taper_w2.5_t2.5_b1.5_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 19,
+   "box": [
+    597,
+    683,
+    748,
+    835
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 2.5,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b1.5_h4.5",
+   "file": "lib/taper_w3_t3_b1.5_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 20,
+   "box": [
+    779,
+    744,
+    962,
+    1018
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 3.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_shield_w3",
+   "file": "lib/small_on_big_shield_w3.png",
+   "sheet": "small_on_big",
+   "index": 21,
+   "box": [
+    64,
+    835,
+    247,
+    896
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b1.5_h2",
+   "file": "lib/taper_w3_t3_b1.5_h2.png",
+   "sheet": "small_on_big",
+   "index": 22,
+   "box": [
+    308,
+    896,
+    490,
+    1018
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 3.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b1.5_h2.5",
+   "file": "lib/taper_w3_t3_b1.5_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 23,
+   "box": [
+    521,
+    881,
+    703,
+    1034
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 3.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b2_h1.5",
+   "file": "lib/taper_w3_t3_b2_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 24,
+   "box": [
+    64,
+    928,
+    247,
+    1018
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w2.5_h1",
+   "file": "lib/cylinder_w2.5_h1.png",
+   "sheet": "small_on_big",
+   "index": 25,
+   "box": [
+    80,
+    1110,
+    231,
+    1171
+   ],
+   "kind": "cylinder",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 2.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b2_h1.5",
+   "file": "lib/taper_w2.5_t2.5_b2_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 26,
+   "box": [
+    262,
+    1110,
+    414,
+    1201
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 1.5,
+   "top": 2.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b2_h2",
+   "file": "lib/taper_w2.5_t2.5_b2_h2.png",
+   "sheet": "small_on_big",
+   "index": 27,
+   "box": [
+    445,
+    1110,
+    596,
+    1232
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 2.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b2_h2.5",
+   "file": "lib/taper_w2.5_t2.5_b2_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 28,
+   "box": [
+    627,
+    1110,
+    779,
+    1262
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 2.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w2.5_t2.5_b2_h4.5",
+   "file": "lib/taper_w2.5_t2.5_b2_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 29,
+   "box": [
+    810,
+    1110,
+    962,
+    1384
+   ],
+   "kind": "taper",
+   "w": 2.5,
+   "h": 4.5,
+   "top": 2.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b2_h4.5",
+   "file": "lib/taper_w3_t3_b2_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 30,
+   "box": [
+    80,
+    1217,
+    262,
+    1491
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_taper_w3_t3_b2_h1.5",
+   "file": "lib/small_on_big_taper_w3_t3_b2_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 31,
+   "box": [
+    293,
+    1263,
+    475,
+    1354
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b2_h2.5",
+   "file": "lib/taper_w3_t3_b2_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 32,
+   "box": [
+    506,
+    1293,
+    688,
+    1445
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "taper_w3_t3_b2_h2",
+   "file": "lib/taper_w3_t3_b2_h2.png",
+   "sheet": "small_on_big",
+   "index": 33,
+   "box": [
+    278,
+    1400,
+    460,
+    1521
+   ],
+   "kind": "taper",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_shield_w3",
+   "file": "lib/small_on_big_shield_w3.png",
+   "sheet": "small_on_big",
+   "index": 34,
+   "box": [
+    734,
+    1430,
+    916,
+    1491
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h4.5",
+   "file": "lib/cylinder_w3_h4.5.png",
+   "sheet": "small_on_big",
+   "index": 35,
+   "box": [
+    566,
+    1507,
+    748,
+    1780
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 3.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h2.5",
+   "file": "lib/cylinder_w3_h2.5.png",
+   "sheet": "small_on_big",
+   "index": 36,
+   "box": [
+    110,
+    1583,
+    292,
+    1735
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 3.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_cylinder_w3_h2",
+   "file": "lib/small_on_big_cylinder_w3_h2.png",
+   "sheet": "small_on_big",
+   "index": 37,
+   "box": [
+    339,
+    1583,
+    521,
+    1704
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 3.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "small_on_big_shield_w3",
+   "file": "lib/small_on_big_shield_w3.png",
+   "sheet": "small_on_big",
+   "index": 38,
+   "box": [
+    810,
+    1583,
+    992,
+    1643
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 3.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cylinder_w3_h1.5",
+   "file": "lib/cylinder_w3_h1.5.png",
+   "sheet": "small_on_big",
+   "index": 39,
+   "box": [
+    810,
+    1689,
+    992,
+    1780
+   ],
+   "kind": "cylinder",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 3.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w2_h1_plain",
+   "file": "lib/fairing_ring_w2_h1_plain.png",
+   "sheet": "fairings",
+   "index": 0,
+   "box": [
+    28,
+    40,
+    100,
+    71
+   ],
+   "kind": "fairing_ring",
+   "w": 2.0,
+   "h": 1.0,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w2_h2.5_plain",
+   "file": "lib/fairing_cylinder_w2_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 1,
+   "box": [
+    134,
+    40,
+    207,
+    132
+   ],
+   "kind": "fairing_cylinder",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w2_h1.5_plain",
+   "file": "lib/fairing_cylinder_w2_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 2,
+   "box": [
+    28,
+    86,
+    100,
+    147
+   ],
+   "kind": "fairing_cylinder",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 2.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w3_h1_plain",
+   "file": "lib/fairing_ring_w3_h1_plain.png",
+   "sheet": "fairings",
+   "index": 3,
+   "box": [
+    241,
+    71,
+    344,
+    102
+   ],
+   "kind": "fairing_ring",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3_h1.5_plain",
+   "file": "lib/fairing_cylinder_w3_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 4,
+   "box": [
+    241,
+    117,
+    344,
+    178
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3_h5_plain",
+   "file": "lib/fairing_cylinder_w3_h5_plain.png",
+   "sheet": "fairings",
+   "index": 5,
+   "box": [
+    363,
+    71,
+    466,
+    254
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 5.0,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w3.5_h1_plain",
+   "file": "lib/fairing_ring_w3.5_h1_plain.png",
+   "sheet": "fairings",
+   "index": 6,
+   "box": [
+    485,
+    71,
+    618,
+    102
+   ],
+   "kind": "fairing_ring",
+   "w": 3.5,
+   "h": 1.0,
+   "top": 3.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w3.5_h1.5_plain",
+   "file": "lib/fairing_ring_w3.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 7,
+   "box": [
+    485,
+    117,
+    618,
+    178
+   ],
+   "kind": "fairing_ring",
+   "w": 3.5,
+   "h": 1.5,
+   "top": 3.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3.5_h5_plain",
+   "file": "lib/fairing_cylinder_w3.5_h5_plain.png",
+   "sheet": "fairings",
+   "index": 8,
+   "box": [
+    637,
+    71,
+    771,
+    254
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.5,
+   "h": 5.0,
+   "top": 3.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 9,
+   "box": [
+    942,
+    71,
+    1167,
+    132
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w6_h2.5_plain",
+   "file": "lib/fairing_ring_w6_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 10,
+   "box": [
+    1201,
+    71,
+    1426,
+    163
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 2.5,
+   "top": 6.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w6_h3.5_plain",
+   "file": "lib/fairing_ring_w6_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 11,
+   "box": [
+    1475,
+    71,
+    1700,
+    193
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 3.5,
+   "top": 6.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3_h3_plain",
+   "file": "lib/fairing_cylinder_w3_h3_plain.png",
+   "sheet": "fairings",
+   "index": 12,
+   "box": [
+    119,
+    148,
+    222,
+    254
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 3.0,
+   "top": 1.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w5.5_h3.5_plain",
+   "file": "lib/fairing_trapezoid_w5.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 13,
+   "box": [
+    957,
+    162,
+    1152,
+    285
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 5.5,
+   "h": 3.5,
+   "top": 5.5,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 14,
+   "box": [
+    1201,
+    177,
+    1426,
+    269
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 2.5,
+   "top": 6.0,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_cylinder_w2_h1.5_plain",
+   "file": "lib/fairings_fairing_cylinder_w2_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 15,
+   "box": [
+    43,
+    200,
+    115,
+    254
+   ],
+   "kind": "fairing_cylinder",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 0.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3_h2.5_plain",
+   "file": "lib/fairing_cylinder_w3_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 16,
+   "box": [
+    241,
+    193,
+    344,
+    285
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 3.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3.5_h2.5_plain",
+   "file": "lib/fairing_cylinder_w3.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 17,
+   "box": [
+    485,
+    193,
+    618,
+    285
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.5,
+   "h": 2.5,
+   "top": 3.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 18,
+   "box": [
+    1475,
+    223,
+    1700,
+    285
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w5.5_h1_plain",
+   "file": "lib/fairing_ring_w5.5_h1_plain.png",
+   "sheet": "fairings",
+   "index": 19,
+   "box": [
+    28,
+    269,
+    222,
+    300
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 1.0,
+   "top": 5.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w5.5_h5_plain",
+   "file": "lib/fairing_cylinder_w5.5_h5_plain.png",
+   "sheet": "fairings",
+   "index": 20,
+   "box": [
+    241,
+    299,
+    436,
+    483
+   ],
+   "kind": "fairing_cylinder",
+   "w": 5.5,
+   "h": 5.0,
+   "top": 5.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w6_h1_plain",
+   "file": "lib/fairing_ring_w6_h1_plain.png",
+   "sheet": "fairings",
+   "index": 21,
+   "box": [
+    470,
+    299,
+    695,
+    330
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w6_h4_plain",
+   "file": "lib/fairing_cylinder_w6_h4_plain.png",
+   "sheet": "fairings",
+   "index": 22,
+   "box": [
+    713,
+    299,
+    938,
+    452
+   ],
+   "kind": "fairing_cylinder",
+   "w": 6.0,
+   "h": 4.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w5.5_h1.5_plain",
+   "file": "lib/fairing_ring_w5.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 23,
+   "box": [
+    28,
+    315,
+    222,
+    376
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 1.5,
+   "top": 5.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 24,
+   "box": [
+    470,
+    345,
+    695,
+    407
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w4.5_h1.5_plain",
+   "file": "lib/fairing_ring_w4.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 25,
+   "box": [
+    1003,
+    315,
+    1167,
+    376
+   ],
+   "kind": "fairing_ring",
+   "w": 4.5,
+   "h": 1.5,
+   "top": 4.5,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w4.5_h2.5_plain",
+   "file": "lib/fairing_trapezoid_w4.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 26,
+   "box": [
+    1247,
+    315,
+    1411,
+    407
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 4.5,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w4.5_h3.5_plain",
+   "file": "lib/fairing_trapezoid_w4.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 27,
+   "box": [
+    1521,
+    315,
+    1685,
+    437
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 4.5,
+   "h": 3.5,
+   "top": 4.5,
+   "bottom": 4.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w5.5_h2.5_plain",
+   "file": "lib/fairing_ring_w5.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 28,
+   "box": [
+    28,
+    391,
+    222,
+    483
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 2.5,
+   "top": 5.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 29,
+   "box": [
+    988,
+    452,
+    1213,
+    513
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 30,
+   "box": [
+    1247,
+    452,
+    1472,
+    544
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 2.5,
+   "top": 6.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h3.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 31,
+   "box": [
+    1506,
+    452,
+    1731,
+    574
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 3.5,
+   "top": 6.0,
+   "bottom": 5.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_cylinder_w2_h2.5_plain",
+   "file": "lib/fairings_fairing_cylinder_w2_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 32,
+   "box": [
+    58,
+    535,
+    131,
+    620
+   ],
+   "kind": "fairing_cylinder",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 0.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_cylinder_w3_h2.5_plain",
+   "file": "lib/fairings_fairing_cylinder_w3_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 33,
+   "box": [
+    180,
+    535,
+    283,
+    620
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 1.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_cylinder_w3.5_h2.5_plain",
+   "file": "lib/fairings_fairing_cylinder_w3.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 34,
+   "box": [
+    317,
+    535,
+    451,
+    620
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.5,
+   "h": 2.5,
+   "top": 1.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_ring_w4.5_h2.5_plain",
+   "file": "lib/fairing_ring_w4.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 35,
+   "box": [
+    485,
+    535,
+    649,
+    620
+   ],
+   "kind": "fairing_ring",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 36,
+   "box": [
+    668,
+    535,
+    862,
+    620
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w5.5_h3.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w5.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 37,
+   "box": [
+    1003,
+    543,
+    1197,
+    666
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 5.5,
+   "h": 3.5,
+   "top": 5.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 38,
+   "box": [
+    1262,
+    574,
+    1456,
+    666
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 2.5,
+   "top": 5.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3_h4_plain",
+   "file": "lib/fairing_cylinder_w3_h4_plain.png",
+   "sheet": "fairings",
+   "index": 39,
+   "box": [
+    43,
+    636,
+    146,
+    772
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.0,
+   "h": 4.0,
+   "top": 1.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w3.5_h4_plain",
+   "file": "lib/fairing_cylinder_w3.5_h4_plain.png",
+   "sheet": "fairings",
+   "index": 40,
+   "box": [
+    165,
+    636,
+    298,
+    772
+   ],
+   "kind": "fairing_cylinder",
+   "w": 3.5,
+   "h": 4.0,
+   "top": 1.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w4.5_h4_plain",
+   "file": "lib/fairing_cylinder_w4.5_h4_plain.png",
+   "sheet": "fairings",
+   "index": 41,
+   "box": [
+    317,
+    636,
+    481,
+    772
+   ],
+   "kind": "fairing_cylinder",
+   "w": 4.5,
+   "h": 4.0,
+   "top": 1.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_cylinder_w5.5_h4_plain",
+   "file": "lib/fairing_cylinder_w5.5_h4_plain.png",
+   "sheet": "fairings",
+   "index": 42,
+   "box": [
+    500,
+    636,
+    695,
+    772
+   ],
+   "kind": "fairing_cylinder",
+   "w": 5.5,
+   "h": 4.0,
+   "top": 1.5,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_cylinder_w6_h4_plain",
+   "file": "lib/fairings_fairing_cylinder_w6_h4_plain.png",
+   "sheet": "fairings",
+   "index": 43,
+   "box": [
+    713,
+    636,
+    938,
+    772
+   ],
+   "kind": "fairing_cylinder",
+   "w": 6.0,
+   "h": 4.0,
+   "top": 2.0,
+   "bottom": 6.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 44,
+   "box": [
+    1521,
+    604,
+    1716,
+    666
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 1.5,
+   "top": 5.5,
+   "bottom": 4.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h3.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 45,
+   "box": [
+    1003,
+    696,
+    1228,
+    818
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 3.5,
+   "top": 6.0,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 46,
+   "box": [
+    1262,
+    696,
+    1487,
+    787
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 2.5,
+   "top": 6.0,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 47,
+   "box": [
+    1536,
+    696,
+    1761,
+    757
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 5.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w3_h1.5_plain",
+   "file": "lib/fairing_trapezoid_w3_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 48,
+   "box": [
+    43,
+    817,
+    146,
+    879
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w3_h2.5_plain",
+   "file": "lib/fairing_trapezoid_w3_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 49,
+   "box": [
+    165,
+    817,
+    268,
+    909
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 3.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w3.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w3.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 50,
+   "box": [
+    287,
+    817,
+    420,
+    879
+   ],
+   "kind": "fairing_ring",
+   "w": 3.5,
+   "h": 1.5,
+   "top": 3.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w3.5_h2.5_plain",
+   "file": "lib/fairing_trapezoid_w3.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 51,
+   "box": [
+    454,
+    817,
+    588,
+    909
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 3.5,
+   "h": 2.5,
+   "top": 3.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w4.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w4.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 52,
+   "box": [
+    622,
+    817,
+    786,
+    879
+   ],
+   "kind": "fairing_ring",
+   "w": 4.5,
+   "h": 1.5,
+   "top": 4.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w4.5_h2.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w4.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 53,
+   "box": [
+    805,
+    817,
+    969,
+    909
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 4.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 54,
+   "box": [
+    43,
+    939,
+    237,
+    1001
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 1.5,
+   "top": 5.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 55,
+   "box": [
+    256,
+    939,
+    451,
+    1031
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 2.5,
+   "top": 5.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 56,
+   "box": [
+    470,
+    939,
+    695,
+    1001
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 1.5,
+   "top": 6.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 57,
+   "box": [
+    729,
+    955,
+    954,
+    1047
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 2.5,
+   "top": 6.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w6_h3.5_plain",
+   "file": "lib/fairings_fairing_ring_w6_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 58,
+   "box": [
+    43,
+    1061,
+    268,
+    1184
+   ],
+   "kind": "fairing_ring",
+   "w": 6.0,
+   "h": 3.5,
+   "top": 6.0,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 59,
+   "box": [
+    302,
+    1061,
+    496,
+    1123
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 1.5,
+   "top": 5.5,
+   "bottom": 3.5,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w5.5_h3.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w5.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 60,
+   "box": [
+    515,
+    1061,
+    710,
+    1184
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 5.5,
+   "h": 3.5,
+   "top": 5.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w4.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w4.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 61,
+   "box": [
+    744,
+    1077,
+    908,
+    1138
+   ],
+   "kind": "fairing_ring",
+   "w": 4.5,
+   "h": 1.5,
+   "top": 4.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w5.5_h2.5_plain",
+   "file": "lib/fairings_fairing_ring_w5.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 62,
+   "box": [
+    302,
+    1137,
+    496,
+    1229
+   ],
+   "kind": "fairing_ring",
+   "w": 5.5,
+   "h": 2.5,
+   "top": 5.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w4.5_h2.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w4.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 63,
+   "box": [
+    744,
+    1168,
+    908,
+    1260
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 4.5,
+   "h": 2.5,
+   "top": 4.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w4.5_h3.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w4.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 64,
+   "box": [
+    73,
+    1229,
+    237,
+    1351
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 4.5,
+   "h": 3.5,
+   "top": 4.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_ring_w3.5_h1.5_plain",
+   "file": "lib/fairings_fairing_ring_w3.5_h1.5_plain.png",
+   "sheet": "fairings",
+   "index": 65,
+   "box": [
+    271,
+    1259,
+    405,
+    1321
+   ],
+   "kind": "fairing_ring",
+   "w": 3.5,
+   "h": 1.5,
+   "top": 3.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairings_fairing_trapezoid_w3.5_h2.5_plain",
+   "file": "lib/fairings_fairing_trapezoid_w3.5_h2.5_plain.png",
+   "sheet": "fairings",
+   "index": 66,
+   "box": [
+    439,
+    1244,
+    573,
+    1336
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 3.5,
+   "h": 2.5,
+   "top": 3.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "fairing_trapezoid_w3.5_h3.5_plain",
+   "file": "lib/fairing_trapezoid_w3.5_h3.5_plain.png",
+   "sheet": "fairings",
+   "index": 67,
+   "box": [
+    607,
+    1244,
+    740,
+    1367
+   ],
+   "kind": "fairing_trapezoid",
+   "w": 3.5,
+   "h": 3.5,
+   "top": 3.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_shield_w3",
+   "file": "lib/big_on_small_shield_w3.png",
+   "sheet": "big_on_small",
+   "index": 0,
+   "box": [
+    21,
+    36,
+    299,
+    129
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w3_h2",
+   "file": "lib/cone_w3_h2.png",
+   "sheet": "big_on_small",
+   "index": 1,
+   "box": [
+    323,
+    36,
+    601,
+    221
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w3_h2.5",
+   "file": "lib/cone_w3_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 2,
+   "box": [
+    625,
+    36,
+    903,
+    268
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w3_h4.5",
+   "file": "lib/cone_w3_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 3,
+   "box": [
+    927,
+    36,
+    1205,
+    454
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h4.5",
+   "file": "lib/cone_w2.5_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 4,
+   "box": [
+    1275,
+    176,
+    1507,
+    593
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 4.5,
+   "top": 1.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h2",
+   "file": "lib/cone_w2.5_h2.png",
+   "sheet": "big_on_small",
+   "index": 5,
+   "box": [
+    1879,
+    152,
+    2111,
+    338
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 1.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w3_h1.5",
+   "file": "lib/cone_w3_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 6,
+   "box": [
+    21,
+    199,
+    299,
+    338
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 2.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h4.5",
+   "file": "lib/big_on_small_cone_w3_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 7,
+   "box": [
+    323,
+    268,
+    601,
+    686
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 2.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h2.5",
+   "file": "lib/big_on_small_cone_w3_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 8,
+   "box": [
+    602,
+    315,
+    880,
+    547
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 2.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h2.5",
+   "file": "lib/cone_w2.5_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 9,
+   "box": [
+    1554,
+    315,
+    1786,
+    547
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 1.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h1",
+   "file": "lib/cone_w2.5_h1.png",
+   "sheet": "big_on_small",
+   "index": 10,
+   "box": [
+    2206,
+    338,
+    2434,
+    430
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 1.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h1.5",
+   "file": "lib/big_on_small_cone_w3_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 11,
+   "box": [
+    22,
+    385,
+    299,
+    523
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 2.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h2",
+   "file": "lib/big_on_small_cone_w2.5_h2.png",
+   "sheet": "big_on_small",
+   "index": 12,
+   "box": [
+    1879,
+    385,
+    2110,
+    570
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 1.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w2.5_h1.5",
+   "file": "lib/cone_w2.5_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 13,
+   "box": [
+    2205,
+    477,
+    2435,
+    616
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 1.5,
+   "top": 1.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h2",
+   "file": "lib/big_on_small_cone_w3_h2.png",
+   "sheet": "big_on_small",
+   "index": 14,
+   "box": [
+    927,
+    501,
+    1205,
+    686
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_shield_w3",
+   "file": "lib/big_on_small_shield_w3.png",
+   "sheet": "big_on_small",
+   "index": 15,
+   "box": [
+    21,
+    570,
+    299,
+    663
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 2.0,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h4.5",
+   "file": "lib/big_on_small_cone_w3_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 16,
+   "box": [
+    625,
+    594,
+    903,
+    1011
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 4.5,
+   "top": 1.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2_h4.5",
+   "file": "lib/cone_w2_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 17,
+   "box": [
+    1577,
+    594,
+    1762,
+    1011
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 4.5,
+   "top": 1.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2_h2",
+   "file": "lib/cone_w2_h2.png",
+   "sheet": "big_on_small",
+   "index": 18,
+   "box": [
+    1299,
+    640,
+    1484,
+    825
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.0,
+   "top": 1.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h2.5",
+   "file": "lib/big_on_small_cone_w2_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 19,
+   "box": [
+    1902,
+    617,
+    2088,
+    849
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h2.5",
+   "file": "lib/big_on_small_cone_w3_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 20,
+   "box": [
+    21,
+    710,
+    299,
+    941
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2_h1",
+   "file": "lib/cone_w2_h1.png",
+   "sheet": "big_on_small",
+   "index": 21,
+   "box": [
+    2228,
+    663,
+    2413,
+    756
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 1.0,
+   "top": 1.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h2",
+   "file": "lib/big_on_small_cone_w3_h2.png",
+   "sheet": "big_on_small",
+   "index": 22,
+   "box": [
+    323,
+    733,
+    601,
+    918
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 2.0,
+   "top": 1.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_shield_w3",
+   "file": "lib/big_on_small_shield_w3.png",
+   "sheet": "big_on_small",
+   "index": 23,
+   "box": [
+    928,
+    733,
+    1203,
+    825
+   ],
+   "kind": "shield",
+   "w": 3.0,
+   "h": 1.0,
+   "top": 1.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w2_h1.5",
+   "file": "lib/cone_w2_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 24,
+   "box": [
+    2228,
+    803,
+    2412,
+    941
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 1.5,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w3_h1.5",
+   "file": "lib/big_on_small_cone_w3_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 25,
+   "box": [
+    927,
+    872,
+    1204,
+    1011
+   ],
+   "kind": "cone",
+   "w": 3.0,
+   "h": 1.5,
+   "top": 1.5,
+   "bottom": 3.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h2.5",
+   "file": "lib/big_on_small_cone_w2_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 26,
+   "box": [
+    1299,
+    895,
+    1484,
+    1127
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.5,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h4.5",
+   "file": "lib/big_on_small_cone_w2_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 27,
+   "box": [
+    1902,
+    895,
+    2088,
+    1313
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 4.5,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h2.5",
+   "file": "lib/big_on_small_cone_w2.5_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 28,
+   "box": [
+    44,
+    1012,
+    277,
+    1244
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 2.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h4.5",
+   "file": "lib/big_on_small_cone_w2.5_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 29,
+   "box": [
+    300,
+    1012,
+    532,
+    1429
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 4.5,
+   "top": 2.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h1",
+   "file": "lib/big_on_small_cone_w2_h1.png",
+   "sheet": "big_on_small",
+   "index": 30,
+   "box": [
+    2228,
+    988,
+    2412,
+    1081
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 1.0,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h2",
+   "file": "lib/big_on_small_cone_w2_h2.png",
+   "sheet": "big_on_small",
+   "index": 31,
+   "box": [
+    1578,
+    1058,
+    1762,
+    1243
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 2.0,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h1",
+   "file": "lib/big_on_small_cone_w2.5_h1.png",
+   "sheet": "big_on_small",
+   "index": 32,
+   "box": [
+    625,
+    1081,
+    856,
+    1174
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 2.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h2",
+   "file": "lib/big_on_small_cone_w2.5_h2.png",
+   "sheet": "big_on_small",
+   "index": 33,
+   "box": [
+    950,
+    1081,
+    1182,
+    1267
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.0,
+   "top": 2.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2_h1.5",
+   "file": "lib/big_on_small_cone_w2_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 34,
+   "box": [
+    2228,
+    1128,
+    2413,
+    1267
+   ],
+   "kind": "cone",
+   "w": 2.0,
+   "h": 1.5,
+   "top": 1.0,
+   "bottom": 2.0,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h4.5",
+   "file": "lib/cone_w1.5_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 35,
+   "box": [
+    1322,
+    1197,
+    1461,
+    1615
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 4.5,
+   "top": 1.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h1.5",
+   "file": "lib/big_on_small_cone_w2.5_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 36,
+   "box": [
+    625,
+    1244,
+    857,
+    1383
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 1.5,
+   "top": 2.0,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h2.5",
+   "file": "lib/big_on_small_cone_w2.5_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 37,
+   "box": [
+    21,
+    1314,
+    253,
+    1545
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h4.5",
+   "file": "lib/big_on_small_cone_w2.5_h4.5.png",
+   "sheet": "big_on_small",
+   "index": 38,
+   "box": [
+    950,
+    1314,
+    1182,
+    1731
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 4.5,
+   "top": 1.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h1",
+   "file": "lib/cone_w1.5_h1.png",
+   "sheet": "big_on_small",
+   "index": 39,
+   "box": [
+    1601,
+    1314,
+    1739,
+    1406
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 1.0,
+   "top": 1.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h2.5",
+   "file": "lib/cone_w1.5_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 40,
+   "box": [
+    2251,
+    1314,
+    2389,
+    1545
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 2.5,
+   "top": 1.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h2",
+   "file": "lib/cone_w1.5_h2.png",
+   "sheet": "big_on_small",
+   "index": 41,
+   "box": [
+    1926,
+    1360,
+    2064,
+    1545
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 2.0,
+   "top": 1.0,
+   "bottom": 1.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h1",
+   "file": "lib/big_on_small_cone_w2.5_h1.png",
+   "sheet": "big_on_small",
+   "index": 42,
+   "box": [
+    626,
+    1430,
+    856,
+    1522
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 1.0,
+   "top": 1.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "big_on_small_cone_w2.5_h2.5",
+   "file": "lib/big_on_small_cone_w2.5_h2.5.png",
+   "sheet": "big_on_small",
+   "index": 43,
+   "box": [
+    300,
+    1476,
+    531,
+    1708
+   ],
+   "kind": "cone",
+   "w": 2.5,
+   "h": 2.5,
+   "top": 1.5,
+   "bottom": 2.5,
+   "notched": false
+  },
+  {
+   "name": "cone_w1.5_h1.5",
+   "file": "lib/cone_w1.5_h1.5.png",
+   "sheet": "big_on_small",
+   "index": 44,
+   "box": [
+    1601,
+    1453,
+    1739,
+    1592
+   ],
+   "kind": "cone",
+   "w": 1.5,
+   "h": 1.5,
+   "top": 1.0,
+   "bottom": 1.5,
+   "notched": false
+  }
+ ]
+}

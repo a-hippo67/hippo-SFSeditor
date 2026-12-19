@@ -17,3 +17,7 @@ dist/
 hippo-SFSeditor.exe
 resource/
 tests/
+# 渲染比对/诊断产物，不进版本库（基准已归档到 resource/standard/，但 resource 本身不上传）
+data/blue*_sprites.png
+data/render_compare/
+data/standard_test.json
